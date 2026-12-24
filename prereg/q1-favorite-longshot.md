@@ -311,3 +311,21 @@ superseded by item 2 here; its text stands as the record of what was known then.
 5. **Tests.** `tests/test_q1_rules.py` and `tests/test_q1_analyze_rules.py` pin these rules;
    141 of the verifier's 142 text mutants of the scoring code fail them (the crossed-candle
    mutant is left unpinned).
+
+## Addendum 2026-12-24 (5): the pin
+
+The Q1 pipeline is pinned at commit `0a2eba42b265628463d471c0ac14de55133c7da1`, git tag
+`q1-heldout-pin`, pushed at 21:07Z on 2026-12-24. That commit holds addenda (1) to (4) and
+the paper and dev results at `cdec971`. The verifier read the scoring and pull code at this
+commit before the tag and recomputed the paper and dev results from the raw responses.
+
+The held-out pull and analysis run once, from a clean checkout of the tag, with the default
+2,000 resamples:
+
+    uv run python -u scripts/q1_pull.py --window heldout --rate 8 --workers 12
+    uv run python -u scripts/q1_analyze.py --window heldout
+
+At the time of this addendum no held-out trade or candlestick has been downloaded by the Q1
+pipeline; the 30 markets of addendum (3) item 4 are the only held-out markets whose prices any
+code has read. C0 stands as failed (addendum (4) item 2). The pull starts only after the
+verifier has checked the tag and the download has the owner's approval.
