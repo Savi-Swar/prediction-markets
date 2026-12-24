@@ -1,6 +1,6 @@
 {
  "window": "dev",
- "git_commit": "32de8713da4c3ed2751df1ba70d6403594b23808",
+ "git_commit": "5e4a742521fc654b3b62b28500f462112d8f32be",
  "git_dirty": false,
  "git_tags_at_head": [],
  "prereg_sha256": {
@@ -10,8 +10,8 @@
   "/Users/savi/Projects/prediction-markets/data_static/polymarket_fee_schedule.csv": "ed3886151adf125d25428a9adf7cf0e24b4707ae45b4b1102022da2639451c09"
  },
  "dtb3_sha256": "f7152541c16f76ff208c74ab162e93c6492c698dba2582a4aa54433df23b2fb5",
- "generated_utc": "2026-12-24T07:26:58Z",
- "elapsed_s": 79.6,
+ "generated_utc": "2026-12-24T07:32:47Z",
+ "elapsed_s": 80.7,
  "network_mb": 0.000188,
  "n_pairs": {
   "fomc": 9,
@@ -24,6 +24,23 @@
   "nfl": 87.5
  },
  "mismatch": {
+  "fomc": {
+   "pairs": 9,
+   "mismatched": 0,
+   "unresolved": 0
+  },
+  "nba": {
+   "pairs": 80,
+   "mismatched": 0,
+   "unresolved": 0
+  },
+  "nfl": {
+   "pairs": 40,
+   "mismatched": 0,
+   "unresolved": 0
+  }
+ },
+ "mismatch_window": {
   "fomc": {
    "pairs": 9,
    "mismatched": 0,
