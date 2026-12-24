@@ -164,3 +164,26 @@ result was parsed for any question.
 `prereg/q2-claims.json` lists four variants; addendum (1) item 8 adds a fifth (the
 Mann–Whitney test with one placebo value per release). Where this file and its addenda differ
 from a claims JSON, this file governs. The JSON files are not edited.
+
+## Addendum 2026-12-24 (3): held-out pin
+
+**Pin.** Tag `q2-heldout-pin` (annotated, pushed 2026-12-24T07:33Z) points to pipeline commit
+`9f6a7c91b6596155e0be598be54ba498f118263c`. The held-out run uses that commit unchanged,
+from a checkout of it with no code changes. No held-out Kalshi candle or trade, and no held-out
+Polymarket trade, had been downloaded when the tag was pushed.
+
+**What the dev run changed in the pipeline before the pin** (bugs, not rules):
+
+1. Kalshi's historical-tier candles spell each side's close as `close`; the live tier as
+   `close_dollars`. The pipeline read only the live spelling, so every historical quote looked
+   missing (first dev run: every release dropped). One reader now takes both.
+2. The claim verdicts of addendum (1) (C1 supported only with p < 0.05 and the ratio; the
+   minimum counts for "undetermined"), the fifth variant and the pre-release share are
+   implemented; the run stops at 900 MB downloaded.
+
+**Dev results seen before the pin** (exploratory; `results/q2/dev.json`): 8 of 11 releases
+measured (3 dropped by the frozen three-bucket rule, because tail buckets had no bid), 6
+moving; median |M| 2.48 bp at releases against 0.19 bp at placebos (one-sided Mann–Whitney
+p = 0.0009); median τ50 12 minutes and τ90 35.5 minutes, both outside the C2 and C3 bands. The
+Polymarket leg measured 4 releases, none moving on both venues. No band, threshold or rule
+was changed after seeing these.
