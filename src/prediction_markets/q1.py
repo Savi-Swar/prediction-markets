@@ -7,7 +7,7 @@ can be tested on synthetic data; scripts/q1_*.py do the I/O.
 from __future__ import annotations
 
 import bisect
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 from typing import Any
 
@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 from . import fees, flb, stats
-from .kalshi import parse_ts
+from .kalshi import Trade, parse_ts
 
 SEED = 20261224
 DAY = 86_400.0
@@ -346,3 +346,29 @@ def volume_trend(
         "gap_pp_by_month": [float(g) for g in gaps],
         "ln_volume_by_month": [float(v) for v in x],
     }
+
+
+class PagedTrades:
+    """`trades_before` answered from one page of the newest trades where that is exact.
+
+    `fetch(ts, limit)` returns up to `limit` trades with time <= ts, newest first. The first
+    call fetches the newest PAGE trades before close. A later query at ts is answered from that
+    page when the page provably contains the newest regular trade <= ts: either the page holds
+    a regular trade <= ts (pages are contiguous, so nothing newer is missing), or the page is
+    shorter than PAGE (it is the market's whole history). Otherwise it falls back to `fetch`.
+    """
+
+    PAGE = 1000
+
+    def __init__(self, fetch: Callable[[float, int], Sequence[Trade]], close_ts: float) -> None:
+        self.fetch = fetch
+        self.page = list(fetch(close_ts, self.PAGE))
+        self.complete = len(self.page) < self.PAGE
+        self.calls = 1
+
+    def __call__(self, ts: float) -> list[Trade]:
+        local = [t for t in self.page if t.ts <= ts]
+        if self.complete or any(not t.is_block for t in local):
+            return local
+        self.calls += 1
+        return list(self.fetch(ts, 10))

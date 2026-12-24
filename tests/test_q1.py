@@ -206,3 +206,23 @@ def test_volume_trend_recovers_negative_slope() -> None:
     assert out["beta"] == pytest.approx(-2.0, abs=0.5)
     assert out["ci95"][1] < 0
     assert len(out["months"]) == 12
+
+
+def test_paged_trades_gives_same_snapshots_as_per_mark_calls() -> None:
+    rng = np.random.default_rng(9)
+    close = 100 * q1.DAY
+    for n_trades, page in ((50, 1000), (3000, 1000), (3000, 40)):
+        ts = np.sort(rng.uniform(close - 20 * q1.DAY, close, n_trades))[::-1]
+        tape = [trade(float(t), 0.5, "yes", block=bool(rng.random() < 0.2)) for t in ts]
+
+        def fetch(max_ts: float, limit: int, tape: list[Trade] = tape) -> list[Trade]:
+            return [t for t in tape if t.ts <= max_ts][:limit]
+
+        direct = flb.snapshots("T", close, 0.0, lambda x, f=fetch: f(x, 10))
+        q1.PagedTrades.PAGE = page
+        paged = q1.PagedTrades(fetch, close)
+        via_page = flb.snapshots("T", close, 0.0, paged)
+        assert [(s.day, s.trade.trade_id) for s in direct] == [(s.day, s.trade.trade_id) for s in via_page]
+        if page == 1000 and n_trades == 50:
+            assert paged.calls == 1  # whole history in one page
+    q1.PagedTrades.PAGE = 1000

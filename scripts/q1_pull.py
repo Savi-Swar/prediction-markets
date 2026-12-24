@@ -74,7 +74,9 @@ def one_market(
         or []
     )
     rec["spread"] = q1.final_spread(candles, close)
-    snaps = flb.snapshots(t, close, open_, lambda ts: k.trades_before(t, ts, limit=10))
+    paged = q1.PagedTrades(lambda ts, lim: k.trades_before(t, ts, limit=lim), close)
+    snaps = flb.snapshots(t, close, open_, paged)
+    rec["trade_requests"] = paged.calls
     rec["n_snapshots"] = len(snaps)
     try:
         rows = q1.position_rows({**rec, "result": m["result"]}, snaps, feebook)
