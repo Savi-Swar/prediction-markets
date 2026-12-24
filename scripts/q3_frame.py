@@ -9,11 +9,13 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime as dt
 import json
 import subprocess
 import time
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import numpy as np
 
@@ -38,14 +40,18 @@ def team_table() -> tuple[dict[tuple[str, str], str], dict[tuple[str, str], list
     return nick, codes
 
 
-def moneyline(event: dict[str, Any], names: list[str | None]) -> dict[str, Any] | None:
+def moneyline(
+    event: dict[str, Any], names: list[str | None], codes: list[set[str]] | None = None
+) -> dict[str, Any] | None:
     """The moneyline market; fallback for mislabeled ones (Q3 addendum 1)."""
     ms = event.get("markets", [])
     tagged = [m for m in ms if m.get("sportsMarketType") == "moneyline"]
     if tagged:
         return tagged[0]
     for m in ms:
-        if m.get("question", "").strip() == event.get("title", "").strip() and outcomes_match(m, names):
+        if m.get("question", "").strip() == event.get("title", "").strip() and outcomes_match(
+            m, names, codes
+        ):
             return m
     return None
 
@@ -55,12 +61,25 @@ def outcomes(m: dict[str, Any]) -> list[str]:
     return list(json.loads(o) if isinstance(o, str) else o)
 
 
-def outcomes_match(m: dict[str, Any], names: list[str | None]) -> bool:
+def outcomes_match(m: dict[str, Any], names: list[str | None], codes: list[set[str]] | None = None) -> bool:
+    """Outcome i names team i: nickname containment, or (addendum 2) one of its codes."""
     o = outcomes(m)
-    return len(o) == 2 and all(
-        n is not None and (n.lower() in x.lower() or x.lower() in n.lower())
-        for n, x in zip(names, o, strict=True)
-    )
+    if len(o) != 2:
+        return False
+    for i, (n, x) in enumerate(zip(names, o, strict=True)):
+        by_name = n is not None and (n.lower() in x.lower() or x.lower() in n.lower())
+        by_code = codes is not None and x.lower() in codes[i]
+        if not (by_name or by_code):
+            return False
+    return True
+
+
+def eastern_date(ts: float) -> str:
+    return dt.datetime.fromtimestamp(ts, ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
+
+
+def next_day(date: str) -> str:
+    return (dt.date.fromisoformat(date) + dt.timedelta(days=1)).isoformat()
 
 
 def kalshi_markets(k: Kalshi, **params: Any) -> list[dict[str, Any]]:
@@ -146,24 +165,39 @@ def game_sample(
             continue
         date = f"20{yy}-{MONTHS.index(mon) + 1:02d}-{dd}"
         names = [nick.get((league, away)), nick.get((league, home))]
-        slugs = [
-            f"{league}-{a}-{h}-{date}"
-            for a in pm_codes.get((league, away), [away.lower()])
-            for h in pm_codes.get((league, home), [home.lower()])
+        team_codes = [
+            {away.lower(), *pm_codes.get((league, away), [])},
+            {home.lower(), *pm_codes.get((league, home), [])},
         ]
-        e, slug = None, slugs[0]
-        for sl in slugs:
+
+        def slugs_for(day: str, away: str = away, home: str = home) -> list[str]:
+            return [
+                f"{league}-{a}-{h}-{day}"
+                for a in pm_codes.get((league, away), [away.lower()])
+                for h in pm_codes.get((league, home), [home.lower()])
+            ]
+
+        e, slug = None, slugs_for(date)[0]
+        for sl in slugs_for(date):
             e = pm.event_by_slug(sl)
             if e is not None:
                 slug = sl
                 break
-        m = moneyline(e, names) if e is not None else None
+        if e is None:  # addendum 2: night games carry the next day's date on Polymarket
+            for sl in slugs_for(next_day(date)):
+                cand = pm.event_by_slug(sl)
+                mc = moneyline(cand, names, team_codes) if cand is not None else None
+                start_s = (mc or {}).get("gameStartTime")
+                if mc is not None and start_s and eastern_date(parse_pm_ts(start_s)) == date:
+                    e, slug = cand, sl
+                    break
+        m = moneyline(e, names, team_codes) if e is not None else None
         if m is None:
             skipped.append(
                 {"kalshi_event": ev, "slug": slug, "why": "no Polymarket moneyline" if e else "no event"}
             )
             continue
-        if not outcomes_match(m, names):
+        if not outcomes_match(m, names, team_codes):
             skipped.append({"kalshi_event": ev, "slug": slug, "why": f"names {names} vs {outcomes(m)}"})
             continue
         start = m.get("gameStartTime") or (e or {}).get("startTime")
