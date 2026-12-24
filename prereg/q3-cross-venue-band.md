@@ -130,3 +130,24 @@ No price, quote, gap or outcome was read for any pair.
   pre-start zero is an inference; variant 5 bounds it.
 - Leaving out the combined "25+ bps increase" bucket drops part of the 2025 FOMC pairs.
 - Game slugs that do not follow the pattern are unmatched; the match rate is reported.
+
+## Addendum 2026-12-24 (1): game matching details found while building the frames
+
+Added after the push of `2e470b6`, before any Q3 price, quote or outcome was read. Building
+the dev game frame (structural fields only) showed that the slug rule in §2 silently drops
+two kinds of games, which would bias the sample (every Oklahoma City and Jacksonville game was
+lost):
+
+1. **Team codes differ between venues for a few teams.** Comparing the team codes in every
+   Polymarket NBA/NFL game slug (May 2025 to October 2026) with Kalshi's: NFL Kalshi `JAC` is
+   Polymarket `jax` and Kalshi `LAR` is Polymarket `la`; Polymarket writes Phoenix as `phx` or
+   `pho`. The slug codes therefore come from the `pm_codes` column of `data_static/teams.csv`
+   (Kalshi code lower-cased unless listed there; where two codes are listed, both slugs are
+   tried in that order). The other unmatched codes are exhibition teams.
+2. **Some moneyline markets are mislabeled.** In some 2025 events the moneyline market carries
+   `sportsMarketType` = `totals`. The moneyline market is the one with `sportsMarketType` =
+   `moneyline`; if there is none, the market whose question equals the event title and whose
+   two outcomes are the two teams' nicknames.
+
+The nickname check, the sample sizes and everything else in §2 are unchanged. The frames are
+built with these rules and committed before any trade is pulled.
