@@ -7,7 +7,7 @@ Chunks are written as they finish, so an interrupted run keeps its work; every r
 cached, so a re-run replays finished markets without network traffic.
 
 The held-out window may only be pulled on the pinned commit (prereg §2 one-shot rule); the
-script refuses unless HEAD carries the tag q1-heldout-pin.
+script refuses unless HEAD carries the tag q1-heldout-pin-2.
 """
 
 from __future__ import annotations
@@ -35,13 +35,18 @@ def head_tags() -> list[str]:
     return r.stdout.split()
 
 
-def market_index(k: Kalshi, series: set[str]) -> dict[str, dict[str, Any]]:
-    """Full market objects for the frame's series (replayed from the listing cache)."""
+def market_index(k: Kalshi, series: set[str], wanted: set[str]) -> dict[str, dict[str, Any]]:
+    """Full market objects for the frame's tickers (replayed from the listing cache).
+
+    Only `wanted` tickers are kept: the frame's series list millions of other markets, and
+    holding them all took over 11 GB for the held-out frame.
+    """
     out: dict[str, dict[str, Any]] = {}
     for s in sorted(series):
         for m in k.iter_markets(historical=True, series_ticker=s):
-            m["series_ticker"] = s
-            out[m["ticker"]] = m
+            if m["ticker"] in wanted:
+                m["series_ticker"] = s
+                out[m["ticker"]] = m
     return out
 
 
@@ -94,8 +99,8 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--limit", type=int, default=0, help="first N markets only (dry run)")
     args = ap.parse_args()
-    if args.window == "heldout" and "q1-heldout-pin" not in head_tags():
-        raise SystemExit("held-out pull refused: HEAD is not tagged q1-heldout-pin (prereg §2)")
+    if args.window == "heldout" and "q1-heldout-pin-2" not in head_tags():
+        raise SystemExit("held-out pull refused: HEAD is not tagged q1-heldout-pin-2 (prereg §2, addendum 6)")
 
     frame = json.loads(Path(f"results/q1/frame_{args.window}.json").read_text())
     tickers = [t for e in frame["events"] for t in e["tickers"]]
@@ -106,7 +111,7 @@ def main() -> None:
     series_meta = {s["ticker"]: s for s in k.series_list()}
     current = {s: q1.current_regime(v) for s, v in series_meta.items()}
     feebook = q1.FeeBook(k.fee_changes(), current, paper_model=args.window == "paper")
-    idx = market_index(k, {e["series_ticker"] for e in frame["events"]})
+    idx = market_index(k, {e["series_ticker"] for e in frame["events"]}, set(tickers))
     missing = [t for t in tickers if t not in idx]
     out = Path(f"data/q1/{args.window}")
     out.mkdir(parents=True, exist_ok=True)
