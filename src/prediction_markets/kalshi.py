@@ -136,3 +136,17 @@ class Kalshi:
                 cursor = body.get("cursor")
                 if not cursor:
                     break
+
+
+def candle_close(side: dict[str, Any] | None) -> float | None:
+    """A candlestick side's close in dollars, or None if absent.
+
+    The live tier spells it `close_dollars`; the historical tier (`/historical/markets/...
+    /candlesticks`) spells it `close`. Both are dollar strings such as "0.0200".
+    """
+    if not side:
+        return None
+    v = side.get("close_dollars")
+    if v is None:
+        v = side.get("close")
+    return None if v is None or v == "" else float(v)

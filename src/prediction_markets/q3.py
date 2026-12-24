@@ -17,7 +17,7 @@ from typing import Any
 
 import numpy as np
 
-from .kalshi import parse_ts
+from .kalshi import candle_close, parse_ts
 
 MIN = 60.0
 DAY = 86_400.0
@@ -92,10 +92,7 @@ class KalshiQuotes:
 
 
 def _dollars(side: dict[str, Any] | None) -> float | None:
-    if not side:
-        return None
-    v = side.get("close_dollars")
-    return None if v is None or v == "" else float(v)
+    return candle_close(side)
 
 
 @dataclass(frozen=True)

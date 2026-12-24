@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 from . import fees, flb, stats
-from .kalshi import Trade, parse_ts
+from .kalshi import Trade, candle_close, parse_ts
 
 SEED = 20261224
 DAY = 86_400.0
@@ -142,11 +142,7 @@ def final_spread(candles: Sequence[dict[str, Any]], close_ts: float) -> float | 
 
 
 def _side_close(side: dict[str, Any] | None) -> float | None:
-    """A candle side's close in dollars (`close_dollars`, a string), or None if absent."""
-    if not side:
-        return None
-    v = side.get("close_dollars")
-    return None if v is None or v == "" else float(v)
+    return candle_close(side)
 
 
 # ---------------------------------------------------------------- rows

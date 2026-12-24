@@ -15,6 +15,7 @@ from typing import Any
 import numpy as np
 
 from .calendar import Release
+from .kalshi import candle_close
 
 MIN = 60.0
 DAY = 86_400.0
@@ -45,10 +46,7 @@ def kalshi_bucket(market: dict[str, Any]) -> tuple[str, int]:
 
 
 def _f(side: dict[str, Any] | None) -> float | None:
-    if not side:
-        return None
-    v = side.get("close_dollars")
-    return None if v is None or v == "" else float(v)
+    return candle_close(side)
 
 
 def candle_mids(
