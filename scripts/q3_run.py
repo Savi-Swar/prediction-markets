@@ -455,7 +455,7 @@ def main() -> None:
     out = {
         "window": args.window,
         "git_commit": git("rev-parse", "HEAD"),
-        "git_dirty": bool(git("status", "--porcelain", "--untracked-files=no")),
+        "git_dirty": bool(git("status", "--porcelain", "--untracked-files=no", "--", ".", ":!results")),
         "git_tags_at_head": git("tag", "--points-at", "HEAD").split(),
         "prereg_sha256": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in PREREG},
         "dtb3_sha256": dtb3_sha,
