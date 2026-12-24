@@ -5,8 +5,8 @@
   "2025-09-01T00:00:00Z"
  ],
  "seed": 20261224,
- "git_commit": "0a1feee8500aa30b2e996c7efa73e7eafabcdb93",
- "generated_utc": "2026-12-24T06:28:50Z",
+ "git_commit": "cd1e2f7411157ec08b38bd8f4772a7b4f08f222b",
+ "generated_utc": "2026-12-24T06:52:37Z",
  "fomc": [
   {
    "meeting": "2025-05-06/07",
@@ -145,6 +145,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY02HOUGSW",
     "slug": "nba-hou-gsw-2025-05-02",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-03 01:00:00+00",
     "pm_condition_id": "0x041d132f2f91faf460794e359d8c421c3c3ed9dd43be741e0af02eb6df26d33a",
     "pm_market_id": "540644",
@@ -168,6 +173,11 @@
    {
     "kalshi_event": "KXNBAGAME-25JUN13OKCIND",
     "slug": "nba-okc-ind-2025-06-13",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "fallback"
+    },
     "game_start_utc": "2025-06-14 00:30:00+00",
     "pm_condition_id": "0x461bc99cf3a7d76bd9fd52ab850d62d1d985cee88b940c80ae9888a94176e83b",
     "pm_market_id": "549225",
@@ -191,6 +201,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY04INDCLE",
     "slug": "nba-ind-cle-2025-05-04",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-04 22:00:00+00",
     "pm_condition_id": "0xe85ea8197982344ae2285093dd12a2be7472164ce61d8c0949611804b03bdfae",
     "pm_market_id": "541009",
@@ -214,6 +229,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY20MINOKC",
     "slug": "nba-min-okc-2025-05-20",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-21 00:30:00+00",
     "pm_condition_id": "0xd065c6382e5514a9085ccbe033c41a7546d64e25e4e5f15ce1f09e7fe29c38bd",
     "pm_market_id": "545478",
@@ -237,6 +257,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY09OKCDEN",
     "slug": "nba-okc-den-2025-05-09",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "fallback"
+    },
     "game_start_utc": "2025-05-10 02:00:00+00",
     "pm_condition_id": "0xfc0c7d71b0a6fba179e4b37db95648faa37eadbfb48e611006c92a0ec30b12d2",
     "pm_market_id": "542564",
@@ -260,6 +285,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY07DENOKC",
     "slug": "nba-den-okc-2025-05-07",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged_title"
+    },
     "game_start_utc": "2025-05-08 01:30:00+00",
     "pm_condition_id": "0x84f1b737a590c55cd034cf4427c91b78786e64efd0230d360e8bc94f6f2ad0d4",
     "pm_market_id": "541697",
@@ -283,6 +313,11 @@
    {
     "kalshi_event": "KXNBAGAME-25JUN16INDOKC",
     "slug": "nba-ind-okc-2025-06-16",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-06-17 00:30:00+00",
     "pm_condition_id": "0x10a994d424b033f4dbf9883d396b9c19ddf12f3bd08b2137e18ae9392e47e71b",
     "pm_market_id": "552544",
@@ -306,6 +341,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY22MINOKC",
     "slug": "nba-min-okc-2025-05-22",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-23 00:30:00+00",
     "pm_condition_id": "0x91e9702fbf17d12554a0bb65c08347aa9c716f4480ef0cdef9658eecade3057b",
     "pm_market_id": "545906",
@@ -329,6 +369,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY14GSWMIN",
     "slug": "nba-gsw-min-2025-05-14",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-15 01:30:00+00",
     "pm_condition_id": "0x539dc6f35924f3734840a9eb1f0d0e37634df88ae086251c5fe8040d8db03690",
     "pm_market_id": "544267",
@@ -352,6 +397,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY09CLEIND",
     "slug": "nba-cle-ind-2025-05-09",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-09 23:30:00+00",
     "pm_condition_id": "0xb0af2031780a9056f3f077d977765fe4548ab8bbf3e3e5c4407b08053cfad8ae",
     "pm_market_id": "542562",
@@ -375,6 +425,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY25NYKIND",
     "slug": "nba-nyk-ind-2025-05-25",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-26 00:00:00+00",
     "pm_condition_id": "0xf85c67dd0f38b10d310abe6d11d023f945957da25f92d607d664165da8d9bd1b",
     "pm_market_id": "546821",
@@ -398,6 +453,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY28MINOKC",
     "slug": "nba-min-okc-2025-05-28",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-29 00:30:00+00",
     "pm_condition_id": "0x86f7d16b454dc48f31bb1d2db0ad4cb5381c39556d217a11d3847f6c9fb0af43",
     "pm_market_id": "547205",
@@ -421,6 +481,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY05DENOKC",
     "slug": "nba-den-okc-2025-05-05",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-06 01:30:00+00",
     "pm_condition_id": "0x734bc81d59b47c0d34fd6e0cd705c0a7a5ec487ac6554723e548acd4c804e35c",
     "pm_market_id": "541085",
@@ -444,6 +509,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY07NYKBOS",
     "slug": "nba-nyk-bos-2025-05-07",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged_title"
+    },
     "game_start_utc": "2025-05-07 23:00:00+00",
     "pm_condition_id": "0x4fbeaaf12026ca10e34ee4c48f322c1b87d109e1683f2ac7a2fdc01a34d6d55e",
     "pm_market_id": "541686",
@@ -467,6 +537,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY06INDCLE",
     "slug": "nba-ind-cle-2025-05-06",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-06 23:00:00+00",
     "pm_condition_id": "0x62008db6ce409f22f97797b129c144dab9a958d36c207087aec5fc19e3a2e942",
     "pm_market_id": "541101",
@@ -490,6 +565,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY26OKCMIN",
     "slug": "nba-okc-min-2025-05-26",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "fallback"
+    },
     "game_start_utc": "2025-05-27 00:30:00+00",
     "pm_condition_id": "0x5ec541342b12dca8a94508ddfb4dd648fe170419f68bd9d29acf04b9275b957c",
     "pm_market_id": "547092",
@@ -513,6 +593,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY01NYKDET",
     "slug": "nba-nyk-det-2025-05-01",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-01 23:30:00+00",
     "pm_condition_id": "0xb55691123ba9d7c3e3aef525b166d4cf47c338202500e055f3dec34d0f842b70",
     "pm_market_id": "540190",
@@ -536,6 +621,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY11OKCDEN",
     "slug": "nba-okc-den-2025-05-11",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "fallback"
+    },
     "game_start_utc": "2025-05-11 19:30:00+00",
     "pm_condition_id": "0x7dd7e27497c590abe06ab1836fc9718dd4027ad1515bec9c6b2e8d6d2bd15953",
     "pm_market_id": "543256",
@@ -559,6 +649,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY23INDNYK",
     "slug": "nba-ind-nyk-2025-05-23",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-24 00:00:00+00",
     "pm_condition_id": "0xb07e449c4e8aa86ad869afb4c588f051325812ce73337e87c6eb079cc88a5fac",
     "pm_market_id": "546278",
@@ -582,6 +677,11 @@
    {
     "kalshi_event": "KXNBAGAME-25JUN08INDOKC",
     "slug": "nba-ind-okc-2025-06-08",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-06-09 00:00:00+00",
     "pm_condition_id": "0x55bd733fb3bf832ef66990bdf18275874fd2d4301f24173a43953e90784e191c",
     "pm_market_id": "549223",
@@ -605,6 +705,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY21INDNYK",
     "slug": "nba-ind-nyk-2025-05-21",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-22 00:00:00+00",
     "pm_condition_id": "0x768db41c75993e24f66e8d25b87580d3cf01148056ae18554de6804e45a63a1e",
     "pm_market_id": "545882",
@@ -628,6 +733,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY06GSWMIN",
     "slug": "nba-gsw-min-2025-05-06",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-07 01:30:00+00",
     "pm_condition_id": "0x16829cf55d722d5bb748fcf6ed462634b67c314909240ddd88bd38b042e1596a",
     "pm_market_id": "541158",
@@ -651,6 +761,11 @@
    {
     "kalshi_event": "KXNBAGAME-25APR30GSWHOU",
     "slug": "nba-gsw-hou-2025-04-30",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-04-30 23:30:00+00",
     "pm_condition_id": "0xc13dc995cb19d39db527936b510a11efc27a4e38c9368ce74dbafe89d7478bcd",
     "pm_market_id": "540010",
@@ -674,6 +789,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY10MINGSW",
     "slug": "nba-min-gsw-2025-05-10",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-11 00:30:00+00",
     "pm_condition_id": "0x75184db075d579cdb9f23a9afabaa1500c4162108160993d04a517d15ee73bc0",
     "pm_market_id": "543128",
@@ -697,6 +817,11 @@
    {
     "kalshi_event": "KXNBAGAME-25JUN11OKCIND",
     "slug": "nba-okc-ind-2025-06-11",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "fallback"
+    },
     "game_start_utc": "2025-06-12 00:30:00+00",
     "pm_condition_id": "0xc418abe924ef56f09b070324e7b260a1756c346c6930138b8e59e25030342bf5",
     "pm_market_id": "549224",
@@ -720,6 +845,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY11CLEIND",
     "slug": "nba-cle-ind-2025-05-11",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-12 00:00:00+00",
     "pm_condition_id": "0x8bbb821367e19e4ad813b58501374827943a48c967a8d99ec491abf35b90235f",
     "pm_market_id": "543358",
@@ -743,6 +873,11 @@
    {
     "kalshi_event": "KXNBAGAME-25JUN05INDOKC",
     "slug": "nba-ind-okc-2025-06-05",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-06-06 00:30:00+00",
     "pm_condition_id": "0x820c815268350ef3bc9b77f0817d66cb1f315e69d74471ae715330f8d2e55791",
     "pm_market_id": "549222",
@@ -766,6 +901,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY01DENLAC",
     "slug": "nba-den-lac-2025-05-01",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-02 02:00:00+00",
     "pm_condition_id": "0x2000d7caf2edfa76fd7ce5a2dad83aef998eaf0093940e7fe9f82ef3510135ca",
     "pm_market_id": "540022",
@@ -789,6 +929,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY12BOSNYK",
     "slug": "nba-bos-nyk-2025-05-12",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-12 23:30:00+00",
     "pm_condition_id": "0x547304953c74da93c7f17896a76332d55cad72d5dc519d28df656ff045cdbcf3",
     "pm_market_id": "543441",
@@ -812,6 +957,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY14NYKBOS",
     "slug": "nba-nyk-bos-2025-05-14",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-14 23:00:00+00",
     "pm_condition_id": "0xcec33163e41d7f965a1c83e88798bb448d11408ef67f486f42696aa6f80be918",
     "pm_market_id": "544108",
@@ -835,6 +985,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY05NYKBOS",
     "slug": "nba-nyk-bos-2025-05-05",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-05 23:00:00+00",
     "pm_condition_id": "0x6a57b1892295f39799f1c34fa646051b6576769498577d7092c1db8d3377d90d",
     "pm_market_id": "541010",
@@ -858,6 +1013,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY13INDCLE",
     "slug": "nba-ind-cle-2025-05-13",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-13 23:00:00+00",
     "pm_condition_id": "0xa758f6bd87fe926f1210ae1767583787007fd4fb127a847ce28de78f137b9450",
     "pm_market_id": "543482",
@@ -881,6 +1041,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY31NYKIND",
     "slug": "nba-nyk-ind-2025-05-31",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-06-01 00:00:00+00",
     "pm_condition_id": "0x46eb660c83401ac24632e593b70bf92822f18d8fcde6439eab80843c289ea7c9",
     "pm_market_id": "548335",
@@ -904,6 +1069,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY10BOSNYK",
     "slug": "nba-bos-nyk-2025-05-10",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-10 19:30:00+00",
     "pm_condition_id": "0x459797318fa12d83a7ff88086d3b2030ecbe6e19d6ce39f906684fc0bd3e1aa6",
     "pm_market_id": "542997",
@@ -927,6 +1097,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY16BOSNYK",
     "slug": "nba-bos-nyk-2025-05-16",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-17 00:00:00+00",
     "pm_condition_id": "0x34c9a7bf61a12a9e161338e492596e8eed3759b941af6e0fdb92eab6e8a35bca",
     "pm_market_id": "544770",
@@ -950,6 +1125,11 @@
    {
     "kalshi_event": "KXNBAGAME-25APR30MINLAL",
     "slug": "nba-min-lal-2025-04-30",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-01 02:00:00+00",
     "pm_condition_id": "0xbb4f0644ea1ab81bafcec837938e115465e45973adcd5b2d625457c5d0aa73dc",
     "pm_market_id": "540013",
@@ -973,6 +1153,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY08GSWMIN",
     "slug": "nba-gsw-min-2025-05-08",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-09 00:30:00+00",
     "pm_condition_id": "0x0e17850b6fa8d14e58b5d56f3f190c0ee9a99eb6de4089f7a4c140d5f4f4c57a",
     "pm_market_id": "542223",
@@ -996,6 +1181,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY12MINGSW",
     "slug": "nba-min-gsw-2025-05-12",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-13 02:00:00+00",
     "pm_condition_id": "0xe720a5156ad51592d04e08edc51b13114a3ecc1bf331160708485cc1b90c1dd3",
     "pm_market_id": "543465",
@@ -1019,6 +1209,11 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY29INDNYK",
     "slug": "nba-ind-nyk-2025-05-29",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-05-30 00:00:00+00",
     "pm_condition_id": "0xbc82e3cd4f702bbc3e0e072bc7276a04fd3e70b6bc3aff7c629ce43ac16f8ff4",
     "pm_market_id": "547423",
@@ -1042,6 +1237,11 @@
    {
     "kalshi_event": "KXNBAGAME-25JUN19OKCIND",
     "slug": "nba-okc-ind-2025-06-19",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "fallback"
+    },
     "game_start_utc": "2025-06-20 00:30:00+00",
     "pm_condition_id": "0xed03f3ce62f25fc0115da507a2d2c4abf3445d1c7225fefa8b47da0f87206848",
     "pm_market_id": "553094",
@@ -1067,7 +1267,7 @@
    {
     "kalshi_event": "KXNBAGAME-25MAY24OKCMIN",
     "slug": "nba-okc-min-2025-05-24",
-    "why": "no Polymarket moneyline"
+    "why": "no tagged moneyline and no title market naming both teams"
    }
   ]
  },
@@ -1081,6 +1281,11 @@
    {
     "kalshi_event": "KXNFLGAME-25AUG08WASNE",
     "slug": "nfl-was-ne-2025-08-08",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-08-08 23:30:00+00",
     "pm_condition_id": "0x5dd52f38dceb14b1cd3d181b76f5367ac2de1fcac7b1be7cc4206eed51ed9930",
     "pm_market_id": "572434",
@@ -1104,6 +1309,11 @@
    {
     "kalshi_event": "KXNFLGAME-25AUG15KCSEA",
     "slug": "nfl-kc-sea-2025-08-15",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-08-16 02:00:00+00",
     "pm_condition_id": "0x88b005075f57d2c690870127b7e32d64d1bbb2d0907842919bc73692a28a92cd",
     "pm_market_id": "575167",
@@ -1127,6 +1337,11 @@
    {
     "kalshi_event": "KXNFLGAME-25AUG07LVSEA",
     "slug": "nfl-lv-sea-2025-08-07",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-08-08 02:00:00+00",
     "pm_condition_id": "0x0987277d48348aac096597ae5d7586aefef294702fc0f35f094a4234ba632ed4",
     "pm_market_id": "572426",
@@ -1150,6 +1365,11 @@
    {
     "kalshi_event": "KXNFLGAME-25AUG15TENATL",
     "slug": "nfl-ten-atl-2025-08-15",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-08-15 23:00:00+00",
     "pm_condition_id": "0x61835f4526fc8e5884338ce00bb2b1028357e6ec70b47b89e1ad999ae250253b",
     "pm_market_id": "575166",
@@ -1173,6 +1393,11 @@
    {
     "kalshi_event": "KXNFLGAME-25AUG23INDCIN",
     "slug": "nfl-ind-cin-2025-08-23",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-08-23 17:00:00+00",
     "pm_condition_id": "0xeeb1c229e32e50dfc82dcba075169519cdfd0724dd513bb8f42ff16c76a70b60",
     "pm_market_id": "576102",
@@ -1196,6 +1421,11 @@
    {
     "kalshi_event": "KXNFLGAME-25AUG09HOUMIN",
     "slug": "nfl-hou-min-2025-08-09",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-08-09 20:00:00+00",
     "pm_condition_id": "0x86900c9fdcb083b252faf2c40e1b8892d74e87df5006345b574ef5c92a73fb11",
     "pm_market_id": "573874",
@@ -1219,6 +1449,11 @@
    {
     "kalshi_event": "KXNFLGAME-25AUG23BALWAS",
     "slug": "nfl-bal-was-2025-08-23",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-08-23 16:00:00+00",
     "pm_condition_id": "0xdb656008d194d935c712114dbb2f4b9495c4f79cae6abd8cbf2fadf13cd8e32d",
     "pm_market_id": "576101",
@@ -1242,6 +1477,11 @@
    {
     "kalshi_event": "KXNFLGAME-25AUG09NYJGB",
     "slug": "nfl-nyj-gb-2025-08-09",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-08-10 00:00:00+00",
     "pm_condition_id": "0x8b3cc9f3f1610bb17cfed8c3f7191c67f03846670f6c3268ca559497ec1f6714",
     "pm_market_id": "573878",
@@ -1265,6 +1505,11 @@
    {
     "kalshi_event": "KXNFLGAME-25AUG09DALLA",
     "slug": "nfl-dal-la-2025-08-09",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-08-10 23:00:00+00",
     "pm_condition_id": "0xd8351bfb84fed610a6f091fc41dc74c3424466ab9e6e3280eb4d524579e36548",
     "pm_market_id": "573875",
@@ -1288,6 +1533,11 @@
    {
     "kalshi_event": "KXNFLGAME-25AUG09NYGBUF",
     "slug": "nfl-nyg-buf-2025-08-09",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-08-09 17:00:00+00",
     "pm_condition_id": "0x35d46ca2d4328687f438ffb67c6cfa4fa46e3b2f3d317f9bbef04f3463426a1f",
     "pm_market_id": "573873",
@@ -1311,6 +1561,11 @@
    {
     "kalshi_event": "KXNFLGAME-25AUG08DETATL",
     "slug": "nfl-det-atl-2025-08-08",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-08-09 02:36:00+00",
     "pm_condition_id": "0x305c7c55d40f9664a429893cac8602ece3ab55d65c52000cd9c030182c5bd0ec",
     "pm_market_id": "572427",
@@ -1334,6 +1589,11 @@
    {
     "kalshi_event": "KXNFLGAME-25AUG17JACNO",
     "slug": "nfl-jax-no-2025-08-17",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": true,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-08-17 17:00:00+00",
     "pm_condition_id": "0x7d0135cdd291c7b3702f446ed1f2e5009e1f6ddb39eeaa73ab51b4a0171637c1",
     "pm_market_id": "575248",
@@ -1357,6 +1617,11 @@
    {
     "kalshi_event": "KXNFLGAME-25AUG07CINPHI",
     "slug": "nfl-cin-phi-2025-08-07",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-08-07 23:30:00+00",
     "pm_condition_id": "0xb53219a95f6a11a7ffb288d76f16e0aedd631ef435e3581d663c20631e307c4c",
     "pm_market_id": "572425",
@@ -1380,6 +1645,11 @@
    {
     "kalshi_event": "KXNFLGAME-25AUG23LACSF",
     "slug": "nfl-lac-sf-2025-08-23",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-08-24 00:30:00+00",
     "pm_condition_id": "0xe4a996d6524257d11064a29292b56295f5babd6ef33692bdc711bedd7a88abf9",
     "pm_market_id": "576110",
@@ -1403,6 +1673,11 @@
    {
     "kalshi_event": "KXNFLGAME-25AUG22CHIKC",
     "slug": "nfl-chi-kc-2025-08-22",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-08-23 00:20:00+00",
     "pm_condition_id": "0x2afe015aa4605ed818e891d38d423ed0d6b4b40fa3b724749a3d663363c980ea",
     "pm_market_id": "576100",
@@ -1426,6 +1701,11 @@
    {
     "kalshi_event": "KXNFLGAME-25AUG22PHINYJ",
     "slug": "nfl-phi-nyj-2025-08-22",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-08-22 23:30:00+00",
     "pm_condition_id": "0xc9a24f10a0ca15c3a9f09157602cbc359728c5bbbc2f0e8e3b6acab621655656",
     "pm_market_id": "576092",
@@ -1449,6 +1729,11 @@
    {
     "kalshi_event": "KXNFLGAME-25AUG09PITJAC",
     "slug": "nfl-pit-jax-2025-08-09",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": true,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-08-09 23:00:00+00",
     "pm_condition_id": "0x85c5f44aa8f5bc1f4588dc0825eb266b31b245c2db6d7e594d95ff4920c204a0",
     "pm_market_id": "573876",
@@ -1472,6 +1757,11 @@
    {
     "kalshi_event": "KXNFLGAME-25AUG10NOLAC",
     "slug": "nfl-no-lac-2025-08-10",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-08-10 20:00:00+00",
     "pm_condition_id": "0xe3c5aa64ffdafee3f68e0d01281fdbac5e01645ab6828adad9161d356911a38d",
     "pm_market_id": "573882",
@@ -1495,6 +1785,11 @@
    {
     "kalshi_event": "KXNFLGAME-25AUG22MINTEN",
     "slug": "nfl-min-ten-2025-08-22",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-08-23 00:00:00+00",
     "pm_condition_id": "0x2e3ae7383a3f23cd0a6a6e7b57f6805dce46a7921d33d59f39f0b3b485af6143",
     "pm_market_id": "576099",
@@ -1518,6 +1813,11 @@
    {
     "kalshi_event": "KXNFLGAME-25AUG16BALDAL",
     "slug": "nfl-bal-dal-2025-08-16",
+    "match_rule": {
+     "slug_date": "D",
+     "alias": false,
+     "moneyline": "tagged"
+    },
     "game_start_utc": "2025-08-16 23:00:00+00",
     "pm_condition_id": "0x767fd237d6e5948c543009b69155df10935130bd6cea2d71b1020eb31a04d106",
     "pm_market_id": "575198",
