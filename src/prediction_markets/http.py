@@ -24,6 +24,7 @@ import httpx
 
 DEFAULT_CACHE = Path(os.environ.get("PM_CACHE_DIR", "data/cache"))
 USER_AGENT = "prediction-markets-research/0.1 (academic, read-only)"
+MAX_RETRIES = 20
 
 
 @dataclass
@@ -43,13 +44,21 @@ class Stats:
 
 
 class RateLimiter:
-    """Token bucket shared across threads: at most `rate` requests per second."""
+    """Token bucket shared across threads, with multiplicative slow-down on throttling.
 
-    def __init__(self, rate: float, burst: int = 1) -> None:
+    Starts at `rate` requests per second. `throttled()` (a 429) cuts the rate by 30%, down to
+    `floor`; every `recover_every` successful requests raise it by 5%, back up to `rate`.
+    """
+
+    def __init__(self, rate: float, burst: int = 1, floor: float = 0.25, recover_every: int = 100) -> None:
+        self.max_rate = rate
         self.rate = rate
+        self.floor = min(floor, rate)
+        self.recover_every = recover_every
         self.capacity = float(burst)
         self.tokens = float(burst)
         self.last = time.monotonic()
+        self.ok_since_change = 0
         self.lock = threading.Lock()
 
     def acquire(self) -> None:
@@ -63,6 +72,19 @@ class RateLimiter:
                     return
                 wait = (1.0 - self.tokens) / self.rate
             time.sleep(wait)
+
+    def throttled(self) -> None:
+        with self.lock:
+            self.rate = max(self.floor, self.rate * 0.7)
+            self.tokens = 0.0
+            self.ok_since_change = 0
+
+    def succeeded(self) -> None:
+        with self.lock:
+            self.ok_since_change += 1
+            if self.ok_since_change >= self.recover_every and self.rate < self.max_rate:
+                self.rate = min(self.max_rate, self.rate * 1.05)
+                self.ok_since_change = 0
 
 
 def cache_key(url: str) -> str:
@@ -91,7 +113,7 @@ class CachedClient:
         self.base = base
         self.cache_dir = cache_dir
         self.offline = offline
-        self.limiter = RateLimiter(rate, burst=max(1, int(rate)))
+        self.limiter = RateLimiter(rate)
         self.stats = Stats()
         self._client = httpx.Client(
             timeout=timeout,
@@ -124,27 +146,31 @@ class CachedClient:
 
     def _fetch(self, url: str) -> tuple[Any, int, int]:
         retries = 0
-        backoff = 1.0
+        backoff = 2.0
         while True:
             self.limiter.acquire()
             try:
                 r = self._client.get(url)
             except httpx.HTTPError:
-                if retries >= 8:
+                if retries >= MAX_RETRIES:
                     raise
                 retries += 1
                 time.sleep(backoff + random.random())
-                backoff = min(backoff * 2, 60)
+                backoff = min(backoff * 2, 120)
                 continue
             if r.status_code == 429 or r.status_code >= 500:
-                if retries >= 8:
+                if r.status_code == 429:
+                    self.limiter.throttled()
+                if retries >= MAX_RETRIES:
                     r.raise_for_status()
                 retries += 1
                 ra = r.headers.get("Retry-After")
-                time.sleep(float(ra) if ra else backoff + random.random())
-                backoff = min(backoff * 2, 60)
+                wait = max(float(ra) if ra and ra.replace(".", "", 1).isdigit() else 0.0, backoff)
+                time.sleep(wait + random.random())
+                backoff = min(backoff * 2, 120)
                 continue
             r.raise_for_status()
+            self.limiter.succeeded()
             # Bytes actually pulled off the network (compressed), not the decoded body size.
             nbytes = int(r.num_bytes_downloaded)
             return r.json(), nbytes, retries
