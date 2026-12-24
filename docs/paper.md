@@ -81,7 +81,34 @@ minutes at which half and 90% of the move is in place, for releases moving at le
 Placebos: the same clock window on five nearby weekdays without releases. A Polymarket leg
 measures the same quantities from trades for releases within 21 days of their meeting.
 
-**Results.** Not yet scored.
+**Results (held-out, scored).** 25 of 36 releases were measured; the other 11 (6 CPI, 5
+jobs) had fewer than three buckets with a two-sided quote one minute before the release, the
+frozen drop rule. Releases moved the implied path far more than placebo windows: median
+|M| 1.23 bp (bootstrap 95% CI 0.51–1.84) against 0.09 bp over 118 placebo
+windows, one-sided Mann–Whitney p = 4.2e-08 (C1 supported; with one placebo median per release,
+the pre-registered fifth variant, p = 1.0e-05). Of the 15 releases moving at least 1 bp,
+the median τ50 was 2 minutes (95% CI 1–9) and the median τ90 11 minutes (95% CI
+2–16), so C2 (≤ 2) and C3 (≤ 15) are supported, C2 exactly at its edge. Polymarket matched
+Kalshi's speed: across the 5 releases that moved on both venues the median τ50 difference was
+0 minutes (95% CI −5 to 3; C4 supported at the minimum count of five). Every scored
+number and verdict was reproduced by an independent implementation written from the frozen
+text.
+
+Variants (pipeline output, not independently recomputed; five were pre-registered and all are
+reported): with a 2 bp moving threshold, τ50 1 and τ90 4 minutes over 7 releases; from the
+single most likely bucket, τ50 3 and τ90 4; from Kalshi trade prices instead of mids, τ50
+1.5 and τ90 7.5 (30 releases measured); over a 30-minute window, τ50 2 and τ90 6.5.
+Each variant keeps C1's ordering (all Mann–Whitney p < 10⁻⁶). By type, jobs reports move the
+market most (median |M| 2.09 bp, τ50 1 minute), FOMC statements absorb slowest (τ50 10, τ90
+27 minutes), and CPI barely moves the next-meeting market (0.11 bp, 2 of 7 moving).
+
+**Caveats specific to Q2.** One-minute candles bound τ from below at one minute, so τ50 = 2
+means "within the second minute", not two minutes of drift. All 11 dropped releases are
+CPI or jobs reports (none are FOMC days); they sit closer to their meeting than the measured
+CPI and jobs reports (median 15 against 27 days), so the drop is not a matter of distance. For C4, Kalshi's two hike
+buckets are summed before the no-quote drop, which the frozen text did not fix. The held-out
+run was stopped after two releases at the verifier's request and resumed unchanged from the
+same cache (addendum 4); one logged release value was seen before the resume.
 
 ## 5. Q3: the cross-venue no-arbitrage band
 

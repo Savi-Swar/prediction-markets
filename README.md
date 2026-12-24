@@ -54,7 +54,32 @@ releases count, test statistics) are listed with alternatives in [`DECISIONS.md`
 
 ## Results
 
-Not yet measured.
+Scored on the held-out window, each from one run on a pinned commit. An independent
+reimplementation by a second session reproduces every scored number and verdict.
+
+### Q2: news absorption (scored; all four claims supported)
+
+36 CPI, jobs and FOMC releases (2025-09-05 to 2026-10-28); 25 measured (11 dropped: fewer
+than three buckets had a two-sided quote at minute −1). Pin `9f6a7c9`, result
+[`results/q2/heldout.json`](results/q2/heldout.json).
+
+| Claim | Frozen band | Held-out | Verdict |
+|---|---|---|---|
+| C1 releases move the next-meeting market more than placebo times | p < 0.05 and median ≥ 2× placebo | median \|M\| 1.23 bp vs 0.09 bp (118 placebos); one-sided Mann–Whitney p = 4.2e-08 | supported |
+| C2 half the move within 2 minutes | median τ50 ≤ 2 | 2 min (15 moving releases; 95% CI 1–9) | supported |
+| C3 90% of the move within 15 minutes | median τ90 ≤ 15 | 11 min (95% CI 2–16) | supported |
+| C4 Polymarket as fast as Kalshi | median τ50 difference within ±2 min | 0 min (5 releases moving on both venues; 95% CI −5 to 3) | supported |
+
+Read with care: C2 sits exactly on its band edge, both τ intervals reach past their bands, and
+C4 rests on 5 releases, the pre-registered minimum. By release type (pipeline output, not
+independently recomputed): jobs reports move the market most (median \|M\| 2.09 bp, τ50
+1 min); FOMC days absorb slowest (τ50 10 min, τ90 27 min); CPI barely moves the
+next-meeting market (0.11 bp). The run was interrupted after two releases and resumed
+from the same cache (prereg Q2 addendum 4).
+
+### Q1 and Q3
+
+Not yet scored.
 
 ## How to run
 
