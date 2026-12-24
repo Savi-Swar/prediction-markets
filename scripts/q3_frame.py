@@ -40,20 +40,35 @@ def team_table() -> tuple[dict[tuple[str, str], str], dict[tuple[str, str], list
     return nick, codes
 
 
+def moneyline_rule(
+    event: dict[str, Any], names: list[str | None], codes: list[set[str]] | None = None
+) -> tuple[dict[str, Any] | None, str]:
+    """The moneyline market and the rule that chose it (Q3 addenda 1 and 3).
+
+    One tagged market: "tagged". Several tagged: the one whose question equals the event
+    title ("tagged_title"), else the smallest numeric Gamma id ("tagged_min_id"). None
+    tagged: the title-question market whose outcomes name the teams ("fallback").
+    """
+    ms = event.get("markets", [])
+    title = event.get("title", "").strip()
+    tagged = [m for m in ms if m.get("sportsMarketType") == "moneyline"]
+    if len(tagged) == 1:
+        return tagged[0], "tagged"
+    if tagged:
+        same = [m for m in tagged if m.get("question", "").strip() == title]
+        if len(same) == 1:
+            return same[0], "tagged_title"
+        return min(tagged, key=lambda m: int(m["id"])), "tagged_min_id"
+    for m in ms:
+        if m.get("question", "").strip() == title and outcomes_match(m, names, codes):
+            return m, "fallback"
+    return None, "none"
+
+
 def moneyline(
     event: dict[str, Any], names: list[str | None], codes: list[set[str]] | None = None
 ) -> dict[str, Any] | None:
-    """The moneyline market; fallback for mislabeled ones (Q3 addendum 1)."""
-    ms = event.get("markets", [])
-    tagged = [m for m in ms if m.get("sportsMarketType") == "moneyline"]
-    if tagged:
-        return tagged[0]
-    for m in ms:
-        if m.get("question", "").strip() == event.get("title", "").strip() and outcomes_match(
-            m, names, codes
-        ):
-            return m
-    return None
+    return moneyline_rule(event, names, codes)[0]
 
 
 def outcomes(m: dict[str, Any]) -> list[str]:
@@ -177,7 +192,7 @@ def game_sample(
                 for h in pm_codes.get((league, home), [home.lower()])
             ]
 
-        e, slug = None, slugs_for(date)[0]
+        e, slug, slug_rule = None, slugs_for(date)[0], "D"
         for sl in slugs_for(date):
             e = pm.event_by_slug(sl)
             if e is not None:
@@ -189,13 +204,12 @@ def game_sample(
                 mc = moneyline(cand, names, team_codes) if cand is not None else None
                 start_s = (mc or {}).get("gameStartTime")
                 if mc is not None and start_s and eastern_date(parse_pm_ts(start_s)) == date:
-                    e, slug = cand, sl
+                    e, slug, slug_rule = cand, sl, "D+1"
                     break
-        m = moneyline(e, names, team_codes) if e is not None else None
+        m, ml_rule = moneyline_rule(e, names, team_codes) if e is not None else (None, "none")
         if m is None:
-            skipped.append(
-                {"kalshi_event": ev, "slug": slug, "why": "no Polymarket moneyline" if e else "no event"}
-            )
+            why = "no tagged moneyline and no title market naming both teams" if e else "no event"
+            skipped.append({"kalshi_event": ev, "slug": slug, "why": why})
             continue
         if not outcomes_match(m, names, team_codes):
             skipped.append({"kalshi_event": ev, "slug": slug, "why": f"names {names} vs {outcomes(m)}"})
@@ -205,6 +219,11 @@ def game_sample(
             {
                 "kalshi_event": ev,
                 "slug": slug,
+                "match_rule": {
+                    "slug_date": slug_rule,
+                    "alias": slug.split("-")[1:3] != [away.lower(), home.lower()],
+                    "moneyline": ml_rule,
+                },
                 "game_start_utc": start,
                 "pm_condition_id": m["conditionId"],
                 "pm_market_id": m["id"],

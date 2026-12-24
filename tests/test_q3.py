@@ -89,3 +89,40 @@ def test_clustered_share_and_quantiles() -> None:
     assert out["n_minutes"] == 300
     lo, hi = out["violation_share"]["ci95"]
     assert lo < 0.1 < hi
+
+
+def _frame_module():  # type: ignore[no-untyped-def]
+    import importlib.util
+    from pathlib import Path
+
+    spec = importlib.util.spec_from_file_location(
+        "q3_frame", Path(__file__).resolve().parents[1] / "scripts/q3_frame.py"
+    )
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_moneyline_tie_break_and_fallback() -> None:
+    f = _frame_module()
+    names = ["Nuggets", "Thunder"]
+
+    def mk(i: str, q: str, typ: str | None, outs: str = '["Nuggets", "Thunder"]') -> dict[str, object]:
+        return {"id": i, "question": q, "sportsMarketType": typ, "outcomes": outs}
+
+    ev = {
+        "title": "Nuggets vs. Thunder",
+        "markets": [mk("9", "Nuggets vs Thunder", "moneyline"), mk("12", "Nuggets vs. Thunder", "moneyline")],
+    }
+    assert f.moneyline_rule(ev, names) == (ev["markets"][1], "tagged_title")
+    ev2 = {"title": "X", "markets": [mk("12", "A", "moneyline"), mk("9", "B", "moneyline")]}
+    assert f.moneyline_rule(ev2, names) == (ev2["markets"][1], "tagged_min_id")
+    ev3 = {"title": "Nuggets vs. Thunder", "markets": [mk("5", "Nuggets vs. Thunder", "totals")]}
+    assert f.moneyline_rule(ev3, names)[1] == "fallback"
+    ev4 = {
+        "title": "Rams vs. Cardinals",
+        "markets": [mk("5", "Rams vs. Cardinals", "totals", '["LAR", "Cardinals"]')],
+    }
+    codes = [{"la"}, {"ari"}]
+    assert f.moneyline_rule(ev4, ["Rams", "Cardinals"], codes) == (None, "none")  # addendum 3 item 5
