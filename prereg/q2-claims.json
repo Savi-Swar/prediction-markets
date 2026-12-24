@@ -1,0 +1,58 @@
+{
+  "question": "Q2 news absorption in next-FOMC-meeting markets (Kalshi, Polymarket leg)",
+  "prose": "prereg/q2-news-absorption.md",
+  "drafted_utc": "2026-12-24",
+  "windows_release_time_utc": {
+    "dev": ["2025-05-01T00:00:00Z", "2025-09-01T00:00:00Z"],
+    "heldout": ["2025-09-01T00:00:00Z", "2026-11-01T00:00:00Z"]
+  },
+  "resolution_minutes": 1,
+  "window_minutes": [-1, 60],
+  "moving_threshold_bp": 1.0,
+  "bucket_bp": {
+    "cut>25": -50,
+    "cut25": -25,
+    "hold": 0,
+    "hike25": 25,
+    "hike>25": 50
+  },
+  "placebo_days_per_release": 5,
+  "polymarket_leg_max_days_before_meeting": 21,
+  "seed": 20261224,
+  "bootstrap": {
+    "resamples": 2000,
+    "cluster": "release",
+    "ci": "percentile 95%"
+  },
+  "holm_family": ["C1"],
+  "claims": [
+    {
+      "id": "C1",
+      "kind": "test+band",
+      "statistic": "|M| releases vs placebos",
+      "test": "Mann-Whitney U one-sided (release > placebo)",
+      "band": "p < 0.05 and median(|M| release) >= 2 * median(|M| placebo)"
+    },
+    {
+      "id": "C2",
+      "kind": "band",
+      "band": "median tau50 over moving releases <= 2 minutes"
+    },
+    {
+      "id": "C3",
+      "kind": "band",
+      "band": "median tau90 over moving releases <= 15 minutes"
+    },
+    {
+      "id": "C4",
+      "kind": "band",
+      "band": "-2 <= median(tau50_polymarket - tau50_kalshi) <= 2 minutes, releases moving on both venues"
+    }
+  ],
+  "variants": [
+    "threshold_2bp",
+    "single_bucket_mid",
+    "kalshi_trade_prices",
+    "window_30min"
+  ]
+}

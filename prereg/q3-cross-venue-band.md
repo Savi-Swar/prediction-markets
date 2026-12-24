@@ -1,0 +1,132 @@
+# Pre-registration Q3: the cross-venue no-arbitrage band, Kalshi vs Polymarket
+
+Frozen on push. Never edited after that; corrections go in dated addenda appended at the end
+of this file. Machine-readable claims: `prereg/q3-claims.json`; this file wins on any gap.
+
+Author: Savitur Swarup (pipeline and text drafted with Claude Code). Drafted 2026-12-24.
+
+This is a measurement of how far apart matched contracts trade once costs are counted. No
+order is placed anywhere.
+
+## 1. Question
+
+For contracts on Kalshi and Polymarket that pay on the same fact, how far apart do their
+prices get, and how often does the gap exceed what a two-venue "box" (buy the outcome on one
+venue and its complement on the other) would cost once fees, capital lockup until both venues
+settle, and the risk that the two venues resolve differently are counted?
+
+## 2. Contract families, matching, windows
+
+Windows by event date (Kalshi `close_time`, UTC): **dev** 2025-05-01 to 2025-08-31
+(exploratory, pipeline debugging after this freeze) and **held-out** 2025-09-01 to
+2026-10-31 (scored once on a pinned commit, git tag `q3-heldout-pin`, recorded in an addendum
+before any held-out price is downloaded).
+
+- **FOMC decisions.** Kalshi `KXFEDDECISION-<YYMON>` against Polymarket's
+  "Fed Decision in <Month>?" event whose `endDate` is within 2 days of the statement. Buckets
+  are matched by meaning: Kalshi cut >25 / cut 25 / hold / hike 25 / hike >25 against
+  Polymarket "50+ bps decrease" / "25 bps decrease" / "No change" / "25 bps increase" /
+  "50+ bps increase". Polymarket events up to April 2026 have a combined "25+ bps increase"
+  bucket; it has no single Kalshi match and is left out (3 pairs for those meetings, 5 after).
+  All 13 meetings in the windows match (3 dev, 10 held-out; feasibility probe).
+  Measurement window: the 7 days before the Kalshi close (17:55 UTC on decision day; Kalshi
+  closes 1–5 minutes before the statement).
+- **NBA and NFL game winners.** Kalshi `KXNBAGAME` / `KXNFLGAME` events (two markets, one per
+  team) against the Polymarket event with slug `{nba|nfl}-{away}-{home}-{YYYY-MM-DD}` (team
+  codes lower-cased from the Kalshi tickers, away team first as in the Kalshi event code), its
+  `moneyline` market. Polymarket outcome index 0 is the first team in the slug; each pair is
+  checked against a team-code-to-nickname table and dropped (and counted) if the names
+  disagree. The feasibility probe matched 36 of 40 sampled NBA games and 28 of 30 NFL games.
+  Measurement window: the 24 hours before the Polymarket `gameStartTime` (pre-game only).
+- **Game sample.** Kalshi games in the window are shuffled with seed 20261224
+  (`default_rng(20261224).permutation` of the event tickers sorted alphabetically) and taken
+  in order, keeping those that match, until 200 NBA and 150 NFL games (held-out) or 40 NBA and
+  20 NFL (dev, or as many as exist). The game list is committed before any trade is pulled.
+- Every pair's rule texts (Kalshi `rules_primary` / `rules_secondary`, Polymarket
+  `description`) are stored, and differences in postponement, cancellation and tie handling
+  are tagged.
+
+## 3. Prices on a minute grid
+
+- **Kalshi:** 1-minute candlesticks (`period_interval=1`, at most 5,000 per request), last
+  `yes_bid.close` / `yes_ask.close` carried forward between candles for at most 60 minutes.
+- **Polymarket:** taker trades from Data API v2 (each fill once, on its taker side), read in
+  terms of outcome X: a taker buy of X at p is an ask for X at p; a taker sell of X at p a bid
+  at p; a taker buy of not-X at q a bid for X at 1 − q; a taker sell of not-X at q an ask for
+  X at 1 − q. Within minute t: `a_PM(t)` = lowest ask seen, `b_PM(t)` = highest bid seen.
+- **Matched minute:** Kalshi two-sided at both the start (end of minute t − 1) and the end of
+  minute t, and at least one Polymarket observation in minute t.
+- **Executable edge** (dollars per $1 payout), taking the worse Kalshi quote of the two minute
+  ends so that asynchrony inside the minute cannot create an edge:
+  - sell X on Kalshi (buy not-X at 1 − bid) and buy X on Polymarket:
+    `e1 = min(b_K(t−1), b_K(t)) − a_PM(t)`;
+  - buy X on Kalshi and buy not-X on Polymarket: `e2 = b_PM(t) − max(a_K(t−1), a_K(t))`;
+  - `g(t)` = the larger of the edges that have an observation.
+- **Price gap** (where both venues trade, no costs): `d(t)` = Polymarket's volume-weighted
+  average X price in minute t minus Kalshi's mid at the end of minute t.
+
+## 4. Cost band
+
+For the direction that gives `g(t)`, per $1 payout:
+
+- Kalshi taker fee on the Kalshi leg at its price P: `ceil_to_cent(0.07 × m × 100 × P(1−P)) / 100`,
+  with the series' fee multiplier m at that time (`/series/fee_changes` history; a series with
+  no recorded change uses its current settings).
+- Polymarket taker fee on its leg at price p: `rate × p(1−p)`, with the category rate on that
+  date from `data_static/polymarket_fee_schedule.csv` (economics: 0 before 2026-03-30, 0.05
+  after; sports: 0 before 2026-03-30, 0.03, then 0.05 from 2026-07-10), and only for markets
+  whose Gamma `feesEnabled` is true.
+- Capital: both legs paid up front and idle until the later of the two measured settlement
+  times (Kalshi `settlement_ts`; Polymarket `closedTime` / `umaEndDate`), at the 3-month
+  Treasury bill rate on that day (FRED series DTB3, public CSV): `(leg prices) × r × days / 365`.
+- Resolution risk: `ρ × $1`, where ρ is the share of the family's matched pairs (dev and
+  held-out together) whose two venues resolved differently, measured after the pull.
+- Violation: `g(t) > c(t)`.
+
+## 5. Claims (held-out)
+
+All shares and quantiles are minute-weighted; 95% CIs from an event-clustered bootstrap
+(meeting or game; 2,000 resamples, seed 20261224) are reported, and bands are scored on the
+point values. There are no hypothesis tests in Q3 (it is a measurement), so no correction.
+
+| id  | claim                                                                                                | scored as |
+| --- | ---------------------------------------------------------------------------------------------------- | --------- |
+| C1  | FOMC: violations are rare: at most 2% of matched minutes.                                            | band      |
+| C2  | Games (NBA and NFL pooled): at most 5% of matched minutes.                                           | band      |
+| C3  | Prices are close: median `                                                                           | d         | ` ≤ 2c in each of FOMC, NBA and NFL.       | band |
+| C4  | Tails are bounded: 95th percentile of `                                                              | d         | ` ≤ 6c for FOMC and ≤ 8c for games pooled. | band |
+| C5  | The venues resolve the same way: no FOMC pair resolves differently, and at most 1% of game pairs do. | band      |
+
+Also reported, not scored: the median cost band `c(t)` and its parts, the distribution of
+`g(t)`, the share of event-level minutes in violation, dev results, the rule-difference tags,
+and the number of matched minutes per family.
+
+## 6. Robustness variants (seven; reported, not scored)
+
+1. No capital cost.
+2. Kalshi leg as a maker (maker fee by the series' regime instead of the taker fee; fill risk
+   ignored).
+3. No carry-forward: the Kalshi quote must come from a candle in the same minute.
+4. Resolution risk at the rule-of-three upper bound `3 / n_pairs` when no pair mismatched.
+5. Polymarket fee lower bound (economics 0.01, sports 0.03 throughout their fee periods).
+6. FOMC window the last 48 hours only.
+7. Game window the last 6 hours before start only.
+
+## 7. What was looked at before this freeze
+
+Structural metadata on both venues (tickers, slugs, titles, bucket labels, open/close/start
+times, fee flags and the current fee schedule, rule texts for one FOMC meeting), Polymarket
+trade counts and timestamps in the last 48 hours (and 7 days for two meetings) before each
+FOMC close and for 10 NBA and 10 NFL games, and candle field names for one Kalshi market.
+No price, quote, gap or outcome was read for any pair.
+
+## 8. Limits stated now
+
+- Polymarket's side is trades, not quotes: minutes without a Polymarket trade are not
+  measured, which favours active minutes, and a trade shows one side of the book at a time.
+- Top-of-book only on Kalshi, no depth on either venue: a violation is a price observation,
+  not proof that size could be done.
+- Polymarket fee rates between 2026-03-30 and 2026-07-10 are taken from a later table and the
+  pre-start zero is an inference; variant 5 bounds it.
+- Leaving out the combined "25+ bps increase" bucket drops part of the 2025 FOMC pairs.
+- Game slugs that do not follow the pattern are unmatched; the match rate is reported.

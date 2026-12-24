@@ -1,0 +1,79 @@
+{
+  "question": "Q1 favorite-longshot bias, makers vs takers (Kalshi)",
+  "prose": "prereg/q1-favorite-longshot.md",
+  "drafted_utc": "2026-12-24",
+  "windows_close_time_utc": {
+    "paper": ["2021-01-01T00:00:00Z", "2025-05-01T00:00:00Z"],
+    "dev": ["2025-05-01T00:00:00Z", "2025-09-01T00:00:00Z"],
+    "heldout": ["2025-09-01T00:00:00Z", "2026-11-01T00:00:00Z"]
+  },
+  "sample_targets_markets": { "paper": 10000, "dev": 6000, "heldout": 30000 },
+  "seed": 20261224,
+  "bootstrap": {
+    "resamples": 2000,
+    "cluster": "event",
+    "ci": "percentile 95%"
+  },
+  "paper_reference": {
+    "taker_mean": -0.3146,
+    "maker_mean": -0.0964,
+    "gap_pp": 21.82,
+    "psi": 0.034,
+    "psi_se": 0.005
+  },
+  "holm_family": ["C1", "C2", "C3"],
+  "alpha_familywise": 0.05,
+  "claims": [
+    {
+      "id": "C0",
+      "window": "paper",
+      "kind": "gate",
+      "rule": "abs(taker_mean - -0.3146) <= 0.05 and abs(maker_mean - -0.0964) <= 0.05"
+    },
+    {
+      "id": "C1",
+      "window": "heldout",
+      "kind": "test+band",
+      "statistic": "gap_pp = 100 * (mean(R_maker) - mean(R_taker))",
+      "h0": "gap_pp <= 0",
+      "band": "gap_pp >= 5 and ci_low > 0"
+    },
+    {
+      "id": "C2",
+      "window": "heldout",
+      "kind": "test+band",
+      "statistic": "taker mean return, positions priced 1-10c",
+      "h0": "mean >= 0",
+      "band": "mean <= -0.40 and ci_high < -0.20"
+    },
+    {
+      "id": "C3",
+      "window": "heldout",
+      "kind": "test",
+      "statistic": "psi, Mincer-Zarnowitz slope of 100*(Y-P) on 100*P, Yes prices, CR1 by event",
+      "h0": "psi <= 0"
+    },
+    {
+      "id": "C4",
+      "window": "heldout",
+      "kind": "band",
+      "band": "0.005 <= psi <= 0.030 and 5 <= gap_pp <= 20"
+    },
+    {
+      "id": "C5",
+      "window": "heldout",
+      "kind": "sign",
+      "statistic": "beta, OLS slope of monthly gap_pp on ln(monthly Kalshi non-combo volume), 14 months",
+      "band": "beta < 0"
+    }
+  ],
+  "variants": [
+    "maker_fee_never",
+    "maker_fee_always_after_2025-04-30",
+    "subcent_kept",
+    "day0_only",
+    "exclude_sports",
+    "dollar_weighted",
+    "no_spread_filter"
+  ]
+}

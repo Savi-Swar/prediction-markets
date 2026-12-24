@@ -186,16 +186,28 @@ means a fixed number we chose.
   three releases.
 - Savi: ______
 
-### D-Q2-3 Absorption metric
+### D-Q2-3 Absorption metric (revised 2026-12-24 after the granularity probe)
 
-- **Default:** price path from the last trade at each second in [−30, +60] minutes. Move
-  M = p(+60m) − p(−1m). Absorption times τ50 and τ90: first time |p(t) − p(−1m)| reaches 50% /
-  90% of |M|, for events with |M| ≥ 2c. Placebo: the same clock window on non-release weekdays
-  two weeks around each release.
-- **Alternatives:** half-life from an exponential fit; volatility-ratio (variance in the first
-  5 minutes over the next 55).
-- **Why:** first-passage times are model-free and read directly off the trade tape; the
-  placebo shows what "no news" looks like at that hour.
+- **Granularity finding** (`results/feasibility/q2_granularity.json`, timestamps and counts
+  only): Kalshi trade timestamps carry microseconds, but trading is thin at the second scale.
+  The busiest next-meeting bucket had a median of 140 trades in the hour after a release (min
+  4), its first post-release trade came a median 18 s later (90th percentile 178 s), and 32 of
+  47 releases had a trade in the first 60 s. A per-second trade path would be mostly empty, so
+  the question is narrowed to **1-minute resolution**.
+- **Default:** Kalshi 1-minute candlesticks (emitted only in minutes with activity; the last
+  bid and ask are carried forward). For each minute, the mid `(yes_bid + yes_ask) / 2` of each
+  of the meeting's five buckets, and the implied expected rate change
+  `E(t) = Σ mid_b × Δ_b / Σ mid_b` with Δ = −50, −25, 0, +25, +50 bp. Move
+  M = E(+60m) − E(−1m). Absorption times τ50 / τ90 = first minute after the release where
+  |E(t) − E(−1m)| reaches 50% / 90% of |M|, for releases with |M| ≥ 1 bp. Placebo: the same
+  clock window on five nearby weekdays without a release. Polymarket leg: last taker trade
+  price per minute per bucket, only for releases close enough to the meeting that the trade
+  pull stays small (Polymarket trades can only be paged back from the newest).
+- **Alternatives:** per-second last-trade path (too sparse, see above); one bucket instead of
+  the implied expectation; half-life from an exponential fit; volatility ratio.
+- **Why:** quotes move without trades, so candle bid/ask see absorption that the trade tape
+  misses; the implied expectation folds the five buckets into one number in basis points and
+  needs no choice of bucket; first-passage times are model-free.
 - Savi: ______
 
 ---
@@ -215,7 +227,9 @@ means a fixed number we chose.
 ### D-Q3-2 Matching rules
 
 - **Default:** FOMC: same meeting, same outcome bucket (cut 50+, cut 25, hold, hike 25, hike
-  50+). Games: same league, same scheduled date (US Eastern) and the same two teams, matched
+  50+). Polymarket's events up to April 2026 list a combined "25+ bps increase" bucket; it has
+  no single Kalshi match and is left out of Q3 (in Q2 Kalshi's two hike buckets are summed to
+  match it). Games: same league, same scheduled date (US Eastern) and the same two teams, matched
   outcome = the same team wins. Every matched pair's rule texts are stored, and differences in
   postponement, cancellation or tie handling are tagged.
 - **Alternatives:** fuzzy text matching on titles; manual matching.
@@ -226,7 +240,8 @@ means a fixed number we chose.
 
 - **Default:** box trade = buy outcome X on one venue and not-X on the other. Cost band =
   Kalshi taker fee (series regime at trade time) + Polymarket taker fee (category rate in force
-  on the trade date, from Polymarket's changelog; zero before a category's fee start) + capital
+  on the trade date, from Polymarket's changelog, in `data_static/polymarket_fee_schedule.csv`;
+  zero before a category's fee start; Gamma only exposes today's schedule) + capital
   cost (both legs fully paid up front, earning nothing, until the later of the two measured
   settlement times, at the 3-month Treasury bill rate) + resolution risk (the measured share of
   matched pairs that resolved differently, times the $1 at stake).
@@ -248,8 +263,11 @@ means a fixed number we chose.
 
 ### D-Q3-5 Sampling
 
-- **Default:** every FOMC meeting in the windows; a seeded random sample of NBA and NFL games,
-  sized so the Polymarket trade pull stays under about 500 MB.
+- **Default:** every FOMC meeting in the windows (13: 3 dev, 10 held-out), last 7 days before
+  the Kalshi close; a seeded random sample of 200 NBA and 150 NFL held-out games (40 / 20
+  dev), last 24 hours before game start. Measured sizes: about 7k Polymarket trades per NBA
+  game and 2.4k per NFL game (median of 10 each), about 0.1 MB per 1k trades, so roughly
+  150–250 MB for games plus under 300 MB for FOMC (shared with Q2).
 - **Alternatives:** all games (several GB of Polymarket trades).
 - **Why:** download limit; games are many and similar, so a random sample bounds the error.
 - Savi: ______
