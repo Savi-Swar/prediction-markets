@@ -24,7 +24,7 @@ import pandas as pd
 
 from prediction_markets import flb, q1
 from prediction_markets.http import CachedClient
-from prediction_markets.kalshi import BASE, Kalshi, parse_ts
+from prediction_markets.kalshi import BASE, Kalshi, parse_ts, path_ticker
 
 NET_CAP = 900e6
 CHUNK = 500
@@ -68,7 +68,7 @@ def one_market(
         return rec, []
     candles = (
         k.c.get(
-            f"historical/markets/{t}/candlesticks",
+            f"historical/markets/{path_ticker(t)}/candlesticks",
             {"start_ts": int(close - 10 * q1.DAY), "end_ts": int(close + 3600), "period_interval": 60},
         ).get("candlesticks")
         or []

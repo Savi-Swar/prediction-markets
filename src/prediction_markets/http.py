@@ -18,7 +18,7 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 
 import httpx
 
@@ -96,7 +96,8 @@ def cache_key(url: str) -> str:
 
 
 def build_url(base: str, path: str, params: dict[str, Any] | None = None) -> str:
-    url = base.rstrip("/") + "/" + path.lstrip("/")
+    # Escape each path segment: Kalshi tickers can hold "%", ",", "&", "(" and ">".
+    url = base.rstrip("/") + "/" + quote(path.lstrip("/"), safe="/")
     if params:
         clean = {k: v for k, v in sorted(params.items()) if v is not None and v != ""}
         if clean:

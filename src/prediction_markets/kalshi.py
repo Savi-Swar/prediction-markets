@@ -53,6 +53,15 @@ class Trade:
         )
 
 
+def path_ticker(ticker: str) -> str:
+    """A ticker ready to sit in a URL path (the client then percent-encodes the path).
+
+    Kalshi unescapes path parameters twice, so a literal "%" in a ticker (GPT%-23DEC31) must
+    reach the wire as "%2525": "%25" alone is rejected with "invalid URL escape".
+    """
+    return ticker.replace("%", "%25")
+
+
 class Kalshi:
     def __init__(self, client: CachedClient | None = None, *, rate: float = 8.0) -> None:
         self.c = client or CachedClient(BASE, rate=rate)
