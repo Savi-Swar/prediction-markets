@@ -7,8 +7,11 @@ error bars clustered by event.
 
 **Status: Q2 and Q3 scored; Q1 not yet run.** The three predictions were frozen in
 [`prereg/`](prereg/) on 2026-12-24 (commit `2e470b6`, tag `prereg-freeze`). Later changes are
-dated addenda appended to the frozen text: some were written before any data was read, and
-some after the dev-window results were seen but before the held-out pins, and each says which.
+dated addenda appended to the frozen text, each saying when it was written: some before any
+data was read, some after the dev-window results were seen but before the held-out pins, the
+pin addenda at the pins, and two after the pins (Q2 addendum 4, Q3 addendum 5) recording that
+both held-out runs were interrupted and resumed unchanged, after one held-out value had been
+seen.
 Q2 and Q3 were each scored once on their held-out windows from pin `9f6a7c9`, and a second,
 independent implementation reproduced every scored number and verdict. Q1's held-out window
 has not been read.
