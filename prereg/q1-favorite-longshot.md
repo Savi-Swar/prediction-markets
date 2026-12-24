@@ -163,3 +163,20 @@ analyses: 1 primary + 7 variants.
   trade, not a quote.
 - Sampling 30,000 markets by event, not all of them, adds sampling error; the event bootstrap
   covers it.
+
+## Addendum 2026-12-24 (1): snapshot anchor
+
+Added after the push of `2e470b6`, before any trade was downloaded or any analysis run.
+
+Section 3 "Snapshots" anchors the daily marks at `close_time`. That misstates BDW's rule and
+the pipeline. BDW footnote 3 anchors them at the clock time of the closing-day trade ("the
+last trade on a market was at 5:57pm ... we also record the last trade before 5.57pm for each
+of the previous days"), and `src/prediction_markets/flb.py::snapshots` does that. The rule
+that is scored is:
+
+- day 0: the last regular trade at or before `close_time`, at time `t0`;
+- for d = 1 … 10: the last regular trade at or before `t0 − d × 24h`, kept only if it falls in
+  `(t0 − (d+1) × 24h, t0 − d × 24h]`; the first day with no such trade ends the series, as
+  does `t0 − d × 24h` reaching `open_time`.
+
+Nothing else changes.
