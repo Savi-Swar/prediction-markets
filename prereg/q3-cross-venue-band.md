@@ -243,3 +243,32 @@ and 20 NFL games): violation share FOMC 34.8%, games 0.45% (NBA 0.35%, NFL 1.8%)
 resolved differently. The FOMC violations are edges of about 0.3–1c in buckets priced near 0
 or 1, where both venues' fees are a fraction of a cent. They persist with no carry-forward
 (33.4%), so they are not stale quotes. C1's band (≤ 2%) was not changed after seeing this.
+
+## Addendum 2026-12-24 (5): held-out run interrupted and resumed; a scorer gap
+
+**What happened.** The held-out run started at 07:38:27Z from a clean checkout of
+`q3-heldout-pin` (`9f6a7c9`), with every fetch going through the cache. The verifier had
+asked at 07:38Z to hold the run until it had read the pinned scorer, but that request was
+read only after the start. The run was stopped at about 07:42Z, after 20 of 738 pairs. It
+wrote no result file, and its log shows only progress counts, so no held-out value was seen.
+
+**Gap in the pinned scorer.** Addendum (3) item 2 says a family enters a claim only if at
+least 5 of its events have a matched minute; otherwise the claim is undetermined. The pinned
+code counts every event of the family in `n_events`, whether or not it has a matched minute.
+So a family with fewer than 5 matched events can still get "in" or "out". **The frozen text
+governs.** The write-up reports, per family, how many events have a matched minute. Any claim
+naming a family with fewer than 5 is reported as undetermined, whatever the result JSON says.
+The pinned code is not changed for this. A new pin would come after held-out data was already
+downloaded, which is a weaker guarantee than a disclosed gap.
+
+**Resumption.** Apart from this gap, the verifier's pass at 07:47Z found the scorer matches
+the frozen rules. The run resumes unchanged from the same checkout of the pin and the same
+cache. Pages already fetched are replayed from the cache, so the result equals that of an
+uninterrupted run.
+
+**Not scored until checked.** Held-out numbers are reported as scored only after the verifier
+has recomputed every scored number and verdict from the cache with its own code.
+
+**Reported outside the result JSON.** Section 5 lists the cost components and the event-level
+violation share as reported. The pinned output has neither, so the write-up computes them from
+the cached held-out data and marks them as computed outside the pinned run.
