@@ -1,0 +1,375 @@
+{
+ "generated_utc": "2026-12-24T20:02:19Z",
+ "git_commit": "38c6861727f98f73d6cb04468dfe4a77903e546b",
+ "note": "paper window only; diagnostic, not scored; the pipeline is unchanged",
+ "c0": {
+  "taker_mean": {
+   "point": -0.27509826244047647,
+   "ci95": [
+    -0.31609198846519365,
+    -0.2292957522679067
+   ]
+  },
+  "maker_mean": {
+   "point": -0.0387706497080099,
+   "ci95": [
+    -0.09398116266275348,
+    0.015281547852678141
+   ]
+  },
+  "taker_off_pp": 3.9501737559523518,
+  "maker_off_pp": 5.76293502919901,
+  "tolerance_pp": 5.0,
+  "bdw_maker_inside_our_ci95": false,
+  "bdw_taker_inside_our_ci95": true
+ },
+ "sample": {
+  "markets_analysed": 7774,
+  "events_analysed": 2358,
+  "yes_prices": 20628,
+  "snapshots_per_market": 2.6534602521224593,
+  "day0_share": 0.3768663951910025,
+  "frame_events": 2726,
+  "frame_markets": 10016,
+  "listing_qualifying_events_in_window": 11012,
+  "markets_analysed_scaled_to_window": 31403.994130594274,
+  "events_analysed_scaled_to_window": 9525.420396184885,
+  "bdw": {
+   "yes_contracts": 46282,
+   "events": 12403,
+   "yes_prices": 156986
+  },
+  "bdw_snapshots_per_market": 3.391945032626075,
+  "bdw_day0_share": 0.2948160982507994
+ },
+ "by_price_range": [
+  {
+   "role": "taker",
+   "range": "1-10c",
+   "n": 7145,
+   "share": 0.3463738607717665,
+   "mean": -0.6753569546800658,
+   "bdw_figure6": -0.73,
+   "contribution_pp": 1.8926922571792193
+  },
+  {
+   "role": "taker",
+   "range": "11-20c",
+   "n": 1631,
+   "share": 0.07906728718247043,
+   "mean": -0.28911450828417923,
+   "bdw_figure6": -0.325,
+   "contribution_pp": 0.2837368479178965
+  },
+  {
+   "role": "taker",
+   "range": "21-30c",
+   "n": 1135,
+   "share": 0.05502229978669769,
+   "mean": -0.2204128883428513,
+   "bdw_figure6": -0.23,
+   "contribution_pp": 0.05275049316881802
+  },
+  {
+   "role": "taker",
+   "range": "31-40c",
+   "n": 900,
+   "share": 0.04363001745200698,
+   "mean": -0.042818849387865794,
+   "bdw_figure6": -0.105,
+   "contribution_pp": 0.271296468639329
+  },
+  {
+   "role": "taker",
+   "range": "41-49c",
+   "n": 677,
+   "share": 0.032819468683343025,
+   "mean": -0.0635266205034082,
+   "bdw_figure6": -0.075,
+   "contribution_pp": 0.03765502190805046
+  },
+  {
+   "role": "taker",
+   "range": "50-59c",
+   "n": 701,
+   "share": 0.03398293581539655,
+   "mean": -0.01994532571695237,
+   "bdw_figure6": -0.035,
+   "contribution_pp": 0.05116020298825088
+  },
+  {
+   "role": "taker",
+   "range": "60-69c",
+   "n": 869,
+   "share": 0.04212720573977118,
+   "mean": -0.033314938089249735,
+   "bdw_figure6": -0.02,
+   "contribution_pp": -0.056092113629813936
+  },
+  {
+   "role": "taker",
+   "range": "70-79c",
+   "n": 984,
+   "share": 0.0477021524141943,
+   "mean": -0.011352034254918689,
+   "bdw_figure6": -0.005,
+   "contribution_pp": -0.030300570616831446
+  },
+  {
+   "role": "taker",
+   "range": "80-89c",
+   "n": 1418,
+   "share": 0.06874151638549544,
+   "mean": 0.005028865286583135,
+   "bdw_figure6": 0.007,
+   "contribution_pp": -0.013549878920036429
+  },
+  {
+   "role": "taker",
+   "range": "90-99c",
+   "n": 5168,
+   "share": 0.2505332557688579,
+   "mean": 0.00017979617551248437,
+   "bdw_figure6": 0.005,
+   "contribution_pp": -0.12076213576183577
+  },
+  {
+   "role": "taker",
+   "range": "all",
+   "n": 20628,
+   "mean": -0.27509826244047647,
+   "bdw": -0.3146
+  },
+  {
+   "role": "maker",
+   "range": "1-10c",
+   "n": 5168,
+   "share": 0.2505332557688579,
+   "mean": -0.18013477320752863,
+   "bdw_figure6": -0.35,
+   "contribution_pp": 4.255688831023327
+  },
+  {
+   "role": "maker",
+   "range": "11-20c",
+   "n": 1418,
+   "share": 0.06874151638549544,
+   "mean": -0.09163123180052793,
+   "bdw_figure6": -0.12,
+   "contribution_pp": 0.19501121440203312
+  },
+  {
+   "role": "maker",
+   "range": "21-30c",
+   "n": 984,
+   "share": 0.0477021524141943,
+   "mean": -0.012119703978804904,
+   "bdw_figure6": -0.04,
+   "contribution_pp": 0.13299501301559036
+  },
+  {
+   "role": "maker",
+   "range": "31-40c",
+   "n": 869,
+   "share": 0.04212720573977118,
+   "mean": 0.016143431529824465,
+   "bdw_figure6": -0.01,
+   "contribution_pp": 0.11013497188005361
+  },
+  {
+   "role": "maker",
+   "range": "41-49c",
+   "n": 614,
+   "share": 0.02976536746170254,
+   "mean": -0.011038588615961683,
+   "bdw_figure6": -0.012,
+   "contribution_pp": 0.0028616763127764537
+  },
+  {
+   "role": "maker",
+   "range": "50-59c",
+   "n": 764,
+   "share": 0.037037037037037035,
+   "mean": 0.013837725985993242,
+   "bdw_figure6": 0.035,
+   "contribution_pp": -0.07837879264446948
+  },
+  {
+   "role": "maker",
+   "range": "60-69c",
+   "n": 900,
+   "share": 0.04363001745200698,
+   "mean": 0.001176254492855213,
+   "bdw_figure6": 0.035,
+   "contribution_pp": -0.147573060676897
+  },
+  {
+   "role": "maker",
+   "range": "70-79c",
+   "n": 1135,
+   "share": 0.05502229978669769,
+   "mean": 0.06245058361417047,
+   "bdw_figure6": 0.06,
+   "contribution_pp": 0.013483674627125674
+  },
+  {
+   "role": "maker",
+   "range": "80-89c",
+   "n": 1631,
+   "share": 0.07906728718247043,
+   "mean": 0.043918433824312736,
+   "bdw_figure6": 0.052,
+   "contribution_pp": -0.0638987513697204
+  },
+  {
+   "role": "maker",
+   "range": "90-99c",
+   "n": 7145,
+   "share": 0.3463738607717665,
+   "mean": 0.015624974515374293,
+   "bdw_figure6": 0.018,
+   "contribution_pp": -0.08226467465411413
+  },
+  {
+   "role": "maker",
+   "range": "all",
+   "n": 20628,
+   "mean": -0.0387706497080099,
+   "bdw": -0.0964
+  }
+ ],
+ "by_day": [
+  {
+   "role": "maker",
+   "day": 0,
+   "n": 7774,
+   "mean": -0.2688154122182869
+  },
+  {
+   "role": "maker",
+   "day": 1,
+   "n": 5020,
+   "mean": 0.02529344255466256
+  },
+  {
+   "role": "maker",
+   "day": 2,
+   "n": 1968,
+   "mean": -0.03286470409278437
+  },
+  {
+   "role": "maker",
+   "day": 3,
+   "n": 1495,
+   "mean": 0.1939979730290603
+  },
+  {
+   "role": "maker",
+   "day": 4,
+   "n": 1157,
+   "mean": 0.2532689819428133
+  },
+  {
+   "role": "maker",
+   "day": 5,
+   "n": 903,
+   "mean": 0.12471019046675598
+  },
+  {
+   "role": "maker",
+   "day": 6,
+   "n": 685,
+   "mean": 0.24754916354091575
+  },
+  {
+   "role": "maker",
+   "day": 7,
+   "n": 483,
+   "mean": 0.08075449460259407
+  },
+  {
+   "role": "maker",
+   "day": 8,
+   "n": 432,
+   "mean": 0.2718993986237772
+  },
+  {
+   "role": "maker",
+   "day": 9,
+   "n": 374,
+   "mean": 0.1177351245388759
+  },
+  {
+   "role": "maker",
+   "day": 10,
+   "n": 337,
+   "mean": 0.4806324924598685
+  },
+  {
+   "role": "taker",
+   "day": 0,
+   "n": 7774,
+   "mean": -0.554558216612208
+  },
+  {
+   "role": "taker",
+   "day": 1,
+   "n": 5020,
+   "mean": -0.11179865681142002
+  },
+  {
+   "role": "taker",
+   "day": 2,
+   "n": 1968,
+   "mean": -0.12505927367965602
+  },
+  {
+   "role": "taker",
+   "day": 3,
+   "n": 1495,
+   "mean": -0.1575476569875472
+  },
+  {
+   "role": "taker",
+   "day": 4,
+   "n": 1157,
+   "mean": 0.012918077982065268
+  },
+  {
+   "role": "taker",
+   "day": 5,
+   "n": 903,
+   "mean": -0.13746567011241817
+  },
+  {
+   "role": "taker",
+   "day": 6,
+   "n": 685,
+   "mean": -0.0799134815423031
+  },
+  {
+   "role": "taker",
+   "day": 7,
+   "n": 483,
+   "mean": 0.00524803138436665
+  },
+  {
+   "role": "taker",
+   "day": 8,
+   "n": 432,
+   "mean": -0.11962969826146669
+  },
+  {
+   "role": "taker",
+   "day": 9,
+   "n": 374,
+   "mean": -0.05719183979560023
+  },
+  {
+   "role": "taker",
+   "day": 10,
+   "n": 337,
+   "mean": -0.25593688240643536
+  }
+ ]
+}
