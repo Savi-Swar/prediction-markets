@@ -1,0 +1,2498 @@
+{
+ "window": "dev",
+ "git_commit": "5e4a742521fc654b3b62b28500f462112d8f32be",
+ "git_dirty": false,
+ "git_tags_at_head": [],
+ "prereg_sha256": {
+  "prereg/q2-news-absorption.md": "bf919ead66637ef1bc4e9b123918054ae0da2c9e88eb9585a93ef543480a810b",
+  "prereg/q2-claims.json": "b1ce364eb3beade153c49be43846587491aea5b3e89fcb12f61bd6baee80291d"
+ },
+ "generated_utc": "2026-12-24T07:31:17Z",
+ "elapsed_s": 2.2,
+ "network_mb": 0.000188,
+ "primary": {
+  "n_releases_measured": 8,
+  "n_placebos_measured": 37,
+  "n_moving": 6,
+  "median_abs_move_release": 2.481510881238146,
+  "median_abs_move_release_ci95": [
+   0.24875621890547284,
+   4.679802955665024
+  ],
+  "median_abs_move_placebo": 0.18621023901232014,
+  "mann_whitney_p_one_sided": 0.000850293758765865,
+  "mann_whitney_p_placebo_median_per_release": 0.010334110334110334,
+  "median_pre_release_share_of_move": -0.04103773010902514,
+  "median_tau50": 12.0,
+  "median_tau50_ci95": [
+   2.0,
+   41.5
+  ],
+  "median_tau90": 35.5,
+  "median_tau90_ci95": [
+   3.5,
+   56.0
+  ]
+ },
+ "by_kind": {
+  "CPI": {
+   "n_releases_measured": 3,
+   "n_placebos_measured": 12,
+   "n_moving": 1,
+   "median_abs_move_release": 0.24875621890547284,
+   "median_abs_move_release_ci95": [
+    0.03553660270078263,
+    1.7940600030152254
+   ],
+   "median_abs_move_placebo": 0.2577481308953895,
+   "mann_whitney_p_one_sided": 0.35862385936353935,
+   "mann_whitney_p_placebo_median_per_release": 0.65,
+   "median_pre_release_share_of_move": -0.009902453443688786,
+   "median_tau50": 3.0,
+   "median_tau50_ci95": [
+    3.0,
+    3.0
+   ],
+   "median_tau90": 4.0,
+   "median_tau90_ci95": [
+    4.0,
+    4.0
+   ]
+  },
+  "EMPSIT": {
+   "n_releases_measured": 2,
+   "n_placebos_measured": 10,
+   "n_moving": 2,
+   "median_abs_move_release": 8.327956938381329,
+   "median_abs_move_release_ci95": [
+    4.679802955665024,
+    11.976110921097634
+   ],
+   "median_abs_move_placebo": 0.11766353874193136,
+   "mann_whitney_p_one_sided": 0.020451850368734037,
+   "mann_whitney_p_placebo_median_per_release": 0.16666666666666666,
+   "median_pre_release_share_of_move": -0.031546101267725335,
+   "median_tau50": 3.5,
+   "median_tau50_ci95": [
+    1.0,
+    6.0
+   ],
+   "median_tau90": 13.5,
+   "median_tau90_ci95": [
+    3.0,
+    24.0
+   ]
+  },
+  "FOMC": {
+   "n_releases_measured": 3,
+   "n_placebos_measured": 15,
+   "n_moving": 3,
+   "median_abs_move_release": 3.168961759461067,
+   "median_abs_move_release_ci95": [
+    1.2562814070351758,
+    3.7084315265776375
+   ],
+   "median_abs_move_placebo": 0.21076881601842912,
+   "mann_whitney_p_one_sided": 0.004522097656790128,
+   "mann_whitney_p_placebo_median_per_release": 0.05,
+   "median_pre_release_share_of_move": -0.11497276709839176,
+   "median_tau50": 34.0,
+   "median_tau50_ci95": [
+    18.0,
+    49.0
+   ],
+   "median_tau90": 56.0,
+   "median_tau90_ci95": [
+    47.0,
+    56.0
+   ]
+  }
+ },
+ "variants": {
+  "threshold_2bp": {
+   "n_releases_measured": 8,
+   "n_placebos_measured": 37,
+   "n_moving": 4,
+   "median_abs_move_release": 2.481510881238146,
+   "median_abs_move_release_ci95": [
+    0.24875621890547284,
+    4.679802955665024
+   ],
+   "median_abs_move_placebo": 0.18621023901232014,
+   "mann_whitney_p_one_sided": 0.000850293758765865,
+   "mann_whitney_p_placebo_median_per_release": 0.010334110334110334,
+   "median_pre_release_share_of_move": -0.036086503387180745,
+   "median_tau50": 12.0,
+   "median_tau50_ci95": [
+    1.0,
+    34.0
+   ],
+   "median_tau90": 35.5,
+   "median_tau90_ci95": [
+    3.0,
+    56.0
+   ]
+  },
+  "single_bucket_mid": {
+   "n_releases_measured": 8,
+   "n_placebos_measured": 37,
+   "n_moving": 6,
+   "median_abs_move_release": 7.2499999999999964,
+   "median_abs_move_release_ci95": [
+    1.0,
+    18.0
+   ],
+   "median_abs_move_placebo": 0.0,
+   "mann_whitney_p_one_sided": 2.41826236255513e-05,
+   "mann_whitney_p_placebo_median_per_release": 0.001154310329973333,
+   "median_pre_release_share_of_move": -0.04103773010902514,
+   "median_tau50": 5.0,
+   "median_tau50_ci95": [
+    1.0,
+    32.5
+   ],
+   "median_tau90": 11.0,
+   "median_tau90_ci95": [
+    1.5,
+    40.5
+   ]
+  },
+  "kalshi_trade_prices": {
+   "n_releases_measured": 9,
+   "n_placebos_measured": 43,
+   "n_moving": 5,
+   "median_abs_move_release": 1.4705882352941175,
+   "median_abs_move_release_ci95": [
+    0.0707013574660631,
+    4.587854559299448
+   ],
+   "median_abs_move_placebo": 0.23514851485148514,
+   "mann_whitney_p_one_sided": 0.0014574782852921641,
+   "mann_whitney_p_placebo_median_per_release": 0.010842055682495999,
+   "median_pre_release_share_of_move": 0.0,
+   "median_tau50": 1.0,
+   "median_tau50_ci95": [
+    1.0,
+    7.0
+   ],
+   "median_tau90": 5.0,
+   "median_tau90_ci95": [
+    2.0,
+    59.0
+   ]
+  },
+  "window_30min": {
+   "n_releases_measured": 8,
+   "n_placebos_measured": 37,
+   "n_moving": 5,
+   "median_abs_move_release": 1.426890091578366,
+   "median_abs_move_release_ci95": [
+    0.23031825795644867,
+    4.679802955665024
+   ],
+   "median_abs_move_placebo": 0.11306532663316915,
+   "mann_whitney_p_one_sided": 0.002285481173398667,
+   "mann_whitney_p_placebo_median_per_release": 0.005205905205905206,
+   "median_pre_release_share_of_move": -0.009902453443688786,
+   "median_tau50": 3.0,
+   "median_tau50_ci95": [
+    1.0,
+    6.0
+   ],
+   "median_tau90": 5.0,
+   "median_tau90_ci95": [
+    3.0,
+    20.0
+   ]
+  }
+ },
+ "polymarket_leg": {
+  "n_releases_in_leg": 4,
+  "n_moving_both": 0,
+  "median_tau50_diff_pm_minus_kalshi": null,
+  "ci95": [
+   NaN,
+   NaN
+  ],
+  "diffs": []
+ },
+ "scoring": {
+  "note": "dev window: exploratory, claims not scored"
+ },
+ "releases": [
+  {
+   "release": "EMPSIT:2025-04",
+   "release_utc": "2025-05-02T12:30:00.000000Z",
+   "kind": "EMPSIT",
+   "meeting": "2025-05-06/07",
+   "kalshi_event": "KXFEDDECISION-25MAY",
+   "days_to_kalshi_close": 5.225694444444445,
+   "kalshi": null,
+   "kalshi_trade_prices": {
+    "buckets": [
+     "cut25",
+     "cut>25",
+     "hike>25",
+     "hold"
+    ],
+    "m_bp": 1.4705882352941175,
+    "tau50": 1,
+    "tau90": 5,
+    "m30_bp": 1.232628973919665,
+    "tau50_30": 1,
+    "tau90_30": 5,
+    "drift_bp": 0.0,
+    "single_bucket": "hold",
+    "single_m_c": 6.0,
+    "single_tau50": 1,
+    "single_tau90": 16
+   },
+   "placebos": [
+    null,
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.2083180158321687,
+     "tau50": 2,
+     "tau90": 3,
+     "m30_bp": 0.0,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.040438203073303036,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.10262725779967141,
+     "tau50": 7,
+     "tau90": 7,
+     "m30_bp": 0.10262725779967141,
+     "tau50_30": 7,
+     "tau90_30": 7,
+     "drift_bp": 0.02052545155993446,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    null,
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.4975124378109461,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.4975124378109461,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 1.0,
+     "single_tau50": 11,
+     "single_tau90": 11
+    }
+   ],
+   "placebos_trade_prices": [
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hike25",
+      "hold"
+     ],
+     "m_bp": -0.24271844660194208,
+     "tau50": 14,
+     "tau90": 30,
+     "m30_bp": 0.22130211307824066,
+     "tau50_30": 14,
+     "tau90_30": 14,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.20384391380314515,
+     "tau50": 3,
+     "tau90": 3,
+     "m30_bp": 0.0,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": -0.0817071998461989,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.20464496478202898,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": -1.0,
+     "single_tau50": 24,
+     "single_tau90": 24
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hike>25",
+      "hold"
+     ],
+     "m_bp": -0.48534265191225,
+     "tau50": 3,
+     "tau90": 3,
+     "m30_bp": -0.47582428145727196,
+     "tau50_30": 3,
+     "tau90_30": 3,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": -1.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.7352941176470593,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.7352941176470593,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 2.0,
+     "single_tau50": 7,
+     "single_tau90": 12
+    }
+   ],
+   "polymarket": {
+    "four_buckets": true,
+    "pm": {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hike25+",
+      "hold"
+     ],
+     "m_bp": 0.8466149122222454,
+     "tau50": 2,
+     "tau90": 6,
+     "m30_bp": 0.9453178050079917,
+     "tau50_30": 2,
+     "tau90_30": 14,
+     "drift_bp": 0.1631275969156709,
+     "single_bucket": "hold",
+     "single_m_c": 2.9000000000000057,
+     "single_tau50": 2,
+     "single_tau90": 14
+    },
+    "kalshi_comparable": null
+   }
+  },
+  {
+   "release": "FOMC:2025-05-06/07",
+   "release_utc": "2025-05-07T18:00:00.000000Z",
+   "kind": "FOMC",
+   "meeting": "2025-06-17/18",
+   "kalshi_event": "KXFEDDECISION-25JUN",
+   "days_to_kalshi_close": 41.99652777777778,
+   "kalshi": {
+    "buckets": [
+     "cut25",
+     "cut>25",
+     "hike25",
+     "hike>25",
+     "hold"
+    ],
+    "m_bp": 3.168961759461067,
+    "tau50": 34,
+    "tau90": 47,
+    "m30_bp": 1.4699326332474731,
+    "tau50_30": 1,
+    "tau90_30": 5,
+    "drift_bp": -0.364344302314227,
+    "single_bucket": "hold",
+    "single_m_c": 14.5,
+    "single_tau50": 1,
+    "single_tau90": 1
+   },
+   "kalshi_trade_prices": {
+    "buckets": [
+     "cut25",
+     "cut>25",
+     "hike25",
+     "hike>25",
+     "hold"
+    ],
+    "m_bp": 2.4789915966386546,
+    "tau50": 1,
+    "tau90": 59,
+    "m30_bp": 0.8809523809523805,
+    "tau50_30": 1,
+    "tau90_30": 1,
+    "drift_bp": 1.1052861511577108,
+    "single_bucket": "hold",
+    "single_m_c": 8.0,
+    "single_tau50": 1,
+    "single_tau90": 1
+   },
+   "placebos": [
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": -0.024996341998731353,
+     "tau50": 3,
+     "tau90": 3,
+     "m30_bp": -0.024996341998731353,
+     "tau50_30": 3,
+     "tau90_30": 3,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": -0.5,
+     "single_tau50": 3,
+     "single_tau90": 3
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.21500537513437834,
+     "tau50": 28,
+     "tau90": 28,
+     "m30_bp": 0.21500537513437834,
+     "tau50_30": 28,
+     "tau90_30": 28,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.21076881601842912,
+     "tau50": 39,
+     "tau90": 39,
+     "m30_bp": 0.0,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": -0.21076881601842912,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": -0.21250531263281625,
+     "tau50": 4,
+     "tau90": 28,
+     "m30_bp": -0.21250531263281625,
+     "tau50_30": 4,
+     "tau90_30": 28,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.0,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.0,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    }
+   ],
+   "placebos_trade_prices": [
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hike25",
+      "hold"
+     ],
+     "m_bp": 0.19512659432705082,
+     "tau50": 2,
+     "tau90": 2,
+     "m30_bp": 0.049010455563854194,
+     "tau50_30": 2,
+     "tau90_30": 2,
+     "drift_bp": -0.049010455563854194,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hike25",
+      "hold"
+     ],
+     "m_bp": 0.2450980392156863,
+     "tau50": 1,
+     "tau90": 10,
+     "m30_bp": 0.21112405358182862,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": -0.035693889206168006,
+     "single_bucket": "hold",
+     "single_m_c": 1.0,
+     "single_tau50": 6,
+     "single_tau90": 6
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hike25",
+      "hike>25",
+      "hold"
+     ],
+     "m_bp": 0.21004480955937277,
+     "tau50": 15,
+     "tau90": 15,
+     "m30_bp": 0.03205128205128238,
+     "tau50_30": 3,
+     "tau90_30": 3,
+     "drift_bp": -0.24038461538461542,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hike>25",
+      "hold"
+     ],
+     "m_bp": -0.2094041500095183,
+     "tau50": 5,
+     "tau90": 5,
+     "m30_bp": -0.2094041500095183,
+     "tau50_30": 5,
+     "tau90_30": 5,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hike25",
+      "hike>25",
+      "hold"
+     ],
+     "m_bp": 0.03033980582524265,
+     "tau50": 3,
+     "tau90": 3,
+     "m30_bp": 0.0,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": -0.03033980582524265,
+     "single_bucket": "hold",
+     "single_m_c": 1.0,
+     "single_tau50": 3,
+     "single_tau90": 3
+    }
+   ]
+  },
+  {
+   "release": "CPI:2025-04",
+   "release_utc": "2025-05-13T12:30:00.000000Z",
+   "kind": "CPI",
+   "meeting": "2025-06-17/18",
+   "kalshi_event": "KXFEDDECISION-25JUN",
+   "days_to_kalshi_close": 36.22569444444444,
+   "kalshi": {
+    "buckets": [
+     "cut25",
+     "cut>25",
+     "hold"
+    ],
+    "m_bp": 0.03553660270078263,
+    "tau50": 1,
+    "tau90": 1,
+    "m30_bp": 0.0,
+    "tau50_30": 1,
+    "tau90_30": 1,
+    "drift_bp": -0.1069651741293538,
+    "single_bucket": "hold",
+    "single_m_c": 1.0,
+    "single_tau50": 47,
+    "single_tau90": 49
+   },
+   "kalshi_trade_prices": {
+    "buckets": [
+     "cut25",
+     "cut>25",
+     "hike25",
+     "hold"
+    ],
+    "m_bp": 0.0707013574660631,
+    "tau50": 1,
+    "tau90": 1,
+    "m30_bp": -0.16968325791855188,
+    "tau50_30": 1,
+    "tau90_30": 1,
+    "drift_bp": 0.0,
+    "single_bucket": "hold",
+    "single_m_c": 2.0,
+    "single_tau50": 1,
+    "single_tau90": 49
+   },
+   "placebos": [
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 1.6369372648950367,
+     "tau50": 40,
+     "tau90": 57,
+     "m30_bp": 0.6419123892731458,
+     "tau50_30": 16,
+     "tau90_30": 16,
+     "drift_bp": 0.05166406343866381,
+     "single_bucket": "hold",
+     "single_m_c": 4.0,
+     "single_tau50": 40,
+     "single_tau90": 57
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.10590611299935926,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.0,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.4125712898920031,
+     "tau50": 43,
+     "tau90": 43,
+     "m30_bp": 0.18413426708524572,
+     "tau50_30": 26,
+     "tau90_30": 26,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": -1.0,
+     "single_tau50": 5,
+     "single_tau90": 5
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.0,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": -0.10590611299935926,
+     "tau50_30": 3,
+     "tau90_30": 3,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.39111815233804315,
+     "tau50": 26,
+     "tau90": 34,
+     "m30_bp": 0.2918719211822651,
+     "tau50_30": 18,
+     "tau90_30": 26,
+     "drift_bp": 0.12315270935960765,
+     "single_bucket": "hold",
+     "single_m_c": -0.5,
+     "single_tau50": 2,
+     "single_tau90": 2
+    }
+   ],
+   "placebos_trade_prices": [
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hike25",
+      "hold"
+     ],
+     "m_bp": 1.5827303884234571,
+     "tau50": 25,
+     "tau90": 60,
+     "m30_bp": 1.087680883472962,
+     "tau50_30": 23,
+     "tau90_30": 27,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 3.0,
+     "single_tau50": 39,
+     "single_tau90": 43
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hike>25",
+      "hold"
+     ],
+     "m_bp": 0.24271844660194164,
+     "tau50": 15,
+     "tau90": 15,
+     "m30_bp": 0.0,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 1.0,
+     "single_tau50": 7,
+     "single_tau90": 7
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.40064102564102555,
+     "tau50": 7,
+     "tau90": 7,
+     "m30_bp": -0.044342793129200864,
+     "tau50_30": 4,
+     "tau90_30": 4,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": -1.0,
+     "single_tau50": 4,
+     "single_tau90": 4
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": -0.41334230510429615,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": -0.20869734032226717,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.325242718446602,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.1879878164858182,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": -2.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    }
+   ]
+  },
+  {
+   "release": "EMPSIT:2025-05",
+   "release_utc": "2025-06-06T12:30:00.000000Z",
+   "kind": "EMPSIT",
+   "meeting": "2025-06-17/18",
+   "kalshi_event": "KXFEDDECISION-25JUN",
+   "days_to_kalshi_close": 12.225694444444445,
+   "kalshi": null,
+   "kalshi_trade_prices": {
+    "buckets": [
+     "cut25",
+     "cut>25",
+     "hike25",
+     "hike>25",
+     "hold"
+    ],
+    "m_bp": 0.7140137090632139,
+    "tau50": 16,
+    "tau90": 51,
+    "m30_bp": 0.4713423831070889,
+    "tau50_30": 14,
+    "tau90_30": 16,
+    "drift_bp": 0.0,
+    "single_bucket": "hold",
+    "single_m_c": 0.0,
+    "single_tau50": 1,
+    "single_tau90": 1
+   },
+   "placebos": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "placebos_trade_prices": [
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hike25",
+      "hold"
+     ],
+     "m_bp": 0.0,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.0,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.24752475247524752,
+     "tau50": 32,
+     "tau90": 32,
+     "m30_bp": 0.0,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 1.0,
+     "single_tau50": 7,
+     "single_tau90": 7
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.017326732673267342,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.017326732673267342,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 1.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.23514851485148514,
+     "tau50": 46,
+     "tau90": 46,
+     "m30_bp": 0.0,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hike25",
+      "hike>25",
+      "hold"
+     ],
+     "m_bp": -0.2450980392156863,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": -0.2450980392156863,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": -1.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    }
+   ],
+   "polymarket": {
+    "four_buckets": true,
+    "pm": {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hike25+",
+      "hold"
+     ],
+     "m_bp": 0.22539834927535085,
+     "tau50": 1,
+     "tau90": 3,
+     "m30_bp": 0.29375531792113074,
+     "tau50_30": 1,
+     "tau90_30": 29,
+     "drift_bp": 0.024102041898374615,
+     "single_bucket": "hold",
+     "single_m_c": 1.0,
+     "single_tau50": 1,
+     "single_tau90": 32
+    },
+    "kalshi_comparable": null
+   }
+  },
+  {
+   "release": "CPI:2025-05",
+   "release_utc": "2025-06-11T12:30:00.000000Z",
+   "kind": "CPI",
+   "meeting": "2025-06-17/18",
+   "kalshi_event": "KXFEDDECISION-25JUN",
+   "days_to_kalshi_close": 7.225694444444445,
+   "kalshi": null,
+   "kalshi_trade_prices": {
+    "buckets": [
+     "cut25",
+     "cut>25",
+     "hold"
+    ],
+    "m_bp": 0.02883783523983463,
+    "tau50": 1,
+    "tau90": 10,
+    "m30_bp": 0.02883783523983463,
+    "tau50_30": 1,
+    "tau90_30": 10,
+    "drift_bp": 0.0,
+    "single_bucket": "hold",
+    "single_m_c": 2.0,
+    "single_tau50": 1,
+    "single_tau90": 21
+   },
+   "placebos": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "placebos_trade_prices": [
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": -0.014277555682467025,
+     "tau50": 3,
+     "tau90": 3,
+     "m30_bp": -0.014277555682467025,
+     "tau50_30": 3,
+     "tau90_30": 3,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": -1.0,
+     "single_tau50": 3,
+     "single_tau90": 3
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.014560279557367606,
+     "tau50": 7,
+     "tau90": 7,
+     "m30_bp": 0.0,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 1.0,
+     "single_tau50": 7,
+     "single_tau90": 7
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.23514851485148514,
+     "tau50": 46,
+     "tau90": 46,
+     "m30_bp": 0.0,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": -0.23267326732673266,
+     "tau50": 3,
+     "tau90": 3,
+     "m30_bp": 0.2623762376237624,
+     "tau50_30": 3,
+     "tau90_30": 26,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hike25",
+      "hold"
+     ],
+     "m_bp": 0.0,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.22349322310871855,
+     "tau50_30": 27,
+     "tau90_30": 27,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    }
+   ],
+   "polymarket": {
+    "four_buckets": true,
+    "pm": {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hike25+",
+      "hold"
+     ],
+     "m_bp": -0.025623303100063777,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 2.9406258250652684e-07,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": -0.04870237122561072,
+     "single_bucket": "hold",
+     "single_m_c": -0.29999999999999716,
+     "single_tau50": 2,
+     "single_tau90": 3
+    },
+    "kalshi_comparable": null
+   }
+  },
+  {
+   "release": "FOMC:2025-06-17/18",
+   "release_utc": "2025-06-18T18:00:00.000000Z",
+   "kind": "FOMC",
+   "meeting": "2025-07-29/30",
+   "kalshi_event": "KXFEDDECISION-25JUL",
+   "days_to_kalshi_close": 41.99652777777778,
+   "kalshi": {
+    "buckets": [
+     "cut25",
+     "cut>25",
+     "hold"
+    ],
+    "m_bp": 1.2562814070351758,
+    "tau50": 49,
+    "tau90": 56,
+    "m30_bp": 0.23031825795644867,
+    "tau50_30": 3,
+    "tau90_30": 3,
+    "drift_bp": -0.23031825795644867,
+    "single_bucket": "hold",
+    "single_m_c": 5.0,
+    "single_tau50": 49,
+    "single_tau90": 57
+   },
+   "kalshi_trade_prices": null,
+   "placebos": [
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": -0.12376237623762432,
+     "tau50": 19,
+     "tau90": 19,
+     "m30_bp": -0.2249670779885875,
+     "tau50_30": 19,
+     "tau90_30": 19,
+     "drift_bp": -0.1028274469237962,
+     "single_bucket": "hold",
+     "single_m_c": -0.5,
+     "single_tau50": 9,
+     "single_tau90": 9
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": -0.1819306930693072,
+     "tau50": 2,
+     "tau90": 60,
+     "m30_bp": 0.0,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": -0.0979064039408879,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.220771144278606,
+     "tau50": 3,
+     "tau90": 3,
+     "m30_bp": 0.24875621890547261,
+     "tau50_30": 3,
+     "tau90_30": 7,
+     "drift_bp": -0.220771144278606,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": -0.14470443349753648,
+     "tau50": 50,
+     "tau90": 50,
+     "m30_bp": 0.0680693069306928,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": -0.4974489795918364,
+     "single_bucket": "hold",
+     "single_m_c": 1.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": -0.18621023901232014,
+     "tau50": 3,
+     "tau90": 3,
+     "m30_bp": -0.18621023901232014,
+     "tau50_30": 3,
+     "tau90_30": 3,
+     "drift_bp": 0.36871480162638637,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    }
+   ],
+   "placebos_trade_prices": [
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hike25",
+      "hike>25",
+      "hold"
+     ],
+     "m_bp": -0.27701465201465236,
+     "tau50": 24,
+     "tau90": 52,
+     "m30_bp": -0.1999101527403413,
+     "tau50_30": 8,
+     "tau90_30": 24,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": -2.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hike25",
+      "hike>25",
+      "hold"
+     ],
+     "m_bp": -0.18437266616878212,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": -0.18437266616878212,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.12713823393435053,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hike25",
+      "hike>25",
+      "hold"
+     ],
+     "m_bp": 0.0,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.0,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.07280139778683825,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.14418917619917426,
+     "tau50_30": 1,
+     "tau90_30": 6,
+     "drift_bp": -0.6075607560756078,
+     "single_bucket": "hold",
+     "single_m_c": 1.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.25,
+     "tau50": 3,
+     "tau90": 4,
+     "m30_bp": -0.18069306930693063,
+     "tau50_30": 3,
+     "tau90_30": 3,
+     "drift_bp": 0.3578431372549016,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    }
+   ]
+  },
+  {
+   "release": "EMPSIT:2025-06",
+   "release_utc": "2025-07-03T12:30:00.000000Z",
+   "kind": "EMPSIT",
+   "meeting": "2025-07-29/30",
+   "kalshi_event": "KXFEDDECISION-25JUL",
+   "days_to_kalshi_close": 27.225694444444443,
+   "kalshi": {
+    "buckets": [
+     "cut25",
+     "cut>25",
+     "hold"
+    ],
+    "m_bp": 4.679802955665024,
+    "tau50": 1,
+    "tau90": 3,
+    "m30_bp": 4.679802955665024,
+    "tau50_30": 1,
+    "tau90_30": 3,
+    "drift_bp": -0.3377554504218887,
+    "single_bucket": "hold",
+    "single_m_c": 18.0,
+    "single_tau50": 1,
+    "single_tau90": 2
+   },
+   "kalshi_trade_prices": {
+    "buckets": [
+     "cut25",
+     "cut>25",
+     "hold"
+    ],
+    "m_bp": 4.587854559299448,
+    "tau50": 1,
+    "tau90": 2,
+    "m30_bp": 4.611650485436893,
+    "tau50_30": 1,
+    "tau90_30": 2,
+    "drift_bp": 0.0,
+    "single_bucket": "hold",
+    "single_m_c": 17.0,
+    "single_tau50": 1,
+    "single_tau90": 2
+   },
+   "placebos": [
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": -0.5147797388434485,
+     "tau50": 4,
+     "tau90": 59,
+     "m30_bp": -0.3278985507246368,
+     "tau50_30": 2,
+     "tau90_30": 4,
+     "drift_bp": -0.7971014492753632,
+     "single_bucket": "hold",
+     "single_m_c": -3.5,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.0,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.0,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": -0.11442786069651723,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.0991330476331207,
+     "tau50": 22,
+     "tau90": 22,
+     "m30_bp": 0.0991330476331207,
+     "tau50_30": 22,
+     "tau90_30": 22,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.02449748743718505,
+     "tau50": 14,
+     "tau90": 14,
+     "m30_bp": 0.02449748743718505,
+     "tau50_30": 14,
+     "tau90_30": 14,
+     "drift_bp": -0.02449748743718505,
+     "single_bucket": "hold",
+     "single_m_c": 0.5,
+     "single_tau50": 14,
+     "single_tau90": 14
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.0,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.0,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    }
+   ],
+   "placebos_trade_prices": [
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": -0.6152071517831397,
+     "tau50": 2,
+     "tau90": 3,
+     "m30_bp": -0.7281553398058254,
+     "tau50_30": 2,
+     "tau90_30": 30,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": -4.0,
+     "single_tau50": 3,
+     "single_tau90": 3
+    },
+    null,
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.05473063011612389,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.0,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 1.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.3525352535253523,
+     "tau50": 1,
+     "tau90": 60,
+     "m30_bp": -0.08912655971479477,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 2.0,
+     "single_tau50": 2,
+     "single_tau90": 2
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.0,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.0,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    }
+   ]
+  },
+  {
+   "release": "CPI:2025-06",
+   "release_utc": "2025-07-15T12:30:00.000000Z",
+   "kind": "CPI",
+   "meeting": "2025-07-29/30",
+   "kalshi_event": "KXFEDDECISION-25JUL",
+   "days_to_kalshi_close": 15.225694444444445,
+   "kalshi": {
+    "buckets": [
+     "cut25",
+     "cut>25",
+     "hold"
+    ],
+    "m_bp": 0.24875621890547284,
+    "tau50": 4,
+    "tau90": 4,
+    "m30_bp": 0.24875621890547284,
+    "tau50_30": 4,
+    "tau90_30": 4,
+    "drift_bp": 0.018750468761718597,
+    "single_bucket": "hold",
+    "single_m_c": 1.0,
+    "single_tau50": 1,
+    "single_tau90": 1
+   },
+   "kalshi_trade_prices": {
+    "buckets": [
+     "cut25",
+     "cut>25",
+     "hold"
+    ],
+    "m_bp": 0.7207338380896915,
+    "tau50": 4,
+    "tau90": 4,
+    "m30_bp": 0.7207338380896915,
+    "tau50_30": 4,
+    "tau90_30": 4,
+    "drift_bp": 0.0,
+    "single_bucket": "hold",
+    "single_m_c": 1.0,
+    "single_tau50": 2,
+    "single_tau90": 2
+   },
+   "placebos": [
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.12437810945273586,
+     "tau50": 15,
+     "tau90": 15,
+     "m30_bp": 0.11442786069651723,
+     "tau50_30": 15,
+     "tau90_30": 15,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 0.5,
+     "single_tau50": 50,
+     "single_tau90": 50
+    },
+    null,
+    null,
+    null,
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.0,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": -0.11391064479582269,
+     "tau50_30": 5,
+     "tau90_30": 5,
+     "drift_bp": -0.009851731441801181,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    }
+   ],
+   "placebos_trade_prices": [
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.023795926137445633,
+     "tau50": 15,
+     "tau90": 15,
+     "m30_bp": 0.4307783719548426,
+     "tau50_30": 15,
+     "tau90_30": 16,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 1.0,
+     "single_tau50": 22,
+     "single_tau90": 22
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.0,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.0,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.014851485148514865,
+     "tau50": 2,
+     "tau90": 2,
+     "m30_bp": 0.0,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 1.0,
+     "single_tau50": 2,
+     "single_tau90": 2
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.47078237235488274,
+     "tau50": 25,
+     "tau90": 25,
+     "m30_bp": 0.4901960784313728,
+     "tau50_30": 25,
+     "tau90_30": 25,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.0,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.04806305873305794,
+     "tau50_30": 10,
+     "tau90_30": 10,
+     "drift_bp": 0.0,
+     "single_bucket": "hold",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    }
+   ],
+   "polymarket": {
+    "four_buckets": true,
+    "pm": {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hike25+",
+      "hold"
+     ],
+     "m_bp": 0.5967159682602705,
+     "tau50": 2,
+     "tau90": 11,
+     "m30_bp": 0.619024097633371,
+     "tau50_30": 3,
+     "tau90_30": 13,
+     "drift_bp": 0.0700275408969182,
+     "single_bucket": "hold",
+     "single_m_c": 1.8999937399999993,
+     "single_tau50": 1,
+     "single_tau90": 3
+    },
+    "kalshi_comparable": {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.24875621890547284,
+     "tau50": 4,
+     "tau90": 4,
+     "m30_bp": 0.24875621890547284,
+     "tau50_30": 4,
+     "tau90_30": 4,
+     "drift_bp": 0.018750468761718597,
+     "single_bucket": "hold",
+     "single_m_c": 1.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    }
+   }
+  },
+  {
+   "release": "FOMC:2025-07-29/30",
+   "release_utc": "2025-07-30T18:00:00.000000Z",
+   "kind": "FOMC",
+   "meeting": "2025-09-16/17",
+   "kalshi_event": "KXFEDDECISION-25SEP",
+   "days_to_kalshi_close": 48.99652777777778,
+   "kalshi": {
+    "buckets": [
+     "cut25",
+     "cut>25",
+     "hold"
+    ],
+    "m_bp": 3.7084315265776375,
+    "tau50": 18,
+    "tau90": 56,
+    "m30_bp": 1.3838475499092588,
+    "tau50_30": 5,
+    "tau90_30": 18,
+    "drift_bp": 0.0,
+    "single_bucket": "cut25",
+    "single_m_c": -5.999999999999993,
+    "single_tau50": 16,
+    "single_tau90": 17
+   },
+   "kalshi_trade_prices": null,
+   "placebos": [
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.0,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.0,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "cut25",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": -0.2487562189054735,
+     "tau50": 27,
+     "tau90": 27,
+     "m30_bp": -0.2487562189054735,
+     "tau50_30": 27,
+     "tau90_30": 27,
+     "drift_bp": -0.011194029850749132,
+     "single_bucket": "cut25",
+     "single_m_c": 1.0,
+     "single_tau50": 27,
+     "single_tau90": 27
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": -0.27375684392109534,
+     "tau50": 8,
+     "tau90": 31,
+     "m30_bp": -0.22829885467948685,
+     "tau50_30": 8,
+     "tau90_30": 8,
+     "drift_bp": 0.22829885467948685,
+     "single_bucket": "cut25",
+     "single_m_c": 2.0,
+     "single_tau50": 31,
+     "single_tau90": 35
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": -0.27375684392109534,
+     "tau50": 3,
+     "tau90": 3,
+     "m30_bp": -0.27375684392109534,
+     "tau50_30": 3,
+     "tau90_30": 3,
+     "drift_bp": 0.0,
+     "single_bucket": "cut25",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.2487562189054735,
+     "tau50": 48,
+     "tau90": 48,
+     "m30_bp": 0.0,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "cut25",
+     "single_m_c": -1.0,
+     "single_tau50": 48,
+     "single_tau90": 48
+    }
+   ],
+   "placebos_trade_prices": [
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hike25",
+      "hike>25",
+      "hold"
+     ],
+     "m_bp": 0.03569388920616845,
+     "tau50": 13,
+     "tau90": 13,
+     "m30_bp": 0.0,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "cut25",
+     "single_m_c": -1.0,
+     "single_tau50": 46,
+     "single_tau90": 46
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": -0.24509803921568718,
+     "tau50": 22,
+     "tau90": 22,
+     "m30_bp": -0.20588235294117752,
+     "tau50_30": 22,
+     "tau90_30": 22,
+     "drift_bp": 0.18568033273915674,
+     "single_bucket": "cut25",
+     "single_m_c": 1.0,
+     "single_tau50": 28,
+     "single_tau90": 28
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": -0.7892156862745097,
+     "tau50": 8,
+     "tau90": 19,
+     "m30_bp": -0.22474747474747403,
+     "tau50_30": 3,
+     "tau90_30": 3,
+     "drift_bp": 0.5,
+     "single_bucket": "cut25",
+     "single_m_c": 1.0,
+     "single_tau50": 35,
+     "single_tau90": 35
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": -0.47524752475247567,
+     "tau50": 3,
+     "tau90": 4,
+     "m30_bp": -0.47524752475247567,
+     "tau50_30": 3,
+     "tau90_30": 4,
+     "drift_bp": 0.0,
+     "single_bucket": "cut25",
+     "single_m_c": -1.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.2669384585517385,
+     "tau50": 8,
+     "tau90": 8,
+     "m30_bp": 0.2669384585517385,
+     "tau50_30": 8,
+     "tau90_30": 8,
+     "drift_bp": 0.0,
+     "single_bucket": "cut25",
+     "single_m_c": -2.0,
+     "single_tau50": 51,
+     "single_tau90": 51
+    }
+   ]
+  },
+  {
+   "release": "EMPSIT:2025-07",
+   "release_utc": "2025-08-01T12:30:00.000000Z",
+   "kind": "EMPSIT",
+   "meeting": "2025-09-16/17",
+   "kalshi_event": "KXFEDDECISION-25SEP",
+   "days_to_kalshi_close": 47.22569444444444,
+   "kalshi": {
+    "buckets": [
+     "cut25",
+     "cut>25",
+     "hold"
+    ],
+    "m_bp": -11.976110921097634,
+    "tau50": 6,
+    "tau90": 24,
+    "m30_bp": -10.92964824120603,
+    "tau50_30": 6,
+    "tau90_30": 20,
+    "drift_bp": -0.10875271881796955,
+    "single_bucket": "hold",
+    "single_m_c": -44.5,
+    "single_tau50": 7,
+    "single_tau90": 24
+   },
+   "kalshi_trade_prices": {
+    "buckets": [
+     "cut25",
+     "cut>25",
+     "hold"
+    ],
+    "m_bp": -11.999684010954285,
+    "tau50": 7,
+    "tau90": 24,
+    "m30_bp": -10.861386138613861,
+    "tau50_30": 5,
+    "tau90_30": 18,
+    "drift_bp": 0.0,
+    "single_bucket": "hold",
+    "single_m_c": -46.0,
+    "single_tau50": 5,
+    "single_tau90": 24
+   },
+   "placebos": [
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": -0.22375559388984811,
+     "tau50": 28,
+     "tau90": 28,
+     "m30_bp": -0.22375559388984811,
+     "tau50_30": 28,
+     "tau90_30": 28,
+     "drift_bp": 0.0,
+     "single_bucket": "cut25",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.49751243781094345,
+     "tau50": 26,
+     "tau90": 42,
+     "m30_bp": 0.3837064676616926,
+     "tau50_30": 26,
+     "tau90_30": 26,
+     "drift_bp": 0.0,
+     "single_bucket": "cut25",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": -0.13619402985074203,
+     "tau50": 32,
+     "tau90": 32,
+     "m30_bp": -0.023514851485149535,
+     "tau50_30": 29,
+     "tau90_30": 30,
+     "drift_bp": -0.11256218905472792,
+     "single_bucket": "cut25",
+     "single_m_c": 1.0,
+     "single_tau50": 29,
+     "single_tau90": 30
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": -0.28916332045356796,
+     "tau50": 32,
+     "tau90": 32,
+     "m30_bp": -0.02040660153559415,
+     "tau50_30": 2,
+     "tau90_30": 2,
+     "drift_bp": 0.1460347422391166,
+     "single_bucket": "cut25",
+     "single_m_c": 1.0,
+     "single_tau50": 2,
+     "single_tau90": 2
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.022500562514061073,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.022500562514061073,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "cut25",
+     "single_m_c": -1.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    }
+   ],
+   "placebos_trade_prices": [
+    null,
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.49019607843137436,
+     "tau50": 24,
+     "tau90": 28,
+     "m30_bp": 0.49019607843137436,
+     "tau50_30": 24,
+     "tau90_30": 28,
+     "drift_bp": 0.0,
+     "single_bucket": "cut25",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": -0.24752475247524686,
+     "tau50": 25,
+     "tau90": 25,
+     "m30_bp": -0.45004500450044915,
+     "tau50_30": 25,
+     "tau90_30": 25,
+     "drift_bp": 0.0,
+     "single_bucket": "cut25",
+     "single_m_c": 1.0,
+     "single_tau50": 34,
+     "single_tau90": 34
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": -0.019801980198018043,
+     "tau50": 2,
+     "tau90": 2,
+     "m30_bp": 0.25,
+     "tau50_30": 28,
+     "tau90_30": 28,
+     "drift_bp": 0.0,
+     "single_bucket": "cut25",
+     "single_m_c": 1.0,
+     "single_tau50": 2,
+     "single_tau90": 2
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.021840419336051298,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.044117647058822484,
+     "tau50_30": 11,
+     "tau90_30": 11,
+     "drift_bp": -0.021840419336051298,
+     "single_bucket": "cut25",
+     "single_m_c": -1.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    }
+   ]
+  },
+  {
+   "release": "CPI:2025-07",
+   "release_utc": "2025-08-12T12:30:00.000000Z",
+   "kind": "CPI",
+   "meeting": "2025-09-16/17",
+   "kalshi_event": "KXFEDDECISION-25SEP",
+   "days_to_kalshi_close": 36.22569444444444,
+   "kalshi": {
+    "buckets": [
+     "cut25",
+     "cut>25",
+     "hold"
+    ],
+    "m_bp": -1.7940600030152254,
+    "tau50": 3,
+    "tau90": 4,
+    "m30_bp": -2.0125108957596254,
+    "tau50_30": 3,
+    "tau90_30": 5,
+    "drift_bp": 0.017765595655042432,
+    "single_bucket": "cut25",
+    "single_m_c": 8.5,
+    "single_tau50": 3,
+    "single_tau90": 5
+   },
+   "kalshi_trade_prices": {
+    "buckets": [
+     "cut25",
+     "cut>25",
+     "hold"
+    ],
+    "m_bp": -2.0502050205020446,
+    "tau50": 2,
+    "tau90": 5,
+    "m30_bp": -2.27272727272727,
+    "tau50_30": 4,
+    "tau90_30": 5,
+    "drift_bp": -0.2525252525252526,
+    "single_bucket": "cut25",
+    "single_m_c": 10.0,
+    "single_tau50": 2,
+    "single_tau90": 4
+   },
+   "placebos": [
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.5025125628140721,
+     "tau50": 35,
+     "tau90": 47,
+     "m30_bp": 0.11306532663316915,
+     "tau50_30": 2,
+     "tau90_30": 2,
+     "drift_bp": 0.01193467336683085,
+     "single_bucket": "cut25",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.0,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.0,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": -0.49751243781095056,
+     "single_bucket": "cut25",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 3.015075376884422,
+     "tau50": 4,
+     "tau90": 21,
+     "m30_bp": 2.763819095477384,
+     "tau50_30": 4,
+     "tau90_30": 8,
+     "drift_bp": 0.0,
+     "single_bucket": "cut25",
+     "single_m_c": -4.0,
+     "single_tau50": 2,
+     "single_tau90": 4
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.5318236404185974,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.5318236404185974,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "cut25",
+     "single_m_c": -1.0,
+     "single_tau50": 26,
+     "single_tau90": 26
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.022500562514061073,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.022500562514061073,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": 0.0,
+     "single_bucket": "cut25",
+     "single_m_c": -1.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    }
+   ],
+   "placebos_trade_prices": [
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.7134536983110067,
+     "tau50": 34,
+     "tau90": 36,
+     "m30_bp": 0.22325761987963588,
+     "tau50_30": 2,
+     "tau90_30": 2,
+     "drift_bp": 0.0,
+     "single_bucket": "cut25",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.24024461269656427,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.2475247524752504,
+     "tau50_30": 1,
+     "tau90_30": 1,
+     "drift_bp": -0.7425742574257441,
+     "single_bucket": "cut25",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 2.9702970297029694,
+     "tau50": 4,
+     "tau90": 20,
+     "m30_bp": 2.75,
+     "tau50_30": 4,
+     "tau90_30": 8,
+     "drift_bp": 0.0,
+     "single_bucket": "cut25",
+     "single_m_c": -4.0,
+     "single_tau50": 1,
+     "single_tau90": 4
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.7765482430595974,
+     "tau50": 2,
+     "tau90": 30,
+     "m30_bp": 0.8186274509803901,
+     "tau50_30": 2,
+     "tau90_30": 30,
+     "drift_bp": 0.0,
+     "single_bucket": "cut25",
+     "single_m_c": 0.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    },
+    {
+     "buckets": [
+      "cut25",
+      "cut>25",
+      "hold"
+     ],
+     "m_bp": 0.021840419336051298,
+     "tau50": 1,
+     "tau90": 1,
+     "m30_bp": 0.044117647058822484,
+     "tau50_30": 11,
+     "tau90_30": 11,
+     "drift_bp": -0.021840419336051298,
+     "single_bucket": "cut25",
+     "single_m_c": -1.0,
+     "single_tau50": 1,
+     "single_tau90": 1
+    }
+   ]
+  }
+ ]
+}

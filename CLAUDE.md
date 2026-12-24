@@ -26,7 +26,8 @@ maker/taker, news absorption, cross-venue no-arbitrage band). Paper analysis onl
 
 ## Rules that are not visible in the code
 
-- **Pre-registrations in `prereg/` are frozen once pushed.** Never edit pushed text; append a dated addendum. CI enforces byte-prefix.
+- **Pre-registrations in `prereg/` are frozen once pushed.** Never edit pushed text; append a dated addendum, and every pushed version (each addendum included) needs a new line in `prereg/frozen-manifest.tsv` (path, bytes, sha256, note). CI checks the manifest, every committed version and the remote refs.
+- **Held-out runs wait for the verifier to read the pinned scorer**, not only for the pin. Run from a clean checkout of the pin tag.
 - **No scored analysis before the prediction commit is pushed and cleared by the verifier** (session "Agent product", Verifier 1). The held-out window is read once, on a pinned pipeline commit.
 - Feasibility scripts must not read outcome or price fields (`result`, `last_price_dollars`, ...).
 - Raw data never goes in git. Downloads over ~1 GB need Savi's OK first (the HTTP client tracks bytes; probes stop at 900 MB).
