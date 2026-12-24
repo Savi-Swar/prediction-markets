@@ -152,7 +152,8 @@ class CachedClient:
                 )
         body, nbytes, retries = self._fetch(url)
         p.parent.mkdir(parents=True, exist_ok=True)
-        tmp = p.with_suffix(".tmp")
+        # One temp file per write: two threads fetching the same uncached URL must not share it.
+        tmp = p.with_name(f"{p.name}.{os.getpid()}.{threading.get_ident()}.tmp")
         with gzip.open(tmp, "wt") as f:
             json.dump({"url": url, "fetched_at": time.time(), "body": body}, f)
         tmp.replace(p)

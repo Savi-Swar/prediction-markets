@@ -7,6 +7,7 @@ are only served by `/historical/trades`; markets settled before market_settled_t
 
 from __future__ import annotations
 
+import threading
 from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -56,12 +57,14 @@ class Kalshi:
     def __init__(self, client: CachedClient | None = None, *, rate: float = 8.0) -> None:
         self.c = client or CachedClient(BASE, rate=rate)
         self._cutoff: dict[str, float] | None = None
+        self._cutoff_lock = threading.Lock()
 
     def cutoff(self) -> dict[str, float]:
-        if self._cutoff is None:
-            body = self.c.get("historical/cutoff", use_cache=False)
-            self._cutoff = {k: parse_ts(v) for k, v in body.items()}
-        return self._cutoff
+        with self._cutoff_lock:  # fetched once, even when worker threads ask at the same time
+            if self._cutoff is None:
+                body = self.c.get("historical/cutoff", use_cache=False)
+                self._cutoff = {k: parse_ts(v) for k, v in body.items()}
+            return self._cutoff
 
     def trades_endpoint(self, max_ts: float) -> str:
         return "historical/trades" if max_ts <= self.cutoff()["trades_created_ts"] else "markets/trades"

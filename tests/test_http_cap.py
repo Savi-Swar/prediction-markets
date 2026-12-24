@@ -61,3 +61,19 @@ def test_threads_cannot_run_past_the_cap(tmp_path: Path) -> None:
         list(ex.map(work, range(500)))
     assert stopped.is_set()
     assert c.stats.network_bytes <= cap + workers * page
+
+
+def test_same_url_from_many_threads_does_not_collide(tmp_path: Path) -> None:
+    """Uncached fetches of one URL at once (the cutoff call) must each write their own temp file."""
+    c = CachedClient("https://example.invalid", cache_dir=tmp_path)
+    gate = threading.Barrier(8)
+
+    def slow_fetch(url: str) -> tuple[Any, int, int]:
+        gate.wait(timeout=5)  # all eight are past the cache check before any writes
+        return {"url": url}, 10, 0
+
+    c._fetch = slow_fetch  # type: ignore[method-assign]
+    with ThreadPoolExecutor(8) as ex:
+        out = list(ex.map(lambda _: c.get("cutoff", use_cache=False), range(8)))
+    assert out == [{"url": "https://example.invalid/cutoff"}] * 8
+    assert not list(tmp_path.rglob("*.tmp"))
