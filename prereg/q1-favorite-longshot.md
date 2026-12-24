@@ -266,3 +266,48 @@ the pin. No held-out trade or candlestick has been downloaded by the Q1 pipeline
    section 6 says below; no bootstrap p-value of the form k/2001 times 1, 2 or 3 equals 0.05,
    so the two cannot differ for C1 and C2, and the difference is reported if ψ's p-value lands
    on it. The held-out analysis is run with the default 2,000 resamples.
+
+## Addendum 2026-12-24 (4): one more change before the pin, and readings stated
+
+Written at about 20:50Z on 2026-12-24, after addendum (3) and before the pin. No held-out
+trade or candlestick has been downloaded by the Q1 pipeline. Addendum (3)'s numbers are
+superseded by item 2 here; its text stands as the record of what was known then.
+
+1. **Spread lookback (a change).** Section 3 reads the final spread from the last 60-minute
+   candlestick with both a bid and an ask before `close_time`, with no limit on its age. The
+   pull asked Kalshi only for the ten days before close, so a market whose last two-sided
+   candle was older failed the filter. The pull now searches older candles, back to
+   `open_time`, whenever the last ten days hold none. This was found by writing tests against
+   this text, not from the C0 result. Measured before the change, on dev and paper only
+   (`results/q1/spread_readings.json` at `9c4d68b`): of the markets dropped for no two-sided
+   candle, 228 of 528 on dev and 483 of 756 on paper have an older one within 20c.
+2. **C0 re-run after it: still failed.** Paper window, `results/q1/paper.json` at `cdec971`:
+   taker mean −29.21% (BDW −31.46%, 2.25 pp off, inside the ±5 pp tolerance); maker mean
+   −4.00% (BDW −9.64%, 5.64 pp off, outside it). 8,278 markets in 2,442 events; gap 25.21 pp;
+   ψ 0.028. Makers at 1–10c average −19.0% against about −35% in BDW's Figure 6 (4.0 pp of the
+   5.6 pp at our price mix). The three C0 runs so far gave maker means of −3.88%, −3.51% and
+   −4.00%; each change between them was made to follow this text. No further change is
+   planned. C0 is reported as a failed reproduction of the maker mean, and the held-out run
+   goes ahead once with that stated beside it.
+3. **Dev numbers seen after the change** (`results/q1/dev.json` at `cdec971`): taker mean
+   −41.79%, maker mean +3.25%, gap 45.04 pp, ψ 0.027, taker mean at 1–10c −82.5%; 5,031
+   markets in 1,464 events. No claim, band or window is changed.
+4. **Readings stated, with no code change:**
+   - *Crossed candles.* A candle whose ask is below its bid is not counted as having both a
+     bid and an ask; the search moves to the candle before it. No dev or paper market has a
+     crossed last quote.
+   - *Monthly volume for C5.* `V_month` is summed from the universe listing of section 3,
+     which leaves out `hourly` and `fifteen_min` series; "every non-combo Kalshi market" in
+     section 5 means every non-combo market of that universe. Series named `KXMVE…` are not
+     listed either: they hold only combo markets.
+   - *Dollar-weighted variant.* Its means, gap and C2 quantity are weighted by `count × price`
+     with each position's own price (the maker row uses the maker's price). Its C5 trend and
+     its price-range table stay snapshot-weighted. Variants are not scored.
+   - *A claim with no data.* If a sample had no taker position at 1–10c, or no position of one
+     role, the code would still give that claim's bootstrap p-value as 1/2001. Such a claim is
+     undetermined, and it enters the Holm step with p = 1. The pinned code does not do this;
+     the write-up applies it if the case arises. Dev has 1,274 events with taker positions at
+     1–10c, so it is not expected to.
+5. **Tests.** `tests/test_q1_rules.py` and `tests/test_q1_analyze_rules.py` pin these rules;
+   141 of the verifier's 142 text mutants of the scoring code fail them (the crossed-candle
+   mutant is left unpinned).
