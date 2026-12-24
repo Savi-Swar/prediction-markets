@@ -1,0 +1,255 @@
+# Research decisions
+
+Each key research choice below has a proposed default (what the code does), the alternatives
+considered, and a one-line reason. Work proceeds on the defaults. Savi owns these calls: each
+has a sign-off line, and a changed call is recorded here with its date and, if it touches a
+frozen pre-registration, in a dated addendum under `prereg/`.
+
+Decisions are numbered `D-<question>-<n>`. "Measured" means read from venue data; "assumed"
+means a fixed number we chose.
+
+---
+
+## Cross-cutting
+
+### D-X-1 Held-out design: one temporal split, read once
+
+- **Default:** For Q1 and Q2, three windows by market close time (Q2: release time):
+  _paper window_ (to 2025-04-30, Q1 only, used to check the pipeline reproduces the paper),
+  _dev_ 2025-05-01 to 2025-08-31 (pipeline debugging after the freeze; reported as
+  exploratory), _held-out_ 2025-09-01 to 2026-10-31 (scored once, on a pipeline commit pinned
+  before any held-out data is read). Q3 uses the same dev / held-out dates.
+- **Alternatives:** (a) random 20/80 split of events across the whole post-paper period;
+  (b) no dev window, freeze and score in one go; (c) a shorter held-out (2026 only).
+- **Why:** a temporal split matches the question ("after their sample ends"), the dev window
+  absorbs pipeline bugs without touching the held-out data, and the held-out ends before
+  Kalshi's archive cutoff (2026-11-05) so all of it comes from one data tier.
+- Savi: ______
+
+### D-X-2 Inference unit and error bars
+
+- **Default:** the event is the cluster. Means and differences get percentile CIs from an
+  event-clustered bootstrap (2,000 resamples, fixed seed). Regressions use CR1 cluster-robust
+  standard errors at the event level. Contracts nest inside events, so this also covers the
+  paper's event-and-contract clustering.
+- **Alternatives:** two-way clustering by event and calendar day; plain t-tests; block
+  bootstrap by week.
+- **Why:** outcomes within an event are mechanically correlated (one bracket wins, the rest
+  lose), which is the dependence that matters most.
+- Savi: ______
+
+### D-X-3 Multiple comparisons
+
+- **Default:** each pre-registration lists its scored claims and every robustness variant it
+  will run, with the count. Hypothesis-test claims inside a question are Holm-corrected at
+  family-wise 5%; band claims are scored in or out. Nothing else is called significant.
+- **Alternatives:** Bonferroni; Benjamini–Hochberg FDR; no correction with a variant count.
+- **Why:** Holm is uniformly more powerful than Bonferroni with the same guarantee, and the
+  number of claims per question is small (four to six).
+- Savi: ______
+
+### D-X-4 Data sources and size
+
+- **Default:** public APIs only (Kalshi trade API; Polymarket Gamma and Data API v2). The
+  Hugging Face Polymarket dumps are not used: the largest permissive one (MIT, 1.44B trades)
+  is about 315 GB and the CC BY-NC ones are 49 to 136 GB, all far above the 1 GB line.
+  Each pull stays under 1 GB; the whole study is planned at about 1 GB in total.
+- **Alternatives:** download a Hugging Face dump (needs Savi's OK on size); open a Kalshi
+  account for a higher rate limit (needs Savi's OK).
+- **Why:** per-market API pulls give exactly the trades the design needs at a small fraction
+  of the bytes.
+- Savi: ______
+
+---
+
+## Q1: favorite-longshot bias, makers vs takers (Kalshi)
+
+### D-Q1-1 Which version of the paper
+
+- **Default:** GWU working paper 2026-001 (January 2026): takers −31.46%, makers −9.64%.
+- **Alternatives:** UCD WP25/19 (July 2025), whose maker figure is −11.99% because it
+  charged makers the taker fee.
+- **Why:** the 2026 version is the latest and corrects the maker-fee treatment (Kalshi charged
+  makers nothing before April 2025). See `docs/paper-check.md`.
+- Savi: ______
+
+### D-Q1-2 Market filters
+
+- **Default:** binary markets, settled yes or no, open at least 24 hours, `volume` at least
+  1,000 contracts, final bid–ask spread at most 20c (from the last hourly candlestick before
+  close), combo (multivariate) markets excluded.
+- **Alternatives:** dollar volume ≥ $1,000 computed from trades; no spread filter; also drop
+  markets with fewer than N trades.
+- **Why:** these are the paper's filters. Kalshi reports volume in contracts that each pay $1,
+  so we read "$1,000" as 1,000 contracts. Settled markets show a reset 0/1 quote, so the final
+  spread has to come from the candlestick history. Combos did not exist in the paper's sample.
+- Savi: ______
+
+### D-Q1-3 Sampling inside each window
+
+- **Default:** a seeded random sample of events (seed 20261224), keeping every qualifying
+  market of a sampled event, until the market count reaches 30,000 (held-out), 6,000 (dev) or
+  10,000 (paper-window check). The sample frame (event list in sampled order) is written to
+  `results/` before any trade is pulled.
+- **Alternatives:** every qualifying market (held-out needs roughly 10 hours per 40k markets at
+  the 5 requests/second the public API allows); sample markets rather than events; stratify by
+  month.
+- **Why:** sampling whole events keeps the within-event dependence that the clustering models;
+  30,000 markets is the same order as the paper's 46,282 and fits the rate limit.
+- Savi: ______
+
+### D-Q1-4 Snapshot rule
+
+- **Default:** the paper's: last trade before close, then the last trade before each previous
+  24-hour mark up to 10 days, keeping a day only if its trade falls inside that day's 24-hour
+  window and stopping at the first empty day. Block trades are skipped (the next regular trade
+  is used).
+- **Alternatives:** allow gaps (take the last trade before the mark whenever it happened);
+  include block trades; final trade only.
+- **Why:** matches the paper's footnote 3 and the run-of-days shape of its Table 1.
+- Savi: ______
+
+### D-Q1-5 Price grid
+
+- **Default:** keep snapshot prices in 1c to 99c, the paper's grid. Kalshi now quotes some
+  markets below 1c; those snapshots are counted and excluded.
+- **Alternatives:** keep sub-cent prices in the 1–10c range.
+- **Why:** a 0.1c contract that wins returns +99,900%, which would let a handful of trades
+  dominate a mean the paper could not have contained.
+- Savi: ______
+
+### D-Q1-6 Fee model
+
+- **Default:** measured from Kalshi's own fee data. Taker fee `ceil_cent(0.07 × m × 100 × P(1−P)) / 100`
+  per contract (the paper's 100-contract convention), maker fee the same with 0.0175, where the
+  regime (`quadratic` / `quadratic_with_maker_fees`) and multiplier `m` come from the series'
+  fee-change history at trade time. That history starts on 2025-10-04, so: before a series'
+  first recorded change, use the general schedule (taker 0.07, no maker fee); for series with no
+  recorded change, use their current regime. The paper-window check uses the paper's model
+  (taker 0.07, makers free).
+- **Bounds reported alongside:** makers never pay (best case for makers) and makers pay 0.0175
+  on every post-April-2025 trade (worst case).
+- **Alternatives:** assume maker fees everywhere after April 2025; ignore maker fees.
+- **Why:** fees are the cost the question is about, so they come from the venue where the venue
+  publishes them, and the unknown part is bounded instead of guessed.
+- Savi: ______
+
+### D-Q1-7 Test statistics
+
+- **Default:** (1) mean post-fee return by role, all prices and by Table-2 price range;
+  (2) taker-minus-maker difference; (3) the paper's Mincer–Zarnowitz regression
+  `Y − P = α + ψP` in cents on Yes contracts, null `α = ψ = 0`; (4) shrinkage: held-out ψ and
+  taker–maker gap against the paper's, and within the held-out the slope of the monthly
+  taker–maker gap on log monthly Kalshi volume (all non-combo markets closing that month,
+  measured from the API).
+- **Alternatives:** logit calibration slope; Brier score decomposition; dollar-weighted returns.
+- **Why:** (1)–(3) are the paper's own statistics, so the comparison is like for like; (4) is
+  the cheapest direct test of "did it shrink as volume grew".
+- Savi: ______
+
+### D-Q1-8 What counts as replicated, shrunk, failed
+
+- **Default:** _replicated_ = takers below makers by at least 5 percentage points with the CI
+  excluding zero, and ψ > 0 (Holm-adjusted p < 0.05). _Shrunk_ = held-out ψ and gap both below
+  the paper's point values with CIs excluding them. _Failed_ = gap CI includes zero or ψ ≤ 0.
+  The exact bands are in `prereg/q1-favorite-longshot.md`.
+- **Alternatives:** require every price range to match the paper's sign; equivalence test
+  against the paper's numbers.
+- **Why:** the paper publishes point values but no CIs for the averages, so we test against
+  its points and say so.
+- Savi: ______
+
+---
+
+## Q2: news absorption
+
+### D-Q2-1 Which releases count
+
+- **Default:** BLS CPI (8:30 ET), BLS Employment Situation (8:30 ET), FOMC statements
+  (2:00 ET), at their actual release times from BLS and Federal Reserve pages, including the
+  delayed and cancelled releases of the October–November 2025 shutdown.
+- **Alternatives:** add PCE, GDP, weekly jobless claims, FOMC minutes, the Chair's press
+  conference (2:30 ET) as a separate event.
+- **Why:** these three have Kalshi and Polymarket contracts priced on them and fixed,
+  pre-announced release times.
+- Savi: ______
+
+### D-Q2-2 Which markets measure absorption
+
+- **Default:** markets that stay open across the release. Kalshi's CPI and jobs markets close
+  at 8:25–8:29 ET, before the 8:30 release (measured from `close_time`), so they cannot show
+  absorption. We use the Fed-path markets instead: Kalshi `KXFEDDECISION` / `KXFED` for the next
+  scheduled FOMC meeting after the release (for an FOMC release, the meeting after it), and
+  Polymarket's "Fed decision in <month>" market for the same meeting.
+- **Alternatives:** annual rate-cut-count markets; the following month's CPI markets.
+- **Why:** the next-meeting decision is the most traded contract whose value moves with all
+  three releases.
+- Savi: ______
+
+### D-Q2-3 Absorption metric
+
+- **Default:** price path from the last trade at each second in [−30, +60] minutes. Move
+  M = p(+60m) − p(−1m). Absorption times τ50 and τ90: first time |p(t) − p(−1m)| reaches 50% /
+  90% of |M|, for events with |M| ≥ 2c. Placebo: the same clock window on non-release weekdays
+  two weeks around each release.
+- **Alternatives:** half-life from an exponential fit; volatility-ratio (variance in the first
+  5 minutes over the next 55).
+- **Why:** first-passage times are model-free and read directly off the trade tape; the
+  placebo shows what "no news" looks like at that hour.
+- Savi: ______
+
+---
+
+## Q3: cross-venue no-arbitrage band
+
+### D-Q3-1 Contract families
+
+- **Default:** FOMC meeting decisions (Kalshi `KXFEDDECISION` vs Polymarket "Fed decision in
+  <month>"), NBA game winners and NFL game winners (Kalshi `KXNBAGAME` / `KXNFLGAME` vs
+  Polymarket moneyline markets).
+- **Alternatives:** elections (few in the window), crypto price thresholds (the venues settle
+  on different reference prices), monthly CPI brackets.
+- **Why:** the most-traded families on both venues where the underlying fact is the same.
+- Savi: ______
+
+### D-Q3-2 Matching rules
+
+- **Default:** FOMC: same meeting, same outcome bucket (cut 50+, cut 25, hold, hike 25, hike
+  50+). Games: same league, same scheduled date (US Eastern) and the same two teams, matched
+  outcome = the same team wins. Every matched pair's rule texts are stored, and differences in
+  postponement, cancellation or tie handling are tagged.
+- **Alternatives:** fuzzy text matching on titles; manual matching.
+- **Why:** explicit keys make the match reproducible and auditable.
+- Savi: ______
+
+### D-Q3-3 Cost model
+
+- **Default:** box trade = buy outcome X on one venue and not-X on the other. Cost band =
+  Kalshi taker fee (series regime at trade time) + Polymarket taker fee (category rate in force
+  on the trade date, from Polymarket's changelog; zero before a category's fee start) + capital
+  cost (both legs fully paid up front, earning nothing, until the later of the two measured
+  settlement times, at the 3-month Treasury bill rate) + resolution risk (the measured share of
+  matched pairs that resolved differently, times the $1 at stake).
+- **Alternatives:** maker-side execution on one leg (no fee, fill risk); a flat 5% annual cost
+  of capital; ignore resolution risk.
+- **Why:** every term is either published by the venue or measured from the sample.
+- Savi: ______
+
+### D-Q3-4 Prices compared
+
+- **Default:** a minute grid. Kalshi side: the minute candlestick's closing bid and ask.
+  Polymarket side: taker trades in that minute (a taker buy of X at p shows an ask for X at p).
+  Primary statistic: the share of matched minutes where the executable box beats the cost band,
+  and the size of the raw gap (median, 95th percentile).
+- **Alternatives:** last-trade prices on both venues; forward-recorded order books on both
+  venues for a few weeks (executable on both sides, but small and only from January 2027).
+- **Why:** this is the most executable comparison available historically on both venues.
+- Savi: ______
+
+### D-Q3-5 Sampling
+
+- **Default:** every FOMC meeting in the windows; a seeded random sample of NBA and NFL games,
+  sized so the Polymarket trade pull stays under about 500 MB.
+- **Alternatives:** all games (several GB of Polymarket trades).
+- **Why:** download limit; games are many and similar, so a random sample bounds the error.
+- Savi: ______
