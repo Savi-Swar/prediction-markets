@@ -358,3 +358,19 @@ by the Q1 pipeline, and no held-out result exists.
    held-out window unless the checked-out commit carries it. The first tag stays on `0a2eba4`
    and is not moved. Addendum (5)'s commands and its once-only rule stand, with the new tag in
    place of the first. The new tag's commit is recorded in a following addendum.
+
+## Addendum 2026-12-24 (7): the second pin, and a correction to addendum (6)
+
+1. **The second pin.** The tag `q1-heldout-pin-2` is on commit
+   `640175dcd49350745bef5d2ae2582506233b1ca8`, pushed at 22:05Z on 2026-12-24. That commit
+   holds addenda (1) to (6) and the index change of addendum (6). The verifier read the change
+   and addendum (6) before the tag. The held-out pull and analysis run once, from a clean
+   checkout of this tag, with addendum (5)'s two commands. The pull starts after the verifier
+   has checked the tag.
+2. **Correction to addendum (6), item 1.** It says the cache's newest file was written at
+   20:45:08Z. That was so when the first start was stopped. By the time addendum (6) was
+   written one file was newer: the `/historical/cutoff` response (291 bytes), rewritten at
+   21:24:34Z by the paper re-pull of item 2. It is not held-out data, and the count of 73,240
+   response files is unchanged. The verifier found this.
+3. At the time of this addendum no held-out trade or candlestick has been downloaded by the Q1
+   pipeline, and no held-out result exists.
