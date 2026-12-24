@@ -27,4 +27,4 @@ jobs:
       - name: Tests
         run: uv run pytest
       - name: Pre-registrations frozen (byte prefix of first pushed version)
-        run: uv run python scripts/check_prereg_frozen.py --base origin/main
+        run: uv run python scripts/check_prereg_frozen.py
