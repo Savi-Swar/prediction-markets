@@ -1,0 +1,105 @@
+{
+ "pin_commit": "9f6a7c91b6596155e0be598be54ba498f118263c",
+ "heldout_json_sha256": "71fff97724a06ce6853960d9d29df0d719477887c52570584d9621824fdb372f",
+ "dtb3_sha256": "f7152541c16f76ff208c74ab162e93c6492c698dba2582a4aa54433df23b2fb5",
+ "network_bytes": 188.0,
+ "generated_utc": "2026-12-24T08:57:37Z",
+ "families": {
+  "fomc": {
+   "n_events": 10,
+   "n_events_with_matched_minute": 10,
+   "n_matched_minutes": 87467,
+   "n_violating_minutes": 17677,
+   "n_events_with_any_violation": 10,
+   "event_violation_share_mean": 0.31429824139921997,
+   "event_violation_share_median": 0.256280865251832,
+   "cost_median": {
+    "kalshi_fee": 0.0034000000000000002,
+    "polymarket_fee": 0.0,
+    "capital": 0.00032333780413495685,
+    "resolution_risk": 0.0,
+    "total": 0.0040707262804414
+   },
+   "g_quantiles": {
+    "5": -0.020000000000000004,
+    "25": -0.010000000000000009,
+    "50": -0.0019999995000000714,
+    "75": 0.0020000000000000018,
+    "95": 0.010000000000000009,
+    "99": 0.014999999999999998
+   }
+  },
+  "nba": {
+   "n_events": 200,
+   "n_events_with_matched_minute": 200,
+   "n_matched_minutes": 303312,
+   "n_violating_minutes": 647,
+   "n_events_with_any_violation": 84,
+   "event_violation_share_mean": 0.0032243876270692507,
+   "event_violation_share_median": 0.0,
+   "cost_median": {
+    "kalshi_fee": 0.0155,
+    "polymarket_fee": 0.0,
+    "capital": 6.149410198291177e-05,
+    "resolution_risk": 0.0,
+    "total": 0.015874483967910205
+   },
+   "g_quantiles": {
+    "5": -0.020000000000000018,
+    "25": -0.010000000000000009,
+    "50": -0.009999977599999932,
+    "75": 0.0,
+    "95": 1.5210000003929025e-07,
+    "99": 0.010000000400000042
+   }
+  },
+  "nfl": {
+   "n_events": 150,
+   "n_events_with_matched_minute": 150,
+   "n_matched_minutes": 100584,
+   "n_violating_minutes": 56,
+   "n_events_with_any_violation": 7,
+   "event_violation_share_mean": 0.000622736234112264,
+   "event_violation_share_median": 0.0,
+   "cost_median": {
+    "kalshi_fee": 0.0158,
+    "polymarket_fee": 0.0,
+    "capital": 5.112989658587094e-05,
+    "resolution_risk": 0.0,
+    "total": 0.016525658403633063
+   },
+   "g_quantiles": {
+    "5": -0.020000000000000018,
+    "25": -0.010000000000000009,
+    "50": -0.009999992299999982,
+    "75": 0.0,
+    "95": 4.65999999699207e-08,
+    "99": 0.010000000000000009
+   }
+  },
+  "games": {
+   "n_events": 350,
+   "n_events_with_matched_minute": 350,
+   "n_matched_minutes": 403896,
+   "n_violating_minutes": 703,
+   "n_events_with_any_violation": 91,
+   "event_violation_share_mean": 0.002109394172944828,
+   "event_violation_share_median": 0.0,
+   "cost_median": {
+    "kalshi_fee": 0.0155,
+    "polymarket_fee": 0.0,
+    "capital": 5.9092715206730085e-05,
+    "resolution_risk": 0.0,
+    "total": 0.016058687180593383
+   },
+   "g_quantiles": {
+    "5": -0.020000000000000018,
+    "25": -0.010000000000000009,
+    "50": -0.00999998270000002,
+    "75": 0.0,
+    "95": 1.2959999995398874e-07,
+    "99": 0.010000000000000009
+   }
+  }
+ }
+}
