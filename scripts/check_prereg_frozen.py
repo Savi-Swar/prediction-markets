@@ -6,8 +6,9 @@ Three independent checks, all byte-prefix rules (corrections go in dated addenda
    byte length, sha256); the file's first <length> bytes must hash to that sha256. A file's
    full current length must equal its longest pinned length (each push of an addendum adds a
    line), and every file under prereg/ must be pinned. Needs no git history.
-2. History: for every file under prereg/ and every manifest path, the version in the first
-   commit of HEAD's history that added it must be a byte prefix of the working-tree file.
+2. History: for every file under prereg/ and every manifest path, every committed version on
+   HEAD's history must be a byte prefix of the working-tree file (so a manifest line added in
+   any commit cannot be rewritten).
    Skipped (and said so) outside a git repository or in a shallow clone.
 3. Refs: as 2, against each remote ref already contained in HEAD (or --base).
 """
@@ -67,7 +68,7 @@ def check_manifest(bad: list[str]) -> int:
                 f"{name}: {p.stat().st_size} bytes but the longest pinned version is {length};"
                 " pin the new version with a manifest line"
             )
-    for p in sorted(Path("prereg").glob("*")):
+    for p in sorted(Path("prereg").rglob("*")):
         if p.is_file() and p != MANIFEST and p.as_posix() not in longest:
             bad.append(f"{p.as_posix()}: frozen file not in the manifest")
     return n
@@ -88,17 +89,27 @@ def tracked_paths() -> list[str]:
 
 
 def check_history(bad: list[str]) -> int:
+    """Every committed version of each frozen file on HEAD's history must be a byte prefix of
+    the working file, so no committed line (manifest lines included) can be rewritten."""
     n = 0
     for name in tracked_paths():
-        first = git("log", "--diff-filter=A", "--format=%H", "--reverse", "--", name).split()
-        if not first:
+        commits = git("log", "--format=%H", "--", name).split()  # newest first
+        if not commits:
             continue  # not committed yet
-        frozen = git_bytes("show", f"{first[0]}:{name}")
         p = Path(name)
         if not p.exists():
-            bad.append(f"{name}: deleted (first committed in {first[0][:12]})")
-        elif not p.read_bytes().startswith(frozen):
-            bad.append(f"{name}: no longer a byte prefix of its first committed version ({first[0][:12]})")
+            bad.append(f"{name}: deleted (committed in {commits[-1][:12]})")
+            n += 1
+            continue
+        current = p.read_bytes()
+        for c in reversed(commits):  # oldest first, so the first failure names the earliest version
+            try:
+                version = git_bytes("show", f"{c}:{name}")
+            except subprocess.CalledProcessError:
+                continue  # the file is absent in that commit (deleted there)
+            if not current.startswith(version):
+                bad.append(f"{name}: no longer a byte prefix of its version in {c[:12]}")
+                break
         n += 1
     return n
 
@@ -140,7 +151,7 @@ def main(argv: list[str] | None = None) -> int:
     if in_full_repo():
         n_history = check_history(bad)
         n_refs = check_refs(bad, args.base)
-        detail = f"{n_manifest} pinned, {n_history} first-committed, {n_refs} on remote refs"
+        detail = f"{n_manifest} pinned, {n_history} history-checked, {n_refs} on remote refs"
     else:
         detail = f"{n_manifest} pinned; history and ref checks skipped (no full git history)"
     if bad:

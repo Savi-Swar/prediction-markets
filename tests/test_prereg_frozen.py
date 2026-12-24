@@ -156,7 +156,7 @@ def test_history_flags_deleted_file(repo: Path) -> None:
     git(repo, "init", "-q")
     commit_all(repo, "a")
     (repo / "prereg/q9.md").unlink()
-    assert history_bad(repo) == [f"prereg/q9.md: deleted (first committed in {head(repo, 'HEAD')[:12]})"]
+    assert history_bad(repo) == [f"prereg/q9.md: deleted (committed in {head(repo, 'HEAD')[:12]})"]
 
 
 def test_history_uses_first_add_not_latest(repo: Path) -> None:
@@ -167,7 +167,7 @@ def test_history_uses_first_add_not_latest(repo: Path) -> None:
     commit_all(repo, "delete")
     (repo / "prereg/q9.md").write_bytes(b"rewritten\n")
     commit_all(repo, "re-add")
-    assert any("first committed version" in b for b in history_bad(repo))
+    assert any("no longer a byte prefix of its version in" in b for b in history_bad(repo))
 
 
 def test_history_covers_manifest_paths_outside_prereg(repo: Path) -> None:
@@ -180,8 +180,39 @@ def test_history_covers_manifest_paths_outside_prereg(repo: Path) -> None:
     commit_all(repo, "a")
     (repo / "data_static/teams.csv").write_bytes(b"league,code\nnfl,LAR\n")
     assert history_bad(repo) == [
-        f"data_static/teams.csv: no longer a byte prefix of its first committed version ({head(repo, 'HEAD')[:12]})"
+        f"data_static/teams.csv: no longer a byte prefix of its version in {head(repo, 'HEAD')[:12]}"
     ]
+
+
+def addendum_attack(repo: Path) -> None:
+    """Pin an addendum in a second commit, then flip a bit in it and rewrite its manifest line."""
+    write(repo, {"prereg/q9.md": TEXT}, [("prereg/q9.md", TEXT)])
+    git(repo, "init", "-q")
+    commit_all(repo, "freeze")
+    write(
+        repo, {"prereg/q9.md": TEXT + ADDENDUM}, [("prereg/q9.md", TEXT), ("prereg/q9.md", TEXT + ADDENDUM)]
+    )
+    commit_all(repo, "addendum")
+    flipped = TEXT + ADDENDUM.replace(b"Addendum", b"Addendun")
+    write(repo, {"prereg/q9.md": flipped}, [("prereg/q9.md", TEXT), ("prereg/q9.md", flipped)])
+
+
+def test_history_flags_rewritten_manifest_line(repo: Path) -> None:
+    addendum_attack(repo)
+    assert manifest_bad(repo) == []  # the manifest alone is fooled
+    bad = history_bad(repo)
+    assert any(b.startswith("prereg/frozen-manifest.tsv: no longer") for b in bad)
+    assert any(b.startswith("prereg/q9.md: no longer") for b in bad)
+
+
+def test_main_fails_in_full_repo_through_history(repo: Path) -> None:
+    addendum_attack(repo)
+    assert chk.main([]) == 1
+
+
+def test_coverage_is_recursive(repo: Path) -> None:
+    write(repo, {"prereg/q9.md": TEXT, "prereg/sub/q5.md": OTHER}, [("prereg/q9.md", TEXT)])
+    assert manifest_bad(repo) == ["prereg/sub/q5.md: frozen file not in the manifest"]
 
 
 # ---- refs layer ----
@@ -211,6 +242,10 @@ def test_refs_flag_edit_against_remote_ref(repo: Path, tmp_path_factory: pytest.
     bad = []
     chk.check_refs(bad, "origin/main")
     assert len(bad) == 1
+    (repo / "prereg/q9.md").unlink()
+    bad = []
+    chk.check_refs(bad, None)
+    assert bad == ["prereg/q9.md: deleted (frozen on origin/main)"]
 
 
 # ---- the repository itself ----
