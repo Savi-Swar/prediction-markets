@@ -151,3 +151,22 @@ lost):
 
 The nickname check, the sample sizes and everything else in §2 are unchanged. The frames are
 built with these rules and committed before any trade is pulled.
+
+## Addendum 2026-12-24 (2): slug date for night games, and outcome names given as codes
+
+Added before any Q3 price, quote or outcome was read. Building the held-out game frame
+(structural fields only) skipped 16 of 167 NFL and 9 of 210 NBA games tried as "no event".
+Every one checked was a game whose Polymarket slug carries the **next** calendar day (the UTC
+date of a US evening start), e.g. Kalshi `KXNFLGAME-26SEP17DETBUF` is Polymarket
+`nfl-det-buf-2026-09-18`. Dropping them would remove prime-time games selectively. Also, one
+market names its outcomes by team code (`LAR`) instead of nickname.
+
+Rules added to §2 and addendum 1:
+
+1. If no event exists under the slug with the Kalshi date D, the slug with D + 1 day is tried,
+   and it is accepted only if its moneyline `gameStartTime`, converted to US Eastern time,
+   falls on date D (so a same-opponent game on the next day can never be taken by mistake).
+2. The nickname check also accepts an outcome equal (ignoring case) to the team's Kalshi code
+   or one of its Polymarket codes.
+
+Nothing else changes. Both frames are rebuilt with these rules before any trade is pulled.
