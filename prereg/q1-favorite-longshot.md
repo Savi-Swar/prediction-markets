@@ -215,3 +215,54 @@ result was parsed for any question.
    probe (timestamps and counts only).
 7. **Stated now.** No power analysis was done. The Kalshi universe listing was still running
    at the freeze; the frames are drawn from it once it finishes, by the frozen rule.
+
+## Addendum 2026-12-24 (3): before the pin — the C0 result, changes, disclosures
+
+Written at about 20:20Z on 2026-12-24, after the paper-window and dev-window runs and before
+the pin. No held-out trade or candlestick has been downloaded by the Q1 pipeline.
+
+1. **C0 failed.** On the paper window the taker mean is −27.27% (BDW −31.46%, 4.19 pp off,
+   inside the ±5 pp tolerance) and the maker mean is −3.51% (BDW −9.64%, 6.13 pp off, outside
+   it). 7,784 markets in 2,357 events; gap 23.75 pp (BDW 21.82); ψ 0.027 (BDW 0.034).
+   `results/q1/paper.json` at `ee73678`. The first run, before the change in item 3, gave
+   −27.51% and −3.88% (also a fail; `results/q1/paper.json` at `38c6861`).
+2. **What the debugging found** (paper window only, `scripts/q1_c0_diagnostics.py`,
+   `results/q1/paper_c0_diagnostics.json`). By BDW's ten price ranges the pipeline's means sit
+   close to the values read from BDW's Figure 6 for takers in every range and for makers in
+   every range but one: makers at 1–10c average −16.9% here against about −35% in BDW, and
+   that range is 25% of maker positions (4.5 pp of the 6.1 pp at our price mix). Scaled to the
+   window, the sample is about 31,400 analysed markets in 9,500 events against BDW's 46,282 in
+   12,403, with 2.65 snapshots per market against 3.39, so the universe or filters differ from
+   BDW's, as section 9 warned. No pipeline error was found that explains the maker mean, and no
+   reading was searched for that would pass. Under section 6, C0 is reported as a failed
+   reproduction of the maker mean and the held-out run goes ahead once, with this result
+   stated beside it.
+3. **Changes made after the first paper and dev runs** (all before the pin; none chosen by its
+   effect on C0, which it moved further from passing):
+   - *Spread candle.* Section 3 says the final spread is read from the last 60-minute
+     candlestick with both a bid and an ask before `close_time`. The code admitted a candle
+     ending up to one hour after `close_time`. It now counts a candle only when its hour ends
+     at or before `close_time`, which is the reading that is scored. The kept set changes by
+     5 of 4,797 dev markets and 40 of 7,774 paper markets. Found by the verifier's read.
+   - *Fee multiplier.* A series whose current `fee_multiplier` is 0 was treated as 1. It is
+     now kept as 0. Nine series in the universe have 0; none is in any frame.
+   - *Output.* The result file records the resample count and the universe file's hash.
+   - *Downloads.* Not scoring code: the download stop is enforced before every fetch (600 MB
+     for a Q1 pull), cache writes use one temporary file each, URL paths are escaped (a ticker
+     with a literal `%` stopped the first paper pull), and the cutoff is fetched once.
+4. **Held-out prices already parsed for 30 frame markets.** Item 4 of addendum (2) says the
+   pin comes before any price, quote or result field of a held-out market is parsed by any
+   code. That is not true of 30 markets in the Q1 held-out frame (20 `KXNBAGAME`, 10
+   `KXNFLGAME`): they are also in the Q3 held-out frame, and the Q3 held-out run (07:49–08:45Z)
+   read their one-minute bid and ask candles and their settlement results. No Q1 statistic was
+   computed from them, and they stay in the Q1 frame, 30 of 30,004 markets. Also, the paper
+   and dev pulls load the listing pages of their frame's series whole to look up their own
+   markets; those pages carry result and price fields for other markets of the same series,
+   held-out ones included, which the code does not use.
+5. **Dev numbers seen before the pin** (`results/q1/dev.json` at `ee73678`): taker mean
+   −39.80%, maker mean +3.84%, gap 43.64 pp, ψ 0.026, taker mean at 1–10c −80.9%. The gap is
+   above C4's band. No claim, band or window is changed.
+6. **Stated now.** Holm's rejection in the code is at an adjusted p of 0.05 or below, where
+   section 6 says below; no bootstrap p-value of the form k/2001 times 1, 2 or 3 equals 0.05,
+   so the two cannot differ for C1 and C2, and the difference is reported if ψ's p-value lands
+   on it. The held-out analysis is run with the default 2,000 resamples.
