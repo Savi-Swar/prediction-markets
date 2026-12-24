@@ -16,7 +16,7 @@ import argparse
 import json
 import time
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 import pandas as pd
@@ -36,6 +36,11 @@ KEEP = [
 ]
 # Fields we never read here: they carry outcomes or prices.
 FORBIDDEN = {"result", "last_price_dollars", "settlement_value_dollars", "expiration_value"}
+
+# Kalshi's multivariate (combo) series hold only combo markets, which this probe drops. Listed
+# by series they cost 2.36 GB of the first run's 2.5 GB and gave no rows (9.78 million markets,
+# all with mve_collection_ticker), so they are skipped by name before listing.
+COMBO_SERIES_PREFIX = "KXMVE"
 
 WINDOWS = {
     "paper_2021_to_2025-04": ("2021-01-01", "2025-05-01"),
@@ -62,9 +67,12 @@ def main() -> None:
     ap.add_argument("--rate", type=float, default=10.0)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--out", default="results/feasibility/kalshi_universe.json")
+    ap.add_argument(
+        "--max-mb", type=float, default=400.0, help="network download cap, checked before every fetch"
+    )
     args = ap.parse_args()
 
-    k = Kalshi(CachedClient(BASE, rate=args.rate))
+    k = Kalshi(CachedClient(BASE, rate=args.rate, max_network_bytes=args.max_mb * 1e6))
     cutoff = k.cutoff()
     series = k.series_list()
     smeta = pd.DataFrame(
@@ -81,17 +89,24 @@ def main() -> None:
     )
     all_series_by_frequency = dict(Counter(smeta.frequency.fillna("none")))
     # Hourly and 15-minute series cannot pass the 24-hour filter; skip listing them.
-    smeta = smeta[~smeta.frequency.isin(["hourly", "fifteen_min"])].reset_index(drop=True)
+    smeta = smeta[~smeta.frequency.isin(["hourly", "fifteen_min"])]
+    combo = smeta.series_ticker.str.startswith(COMBO_SERIES_PREFIX)
+    n_combo_skipped = int(combo.sum())
+    smeta = smeta[~combo].reset_index(drop=True)
     t0 = time.time()
     rows: list[dict[str, object]] = []
+    # Progress counts finished series in completion order, so one slow series cannot hide the
+    # others; the download cap itself lives in the client (DownloadCapExceeded stops the run).
     with ThreadPoolExecutor(args.workers) as ex:
-        for i, part in enumerate(ex.map(lambda s: series_markets(k, s), smeta.series_ticker)):
-            rows.extend(part)
-            st = k.c.stats
-            if st.network_bytes > 900e6:
-                raise SystemExit("network download passed 900 MB: stop and ask before going further")
-            if i % 500 == 0:
-                print(f"{i}/{len(smeta)} series, {len(rows)} markets, {st.network_bytes / 1e6:.1f} MB net")
+        futs = [ex.submit(series_markets, k, s) for s in smeta.series_ticker]
+        for i, fut in enumerate(as_completed(futs), 1):
+            rows.extend(fut.result())
+            if i % 200 == 0 or i == len(futs):
+                st = k.c.stats
+                print(
+                    f"{i}/{len(smeta)} series, {len(rows)} markets, {st.network_bytes / 1e6:.1f} MB net",
+                    flush=True,
+                )
     df = pd.DataFrame(rows)
     assert not FORBIDDEN & set(df.columns)
     df = df.merge(smeta, on="series_ticker", how="left")
@@ -108,6 +123,7 @@ def main() -> None:
         "n_series_all": int(sum(all_series_by_frequency.values())),
         "series_by_frequency": all_series_by_frequency,
         "n_series_listed": len(smeta),
+        "n_combo_series_skipped": n_combo_skipped,
         "n_markets_historical_non_combo": len(df),
         "market_type_counts": dict(Counter(df.market_type.fillna("none"))),
         "network_mb": round(k.c.stats.network_bytes / 1e6, 1),

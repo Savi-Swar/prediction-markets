@@ -100,7 +100,8 @@ def main() -> None:
     tickers = [t for e in frame["events"] for t in e["tickers"]]
     if args.limit:
         tickers = tickers[: args.limit]
-    k = Kalshi(CachedClient(BASE, rate=args.rate))
+    # The client also enforces the cap before every fetch, in every worker thread.
+    k = Kalshi(CachedClient(BASE, rate=args.rate, max_network_bytes=NET_CAP))
     series_meta = {s["ticker"]: s for s in k.series_list()}
     current = {
         s: q1.FeeRegime(v.get("fee_type") or "quadratic", float(v.get("fee_multiplier") or 1))

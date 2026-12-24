@@ -27,6 +27,10 @@ USER_AGENT = "prediction-markets-research/0.1 (academic, read-only)"
 MAX_RETRIES = 20
 
 
+class DownloadCapExceeded(RuntimeError):
+    """Raised before a network fetch once the client has downloaded its byte cap."""
+
+
 @dataclass
 class Stats:
     requests: int = 0
@@ -109,8 +113,12 @@ class CachedClient:
         cache_dir: Path = DEFAULT_CACHE,
         offline: bool = False,
         timeout: float = 30.0,
+        max_network_bytes: float | None = None,
     ) -> None:
         self.base = base
+        # Checked before every network fetch, in whichever thread makes it, so a stalled
+        # caller cannot let other workers run past it (overshoot <= one page per worker).
+        self.max_network_bytes = max_network_bytes
         self.cache_dir = cache_dir
         self.offline = offline
         self.limiter = RateLimiter(rate)
@@ -135,6 +143,13 @@ class CachedClient:
             return payload["body"]
         if self.offline:
             raise FileNotFoundError(f"offline and not cached: {url}")
+        if self.max_network_bytes is not None:
+            with self.stats.lock:
+                done = self.stats.network_bytes
+            if done >= self.max_network_bytes:
+                raise DownloadCapExceeded(
+                    f"downloaded {done / 1e6:.1f} MB, cap {self.max_network_bytes / 1e6:.0f} MB: stop and ask"
+                )
         body, nbytes, retries = self._fetch(url)
         p.parent.mkdir(parents=True, exist_ok=True)
         tmp = p.with_suffix(".tmp")
