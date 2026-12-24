@@ -33,6 +33,28 @@ import q3_run
 from prediction_markets import q1, q3
 
 
+def violating_summary(v: list[tuple[float, float, float]], all_x: list[float]) -> dict[str, Any]:
+    """Where violating minutes sit: edge and cost medians, and the share in near-certain buckets."""
+    if not v:
+        return {"n": 0}
+    a = np.array(v)
+    ax = np.array(all_x)
+
+    def tails(x: np.ndarray, w: float) -> float:
+        return float(np.mean((x <= w) | (x >= 1 - w)))
+
+    return {
+        "n": len(a),
+        "g_median": float(np.median(a[:, 0])),
+        "g_p90": float(np.percentile(a[:, 0], 90)),
+        "cost_median": float(np.median(a[:, 1])),
+        "share_g_le_1c": float(np.mean(a[:, 0] <= 0.01 + 1e-12)),
+        "share_x_price_within_5c_of_0_or_1": tails(a[:, 2], 0.05 + 1e-12),
+        "share_x_price_within_10c_of_0_or_1": tails(a[:, 2], 0.10 + 1e-12),
+        "all_minutes_share_x_price_within_5c_of_0_or_1": tails(ax, 0.05 + 1e-12),
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
@@ -61,6 +83,8 @@ def main() -> None:
     per_event: dict[str, dict[str, Any]] = {}
     parts: dict[str, list[list[float]]] = {f: [] for f in ("fomc", "nba", "nfl")}
     gs: dict[str, list[float]] = {f: [] for f in ("fomc", "nba", "nfl")}
+    viol: dict[str, list[tuple[float, float, float]]] = {f: [] for f in ("fomc", "nba", "nfl")}
+    allx: dict[str, list[float]] = {f: [] for f in ("fomc", "nba", "nfl")}
     for p in pairs:
         r = q3_run.measure_pair(pull, p)
         ev = per_event.setdefault(p["event"], {"family": p["family"], "minutes": 0, "violations": 0})
@@ -78,6 +102,11 @@ def main() -> None:
             gs[p["family"]].append(me.g)
             ev["minutes"] += 1
             ev["violations"] += int(me.g > c)
+            # price of outcome X on the leg that buys X (direction 1 buys X on Polymarket)
+            x_price = me.pm_price if me.direction == 1 else me.kalshi_price
+            allx[p["family"]].append(x_price)
+            if me.g > c:
+                viol[p["family"]].append((me.g, c, x_price))
     out: dict[str, Any] = {
         "pin_commit": head,
         "heldout_json_sha256": hashlib.sha256(Path("results/q3/heldout.json").read_bytes()).hexdigest(),
@@ -108,6 +137,9 @@ def main() -> None:
                     [float(np.median(rows[:, i])) for i in range(5)] if len(rows) else [None] * 5,
                     strict=True,
                 )
+            ),
+            "violating_minutes": violating_summary(
+                [v_ for f in fs for v_ in viol[f]], [x_ for f in fs for x_ in allx[f]]
             ),
             "g_quantiles": {str(q): float(np.percentile(g, q)) for q in (5, 25, 50, 75, 95, 99)}
             if len(g)

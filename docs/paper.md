@@ -121,7 +121,47 @@ asynchrony inside the minute cannot create an edge. The cost band adds both take
 their rates on the day, capital locked until the later of the two settlements at the T-bill
 rate, and the measured share of pairs that resolved differently.
 
-**Results.** Not yet scored.
+**Results (held-out, scored).** 38 FOMC bucket pairs over 10 meetings and 400 NBA and 300 NFL pairs over
+200 and 150 games gave 87,467, 303,312 and 100,584 matched minutes. Every meeting and
+game had at least one, so the five-event minimum of addendum (3) holds in every family (the
+pinned scorer counted all events; the counts agree here). The venues' prices are close:
+median |d| 0.7c on FOMC buckets and 0.5c on both leagues, 95th percentiles 1.8c and 1.5c
+(C3 and C4 in). Game boxes almost never clear their costs: 0.17% of matched
+minutes (95% CI 0.12–0.24%; C2 in), in 91 of 350 games at least once. No held-out pair
+resolved differently (0 of 38 FOMC, 0 of 700 game pairs; C5 in), so the measured resolution risk ρ
+is zero in every family.
+
+**C1 is out.** 20.2% of FOMC matched minutes (95% CI 8.2–33.5%) carried an executable edge
+above the cost band, against a band of 2%, and every one of the 10 meetings had violating minutes
+(per-meeting share median 25.6%). The edges are small: the 95th and 99th percentiles of
+the FOMC edge g are 1.0c and 1.5c. They sit where costs vanish: 94% of violating minutes are in buckets priced
+within 5c of 0 or 1 (against 52% of all FOMC minutes), the median violating edge is 0.4c
+against a median cost of 0.2c in those minutes, and 86% of violating edges are 1c or less.
+Near 0 or 1, Kalshi's quadratic taker fee is a fraction of a cent: over all FOMC minutes the
+median cost band is 0.41c (Kalshi fee 0.34c, capital 0.03c, Polymarket fee and ρ zero),
+against 1.61c on games. The dev window showed the same pattern (34.8%) before
+the pin, and the band was not changed. A cent-sized edge on a near-certain bucket is real in
+the model's terms but hard to harvest: it needs size at Polymarket's quoted price and a fill at
+Kalshi's touch within the minute, and the model has no depth or queue position.
+
+Variants (pipeline output, not independently recomputed; seven pre-registered, all reported):
+FOMC violation share without capital cost 21.39%; with the Kalshi leg as maker
+24.95% (games 1.85%); with no carry-forward of Kalshi quotes 17.60% over
+53,475 minutes; with Polymarket's fee at its lower bound 21.19%; in the last 48
+hours before each meeting 16.41%; games in their last 6 hours 0.14%. With ρ at the
+rule-of-three bound (3/47 = 6.4c for FOMC, 0.6c NBA, 0.9c NFL) the FOMC share is
+0.00% and games 0.03%: whether C1's violations count as arbitrage turns entirely on
+how the zero-event resolution risk is priced. The rule texts differ on wording in most pairs
+(FOMC: "cancel", "round" in all 38; NBA: "postpone", "cancel" in 364 of 400; NFL: "tie" in
+108 and "cancel" in 114 of 300), yet no pair settled differently.
+
+**Caveats specific to Q3.** Polymarket is read from trades, not its order book, so an edge
+needs a trade in the minute; Kalshi is top of book from one-minute candles, carried forward at
+most an hour. The cost band's median `cost_median` is the pipeline's (it differs from the
+verifier's in the fifth decimal on FOMC; the violation flags use per-minute costs and agree
+exactly). One key of the result's `prereg_sha256` is a local absolute path to the fee
+schedule; the file is unchanged. The held-out run was stopped after 20 pairs and resumed
+unchanged from the same cache (addendum 5).
 
 ## 6. Limits
 

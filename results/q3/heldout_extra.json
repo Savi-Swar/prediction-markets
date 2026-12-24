@@ -3,7 +3,7 @@
  "heldout_json_sha256": "71fff97724a06ce6853960d9d29df0d719477887c52570584d9621824fdb372f",
  "dtb3_sha256": "f7152541c16f76ff208c74ab162e93c6492c698dba2582a4aa54433df23b2fb5",
  "network_bytes": 188.0,
- "generated_utc": "2026-12-24T08:57:37Z",
+ "generated_utc": "2026-12-24T09:02:07Z",
  "families": {
   "fomc": {
    "n_events": 10,
@@ -19,6 +19,16 @@
     "capital": 0.00032333780413495685,
     "resolution_risk": 0.0,
     "total": 0.0040707262804414
+   },
+   "violating_minutes": {
+    "n": 17677,
+    "g_median": 0.0040000000000000036,
+    "g_p90": 0.011999999999999995,
+    "cost_median": 0.0017541966703608575,
+    "share_g_le_1c": 0.8632120834983311,
+    "share_x_price_within_5c_of_0_or_1": 0.9374328223114782,
+    "share_x_price_within_10c_of_0_or_1": 0.9813882446116422,
+    "all_minutes_share_x_price_within_5c_of_0_or_1": 0.5186984805698149
    },
    "g_quantiles": {
     "5": -0.020000000000000004,
@@ -44,6 +54,16 @@
     "resolution_risk": 0.0,
     "total": 0.015874483967910205
    },
+   "violating_minutes": {
+    "n": 647,
+    "g_median": 0.019999999999999962,
+    "g_p90": 0.020000143280000004,
+    "cost_median": 0.00994589415637212,
+    "share_g_le_1c": 0.2550231839258114,
+    "share_x_price_within_5c_of_0_or_1": 0.0,
+    "share_x_price_within_10c_of_0_or_1": 0.09273570324574962,
+    "all_minutes_share_x_price_within_5c_of_0_or_1": 0.0009198449121696471
+   },
    "g_quantiles": {
     "5": -0.020000000000000018,
     "25": -0.010000000000000009,
@@ -68,6 +88,16 @@
     "resolution_risk": 0.0,
     "total": 0.016525658403633063
    },
+   "violating_minutes": {
+    "n": 56,
+    "g_median": 0.020000000000000018,
+    "g_p90": 0.02000002065000006,
+    "cost_median": 0.01473141511213764,
+    "share_g_le_1c": 0.017857142857142856,
+    "share_x_price_within_5c_of_0_or_1": 0.0,
+    "share_x_price_within_10c_of_0_or_1": 0.0,
+    "all_minutes_share_x_price_within_5c_of_0_or_1": 0.0
+   },
    "g_quantiles": {
     "5": -0.020000000000000018,
     "25": -0.010000000000000009,
@@ -91,6 +121,16 @@
     "capital": 5.9092715206730085e-05,
     "resolution_risk": 0.0,
     "total": 0.016058687180593383
+   },
+   "violating_minutes": {
+    "n": 703,
+    "g_median": 0.01999999999999999,
+    "g_p90": 0.020000135980000017,
+    "cost_median": 0.010515735809170472,
+    "share_g_le_1c": 0.2361308677098151,
+    "share_x_price_within_5c_of_0_or_1": 0.0,
+    "share_x_price_within_10c_of_0_or_1": 0.08534850640113797,
+    "all_minutes_share_x_price_within_5c_of_0_or_1": 0.0006907718818705805
    },
    "g_quantiles": {
     "5": -0.020000000000000018,

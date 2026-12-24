@@ -54,7 +54,8 @@ releases count, test statistics) are listed with alternatives in [`DECISIONS.md`
 
 ## Results
 
-Scored on the held-out window, each from one run on a pinned commit. An independent
+Scored on the held-out window, each from one run on a pinned commit (Q2 and Q3 share pin
+`9f6a7c9`). An independent
 reimplementation by a second session reproduces every scored number and verdict.
 
 ### Q2: news absorption (scored; all four claims supported)
@@ -77,7 +78,33 @@ independently recomputed): jobs reports move the market most (median \|M\| 2.09 
 next-meeting market (0.11 bp). The run was interrupted after two releases and resumed
 from the same cache (prereg Q2 addendum 4).
 
-### Q1 and Q3
+### Q3: cross-venue no-arbitrage band (scored; C1 out, C2–C5 in)
+
+38 FOMC bucket pairs over 10 meetings, and 400 NBA and 300 NFL outcome pairs over 200 and
+150 games; 491,363 matched minutes. Pin `9f6a7c9`, result
+[`results/q3/heldout.json`](results/q3/heldout.json), extra statistics
+[`results/q3/heldout_extra.json`](results/q3/heldout_extra.json).
+
+| Claim | Frozen band | Held-out | Verdict |
+|---|---|---|---|
+| C1 FOMC violations are rare | ≤ 2% of matched minutes | 20.2% (95% CI 8.2–33.5%) | **out** |
+| C2 game violations are rare | ≤ 5% | 0.17% (95% CI 0.12–0.24%) | in |
+| C3 median \|d\| ≤ 2c in each family | ≤ 2c | FOMC 0.7c, NBA 0.5c, NFL 0.5c | in |
+| C4 95th percentile \|d\| | ≤ 6c FOMC, ≤ 8c games | 1.8c, 1.5c | in |
+| C5 same resolution | 0 FOMC pairs, ≤ 1% of game pairs | 0 of 38, 0 of 700 | in |
+
+The prices agree closely and the venues settled every held-out pair the same way (0 of
+867 with the dev pairs). The C1 miss comes from near-certain buckets with
+tiny costs: 94% of violating FOMC minutes are in buckets priced within 5c of 0 or 1 (against
+52% of all FOMC minutes), where Kalshi's quadratic taker fee is a fraction of a cent. The
+median violating edge is 0.4c against a median cost of 0.2c in those minutes, and 86% of
+violating edges are 1c or less. Pricing resolution risk at the
+rule-of-three bound (3 of 47 FOMC pairs, 6.4c) removes every FOMC violation (variant,
+pipeline output). Every event in every family had a matched minute, so the five-event minimum
+holds everywhere (prereg Q3 addendum 5). The run was interrupted after 20 pairs and resumed
+from the same cache.
+
+### Q1
 
 Not yet scored.
 
