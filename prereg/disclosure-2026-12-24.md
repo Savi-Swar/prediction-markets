@@ -56,3 +56,35 @@ transcript for price and outcome fields:
   `q3-heldout-pin` exist.
 - Kalshi Fed-decision markets can fall in Q1's held-out sample (at most about 70 of 30,000
   markets). Q2 and Q3 read their prices; Q1 does not use those readings.
+
+## Append 2026-12-24 (1): rows missing from the list above, and fetches outside the cache
+
+Added after the verifier's own scan of the session transcripts found printed rows that the
+list above leaves out. All of them are outside every scored window:
+
+- Printed at 05:31:18Z, in the same output as the NBA player-points trades: one
+  `KXTRUMPSAY-26NOV09-EPST` trade and one `KXHYPE15M-26NOV041900-00` trade.
+- Two `KXMVECROSSCATEGORY` (combo) rows with `last_price`, and one `KXWTI15M-26DEC240030`
+  quote.
+- `KXPLATINUMH-26DEC2400-T1372.99` with `result` "no" (05:32:53Z).
+- One Polymarket trade price on `nba-cle-det-2026-12-18` (05:42:54Z).
+- At 06:20:55Z, the market list of the dev-window game `nba-okc-den-2025-05-09`, which shows
+  its totals and spread *lines* (for example "Over 231.5", "Spread: Thunder (-5.5)"). These
+  are market definitions, not prices, but a spread line says which team was favoured. That
+  game is in the Q3 dev window, not the held-out one.
+
+**Fetches that bypassed the cached client.** The sentence above, that the verifier's audit
+"found no trade or candle fetched between the freeze push and this note", is true of the cache
+only. These fetches were made with `curl` or ad-hoc Python outside the cached client, so the
+cache is not a full record of them:
+
+- Before the freeze: about 35 exploration requests (Kalshi trade-api, Polymarket Gamma, Data
+  API v2 and the retired CLOB price-history endpoint, which returned HTTP 410) used to learn
+  formats; their printed values are the rows listed in this file.
+- After the freeze: `series/fee_changes` (06:09:50Z, no prices); the one
+  `KXFEDDECISION-26DEC-H0` candle (06:10:51Z, listed above); FRED DTB3 and a Treasury page
+  (06:18–06:19Z, interest rates); Gamma slug lookups at 06:20:45Z, 06:20:55Z and 06:27:37Z,
+  which printed counts, titles, market types, outcomes, start times and the lines named above.
+
+From now on every venue request goes through the cached client, so the cache is the complete
+download record.

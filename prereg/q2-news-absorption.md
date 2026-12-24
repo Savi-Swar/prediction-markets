@@ -158,3 +158,9 @@ result was parsed for any question.
    days); its p-value is optimistic. As an unscored variant, the test is also reported with
    one value per release (the median of its five placebos). That makes five reported variants;
    total held-out analyses: 1 primary + 5 variants.
+
+## Addendum 2026-12-24 (2): prose governs the claims file
+
+`prereg/q2-claims.json` lists four variants; addendum (1) item 8 adds a fifth (the
+Mann–Whitney test with one placebo value per release). Where this file and its addenda differ
+from a claims JSON, this file governs. The JSON files are not edited.
