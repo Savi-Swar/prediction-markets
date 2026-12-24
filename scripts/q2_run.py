@@ -64,6 +64,12 @@ class Venue:
         return c[0] if len(c) == 1 else None
 
 
+def check_net(v: Venue) -> None:
+    mb = (v.k.c.stats.network_bytes + v.pm.gamma.stats.network_bytes + v.pm.data.stats.network_bytes) / 1e6
+    if mb > 900:
+        raise SystemExit("network download passed 900 MB: stop and ask before going further")
+
+
 def kalshi_grids(
     v: Venue, markets: list[dict[str, Any]], t: float, trade_prices: bool = False
 ) -> dict[str, np.ndarray]:
@@ -145,6 +151,18 @@ def summarize(
     tau50 = [float(x[t50]) for x in moving if x[t50] is not None]
     tau90 = [float(x[t90]) for x in moving if x[t90] is not None]
     mw = sps.mannwhitneyu(abs_r, abs_p, alternative="greater") if abs_r and abs_p else None
+    # addendum (1) item 8: one placebo value per release (the median of its placebos)
+    per_rel = [
+        (abs(r["kalshi"][m_key]), float(np.median([abs(p[m_key]) for p in r["placebos"] if p is not None])))
+        for r in rel
+        if any(p is not None for p in r["placebos"])
+    ]
+    mw_rel = (
+        sps.mannwhitneyu([a for a, _ in per_rel], [b for _, b in per_rel], alternative="greater")
+        if per_rel
+        else None
+    )
+    pre = [x["drift_bp"] / x["m_bp"] for x in moving if "drift_bp" in x and x.get("m_bp")]
     med_r = float(np.median(abs_r)) if abs_r else float("nan")
     med_p = float(np.median(abs_p)) if abs_p else float("nan")
     return {
@@ -155,10 +173,46 @@ def summarize(
         "median_abs_move_release_ci95": boot_median(abs_r, resamples, seed),
         "median_abs_move_placebo": med_p,
         "mann_whitney_p_one_sided": None if mw is None else float(mw.pvalue),
+        "mann_whitney_p_placebo_median_per_release": None if mw_rel is None else float(mw_rel.pvalue),
+        "median_pre_release_share_of_move": float(np.median(pre)) if pre else None,
         "median_tau50": float(np.median(tau50)) if tau50 else None,
         "median_tau50_ci95": boot_median(tau50, resamples, seed),
         "median_tau90": float(np.median(tau90)) if tau90 else None,
         "median_tau90_ci95": boot_median(tau90, resamples, seed),
+    }
+
+
+MIN_N = 5  # addendum (1) item 3
+
+
+def verdict(determined: bool, ok: bool) -> str:
+    if not determined:
+        return "undetermined"
+    return "supported" if ok else "not supported"
+
+
+def score(primary: dict[str, Any], pm_leg: dict[str, Any]) -> dict[str, Any]:
+    """Claims C1-C4 with addendum (1): C1 needs the test AND the ratio; thin data -> undetermined."""
+    p = primary["mann_whitney_p_one_sided"]
+    med_r, med_p = primary["median_abs_move_release"], primary["median_abs_move_placebo"]
+    test = p is not None and p < 0.05
+    ratio = bool(med_r >= 2 * med_p) if np.isfinite(med_r) and np.isfinite(med_p) else False
+    c1_det = primary["n_releases_measured"] >= MIN_N and primary["n_placebos_measured"] >= MIN_N
+    mov_det = primary["n_moving"] >= MIN_N
+    t50, t90 = primary["median_tau50"], primary["median_tau90"]
+    med = pm_leg["median_tau50_diff_pm_minus_kalshi"]
+    c4_det = pm_leg["n_moving_both"] >= MIN_N
+    return {
+        "C1": {
+            "verdict": verdict(c1_det, test and ratio),
+            "test_p_lt_0.05": test,
+            "ratio_ge_2": ratio,
+            "p": p,
+        },
+        "C2": {"verdict": verdict(mov_det, t50 is not None and t50 <= 2), "value": t50},
+        "C3": {"verdict": verdict(mov_det, t90 is not None and t90 <= 15), "value": t90},
+        "C4": {"verdict": verdict(c4_det, med is not None and -2 <= med <= 2), "value": med},
+        "min_n": MIN_N,
     }
 
 
@@ -206,6 +260,7 @@ def main() -> None:
             row["placebos_trade_prices"].append(measure(kalshi_grids(v, markets, pt, trade_prices=True), BP))
         rows.append(row)
         print(r.label, ev, None if row["kalshi"] is None else round(row["kalshi"]["m_bp"], 2), flush=True)
+        check_net(v)
 
     # Polymarket leg: releases at most N days before the meeting's Kalshi close
     max_days = claims["polymarket_leg_max_days_before_meeting"]
@@ -241,6 +296,7 @@ def main() -> None:
                 kbp = BP
             row["polymarket"] = {"four_buckets": four, "pm": pm, "kalshi_comparable": measure(kg, kbp)}
         print("polymarket leg", meeting, len(rs), flush=True)
+        check_net(v)
 
     def summ(
         key: str,
@@ -264,6 +320,8 @@ def main() -> None:
         "kalshi_trade_prices": summ("kalshi_trade_prices", thr),
         "window_30min": summ("kalshi", thr, "m30_bp", "tau50_30", "tau90_30"),
     }
+    # the prose's fifth variant (addendum 1 item 8) sits in every summary as
+    # mann_whitney_p_placebo_median_per_release; the .md governs the JSON's list of four
     assert list(variants) == claims["variants"]
     diffs = []
     for row in rows:
@@ -287,20 +345,7 @@ def main() -> None:
     }
     scoring: dict[str, Any] = {"note": "dev window: exploratory, claims not scored"}
     if args.window == "heldout":
-        p = primary["mann_whitney_p_one_sided"]
-        med = pm_leg["median_tau50_diff_pm_minus_kalshi"]
-        scoring = {
-            "C1": {
-                "test_rejects_h0": p is not None and p < 0.05,
-                "band": p is not None
-                and p < 0.05
-                and primary["median_abs_move_release"] >= 2 * primary["median_abs_move_placebo"],
-                "p": p,
-            },
-            "C2": {"band": primary["median_tau50"] is not None and primary["median_tau50"] <= 2},
-            "C3": {"band": primary["median_tau90"] is not None and primary["median_tau90"] <= 15},
-            "C4": {"band": med is not None and -2 <= med <= 2, "n": len(diffs)},
-        }
+        scoring = score(primary, pm_leg)
     out = {
         "window": args.window,
         "git_commit": git("rev-parse", "HEAD"),

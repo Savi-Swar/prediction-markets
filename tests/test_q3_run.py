@@ -101,3 +101,32 @@ def test_payoffs_treat_ties_as_the_same_resolution() -> None:
     assert q3_run.pm_payoff(won, 1) == 1.0 and q3_run.pm_payoff(won, 0) == 0.0
     assert q3_run.pm_payoff({"closed": True, "outcomePrices": '["0.37", "0.63"]'}, 0) is None
     assert q3_run.pm_payoff({"closed": False, "outcomePrices": '["0", "1"]'}, 0) is None
+
+
+def test_score_verdicts_and_thresholds() -> None:
+    def fam(share: float, med: float, p95: float, n: int) -> dict[str, object]:
+        return {
+            "violation_share": {"point": share},
+            "median_abs_d": {"point": med},
+            "p95_abs_d": {"point": p95},
+            "n_events": n,
+        }
+
+    primary = {
+        "fomc": fam(0.01, 0.01, 0.05, 10),
+        "nba": fam(0.02, 0.01, 0.05, 200),
+        "nfl": fam(0.03, 0.03, 0.09, 150),
+        "games": fam(0.04, 0.01, 0.07, 350),
+    }
+    mis = {
+        "fomc": {"pairs": 38, "mismatched": 0},
+        "nba": {"pairs": 400, "mismatched": 2},
+        "nfl": {"pairs": 300, "mismatched": 3},
+    }
+    s = q3_run.score(primary, mis)
+    assert [s[c]["verdict"] for c in ("C1", "C2", "C3", "C4", "C5")] == ["in", "in", "out", "in", "in"]
+    primary["fomc"]["n_events"] = 4
+    s = q3_run.score(primary, mis)
+    assert s["C1"]["verdict"] == s["C3"]["verdict"] == s["C4"]["verdict"] == "undetermined"
+    assert s["C2"]["verdict"] == "in"
+    assert q3_run.score(primary, {"nba": {"pairs": 5, "mismatched": 0}})["C5"]["verdict"] == "undetermined"

@@ -285,6 +285,61 @@ def family_stats(
     return out
 
 
+MIN_EVENTS = 5  # addendum (3) item 2
+
+
+def verdict(determined: bool, ok: bool) -> str:
+    if not determined:
+        return "undetermined"
+    return "in" if ok else "out"
+
+
+def score(primary: dict[str, Any], mismatch: dict[str, dict[str, int]]) -> dict[str, Any]:
+    """Bands C1-C5 on point values; a family with < 5 events that have a matched minute, or
+    with no resolved pair (C5), makes the claims naming it undetermined."""
+
+    def pt(fam: str, key: str) -> float:
+        v = primary.get(fam, {}).get(key, {})
+        return float(v.get("point", math.nan)) if isinstance(v, dict) else math.nan
+
+    def ok(fam: str) -> bool:
+        return int(primary.get(fam, {}).get("n_events", 0)) >= MIN_EVENTS
+
+    fams = ("fomc", "nba", "nfl")
+    c3 = {f: pt(f, "median_abs_d") for f in fams}
+    c4 = {"fomc": pt("fomc", "p95_abs_d"), "games": pt("games", "p95_abs_d")}
+    fm = mismatch.get("fomc", {"pairs": 0, "mismatched": 0})
+    g_pairs = sum(mismatch.get(f, {}).get("pairs", 0) for f in ("nba", "nfl"))
+    g_bad = sum(mismatch.get(f, {}).get("mismatched", 0) for f in ("nba", "nfl"))
+    return {
+        "C1": {
+            "verdict": verdict(ok("fomc"), pt("fomc", "violation_share") <= 0.02),
+            "value": pt("fomc", "violation_share"),
+        },
+        "C2": {
+            "verdict": verdict(ok("games"), pt("games", "violation_share") <= 0.05),
+            "value": pt("games", "violation_share"),
+        },
+        "C3": {
+            "verdict": verdict(all(ok(f) for f in fams), all(v <= 0.02 for v in c3.values())),
+            "values": c3,
+        },
+        "C4": {
+            "verdict": verdict(ok("fomc") and ok("games"), c4["fomc"] <= 0.06 and c4["games"] <= 0.08),
+            "values": c4,
+        },
+        "C5": {
+            "verdict": verdict(
+                fm["pairs"] > 0 and g_pairs > 0, fm["mismatched"] == 0 and g_bad / max(g_pairs, 1) <= 0.01
+            ),
+            "fomc_mismatched": fm["mismatched"],
+            "fomc_pairs": fm["pairs"],
+            "games_mismatched_share": g_bad / g_pairs if g_pairs else None,
+        },
+        "min_events": MIN_EVENTS,
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--window", choices=["dev", "heldout"], required=True)
@@ -328,14 +383,20 @@ def main() -> None:
                     },
                 )
             )
-    mismatch: dict[str, dict[str, int]] = {}
-    for p, r in outcome_pairs:
-        fam = mismatch.setdefault(p["family"], {"pairs": 0, "mismatched": 0, "unresolved": 0})
-        if r["kalshi_payoff"] is None or r["pm_x_payoff"] is None:
-            fam["unresolved"] += 1
-            continue
-        fam["pairs"] += 1
-        fam["mismatched"] += int(abs(r["kalshi_payoff"] - r["pm_x_payoff"]) > 1e-9)
+
+    def count(ops: list[tuple[dict[str, Any], dict[str, Any]]]) -> dict[str, dict[str, int]]:
+        out_: dict[str, dict[str, int]] = {}
+        for p, r in ops:
+            fam = out_.setdefault(p["family"], {"pairs": 0, "mismatched": 0, "unresolved": 0})
+            if r["kalshi_payoff"] is None or r["pm_x_payoff"] is None:
+                fam["unresolved"] += 1
+                continue
+            fam["pairs"] += 1
+            fam["mismatched"] += int(abs(r["kalshi_payoff"] - r["pm_x_payoff"]) > 1e-9)
+        return out_
+
+    mismatch = count(outcome_pairs)  # rho: dev and held-out together (prereg section 4)
+    mismatch_window = count(outcome_pairs[: len(pairs)])  # C5: this window's pairs only
     rho = {f: (v["mismatched"] / v["pairs"] if v["pairs"] else 0.0) for f, v in mismatch.items()}
     rho3 = {
         f: (3 / v["pairs"] if v["pairs"] and v["mismatched"] == 0 else rho[f]) for f, v in mismatch.items()
@@ -388,34 +449,9 @@ def main() -> None:
         rt["n_pairs"] += 1
         rt["differs"] = [w for w in TAG_WORDS if rt["kalshi"][w] != rt["polymarket"][w]]
 
-    def pt(fam: str, key: str) -> float:
-        v = primary[fam].get(key, {})
-        return float(v.get("point", math.nan)) if isinstance(v, dict) else math.nan
-
     scoring: dict[str, Any] = {"note": "dev window: exploratory, claims not scored"}
     if args.window == "heldout":
-        games_mis = mismatch.get("nba", {"pairs": 0, "mismatched": 0})
-        nfl_mis = mismatch.get("nfl", {"pairs": 0, "mismatched": 0})
-        g_pairs = games_mis["pairs"] + nfl_mis["pairs"]
-        g_bad = games_mis["mismatched"] + nfl_mis["mismatched"]
-        scoring = {
-            "C1": {"band": pt("fomc", "violation_share") <= 0.02, "value": pt("fomc", "violation_share")},
-            "C2": {"band": pt("games", "violation_share") <= 0.05, "value": pt("games", "violation_share")},
-            "C3": {
-                "band": all(pt(f, "median_abs_d") <= 0.02 for f in ("fomc", "nba", "nfl")),
-                "values": {f: pt(f, "median_abs_d") for f in ("fomc", "nba", "nfl")},
-            },
-            "C4": {
-                "band": pt("fomc", "p95_abs_d") <= 0.06 and pt("games", "p95_abs_d") <= 0.08,
-                "values": {"fomc": pt("fomc", "p95_abs_d"), "games": pt("games", "p95_abs_d")},
-            },
-            "C5": {
-                "band": mismatch.get("fomc", {}).get("mismatched", 0) == 0
-                and (g_pairs > 0 and g_bad / g_pairs <= 0.01),
-                "fomc_mismatched": mismatch.get("fomc", {}).get("mismatched", 0),
-                "games_mismatched_share": g_bad / g_pairs if g_pairs else None,
-            },
-        }
+        scoring = score(primary, mismatch_window)
     out = {
         "window": args.window,
         "git_commit": git("rev-parse", "HEAD"),
@@ -434,6 +470,7 @@ def main() -> None:
             for f in ("fomc", "nba", "nfl")
         },
         "mismatch": mismatch,
+        "mismatch_window": mismatch_window,
         "rho": rho,
         "primary": primary,
         "variants": variants,
