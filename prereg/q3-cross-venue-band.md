@@ -215,3 +215,60 @@ quote, trade, candle or outcome was parsed.
    analysis was done. The counts in addendum (2) ("16 of 167 NFL and 9 of 210 NBA") came from
    a frame build that was overwritten. They cannot be reproduced from committed files; the
    rebuilt frames, committed before any trade is pulled, are the record.
+
+## Addendum 2026-12-24 (4): held-out pin
+
+**Pin.** Tag `q3-heldout-pin` (annotated, pushed 2026-12-24T07:33Z) points to pipeline commit
+`9f6a7c91b6596155e0be598be54ba498f118263c`, the same commit as `q2-heldout-pin`. The held-out
+run uses that commit unchanged, from a checkout of it with no code changes. No held-out
+Kalshi candle, Polymarket trade or Polymarket market lookup by id had been downloaded when the
+tag was pushed; the frames (committed at `cd1e2f7`) are unchanged.
+
+**What the dev run changed in the pipeline before the pin:**
+
+1. The historical-tier candle spelling (`close`, not `close_dollars`), as in Q2.
+2. Gamma's `/markets` lists only open markets unless `closed=true` is passed, so every pair's
+   resolution and rule text came back empty. The lookup now passes it.
+3. **Resolution is compared by payoff** (what one contract of outcome X paid on each venue),
+   not by winner. A game settled as a tie pays 0.5 on both venues: Kalshi settles it as
+   `scalar` at $0.50 and Polymarket at outcome prices 0.5 / 0.5. That is the same resolution,
+   not a mismatch and not unresolved (two dev NFL preseason ties). This is how "resolved
+   differently" in section 4 is read.
+4. C5 counts held-out pairs only (claims are held-out); ρ keeps dev and held-out pairs
+   together, as section 4 says. The verdicts of addendum (3) item 2 are implemented.
+
+**Dev results seen before the pin** (exploratory; `results/q3/dev.json`; 3 meetings, 40 NBA
+and 20 NFL games): violation share FOMC 34.8%, games 0.45% (NBA 0.35%, NFL 1.8%); median
+|d| 1c FOMC, 0.5c NBA, 1c NFL; 95th percentile |d| 1.9c FOMC and 2c games; 0 of 129 pairs
+resolved differently. The FOMC violations are edges of about 0.3–1c in buckets priced near 0
+or 1, where both venues' fees are a fraction of a cent. They persist with no carry-forward
+(33.4%), so they are not stale quotes. C1's band (≤ 2%) was not changed after seeing this.
+
+## Addendum 2026-12-24 (5): held-out run interrupted and resumed; a scorer gap
+
+**What happened.** The held-out run started at 07:38:27Z from a clean checkout of
+`q3-heldout-pin` (`9f6a7c9`), with every fetch going through the cache. The verifier had
+asked at 07:38Z to hold the run until it had read the pinned scorer, but that request was
+read only after the start. The run was stopped at about 07:42Z, after 20 of 738 pairs. It
+wrote no result file, and its log shows only progress counts, so no held-out value was seen.
+
+**Gap in the pinned scorer.** Addendum (3) item 2 says a family enters a claim only if at
+least 5 of its events have a matched minute; otherwise the claim is undetermined. The pinned
+code counts every event of the family in `n_events`, whether or not it has a matched minute.
+So a family with fewer than 5 matched events can still get "in" or "out". **The frozen text
+governs.** The write-up reports, per family, how many events have a matched minute. Any claim
+naming a family with fewer than 5 is reported as undetermined, whatever the result JSON says.
+The pinned code is not changed for this. A new pin would come after held-out data was already
+downloaded, which is a weaker guarantee than a disclosed gap.
+
+**Resumption.** Apart from this gap, the verifier's pass at 07:47Z found the scorer matches
+the frozen rules. The run resumes unchanged from the same checkout of the pin and the same
+cache. Pages already fetched are replayed from the cache, so the result equals that of an
+uninterrupted run.
+
+**Not scored until checked.** Held-out numbers are reported as scored only after the verifier
+has recomputed every scored number and verdict from the cache with its own code.
+
+**Reported outside the result JSON.** Section 5 lists the cost components and the event-level
+violation share as reported. The pinned output has neither, so the write-up computes them from
+the cached held-out data and marks them as computed outside the pinned run.

@@ -164,3 +164,52 @@ result was parsed for any question.
 `prereg/q2-claims.json` lists four variants; addendum (1) item 8 adds a fifth (the
 Mann–Whitney test with one placebo value per release). Where this file and its addenda differ
 from a claims JSON, this file governs. The JSON files are not edited.
+
+## Addendum 2026-12-24 (3): held-out pin
+
+**Pin.** Tag `q2-heldout-pin` (annotated, pushed 2026-12-24T07:33Z) points to pipeline commit
+`9f6a7c91b6596155e0be598be54ba498f118263c`. The held-out run uses that commit unchanged,
+from a checkout of it with no code changes. No held-out Kalshi candle or trade, and no held-out
+Polymarket trade, had been downloaded when the tag was pushed.
+
+**What the dev run changed in the pipeline before the pin** (bugs, not rules):
+
+1. Kalshi's historical-tier candles spell each side's close as `close`; the live tier as
+   `close_dollars`. The pipeline read only the live spelling, so every historical quote looked
+   missing (first dev run: every release dropped). One reader now takes both.
+2. The claim verdicts of addendum (1) (C1 supported only with p < 0.05 and the ratio; the
+   minimum counts for "undetermined"), the fifth variant and the pre-release share are
+   implemented; the run stops at 900 MB downloaded.
+
+**Dev results seen before the pin** (exploratory; `results/q2/dev.json`): 8 of 11 releases
+measured (3 dropped by the frozen three-bucket rule, because tail buckets had no bid), 6
+moving; median |M| 2.48 bp at releases against 0.19 bp at placebos (one-sided Mann–Whitney
+p = 0.0009); median τ50 12 minutes and τ90 35.5 minutes, both outside the C2 and C3 bands. The
+Polymarket leg measured 4 releases, none moving on both venues. No band, threshold or rule
+was changed after seeing these.
+
+## Addendum 2026-12-24 (4): held-out run interrupted and resumed
+
+**What happened.** The held-out run started at 07:39:35Z from a clean checkout of
+`q2-heldout-pin` (`9f6a7c9`), with every fetch going through the cache. The verifier had
+asked at 07:38Z to hold the run until it had read the pinned scorer, but that request was
+read only after the start. The run was stopped at about 07:42Z. It wrote no result file;
+nothing was summarized or scored.
+
+**Seen before the stop.** The log holds two lines, one per release. Each gives one held-out
+release's Kalshi primary M. The first was seen by the author (EMPSIT 2025-08, M = −2.49 bp).
+The second was not read by the author before the run resumed. The verifier read both and did
+not pass them on.
+
+**Resumption.** The verifier found no Q2 scorer gap (pass at 07:47Z). The run resumes
+unchanged from the same checkout of the pin and the same cache. Pages already fetched are
+replayed from the cache, so the result equals that of an uninterrupted run. The pin is kept:
+held-out data was on disk by then, and a new pin would have followed it.
+
+**Not scored until checked.** Held-out numbers are reported as scored only after the verifier
+has recomputed every scored number and verdict from the cache with its own code.
+
+**Limit, stated now.** For the Polymarket comparison (C4), the two Kalshi hike buckets are
+summed before the no-two-sided-quote drop. If either bucket lacks a two-sided quote, Kalshi
+loses the combined bucket while Polymarket keeps it. The frozen text does not fix this order,
+and the write-up will say so.
