@@ -59,6 +59,15 @@ means a fixed number we chose.
 - **Why:** per-market API pulls give exactly the trades the design needs at a small fraction
   of the bytes.
 - Savi: ______
+- **2026-12-24, download overrun and approval.** The Q1 universe probe
+  (`scripts/feasibility_kalshi.py`) ran past its own 900 MB stop. The stop sat in a loop that
+  one slow series blocked, and the run downloaded an estimated 2.5–3.8 GB of Kalshi
+  `/historical/markets` pages before it was stopped by hand; 2.36 GB of that was 10 combo
+  series (`KXMVE*`) whose markets the probe drops. The study total is therefore well above the
+  ~1 GB planned here. Control asked Savi: "Do you OK both: the Nasdaq day on the runners, and
+  up to 400 MB more of Kalshi listings?" Savi replied: "ya both downloads are good". The fixed
+  probe (cap enforced in the client before every fetch, combo series skipped) reruns with a
+  hard stop at 400 MB; anything more needs a new OK.
 
 ---
 

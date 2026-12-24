@@ -88,3 +88,20 @@ cache is not a full record of them:
 
 From now on every venue request goes through the cached client, so the cache is the complete
 download record.
+
+## Addendum, 2026-12-24 (after the Q2 and Q3 held-out runs): the universe listing is rerun
+
+The universe listing named above as still running at the freeze (`scripts/feasibility_kalshi.py`,
+started 06:01:20Z) was stopped by hand at 09:13:46Z. Its 900 MB download stop never fired: the
+check sat in the loop that collects results in series order, which one slow series blocked from
+06:31Z while the other workers kept downloading. It wrote 2.49 GB of listing pages to the cache
+(the network total is estimated at 2.5–3.8 GB); 2.36 GB of that was 10 combo series (`KXMVE*`,
+9.78 million markets, every one a combo market, which the probe drops). It never wrote its
+outputs, and it read no outcome or price field: it copies only structural fields per market and
+asserts the result and price fields are absent.
+
+The listing is rerun as a new feasibility run, with the same structural-fields-only rule, from
+commit `2bb70a1` or later on `claude/q1-universe`. The changes are that the download cap is
+enforced in the HTTP client before every fetch in every thread, combo series are skipped by name
+before listing, and the cap is 400 MB (Savi's OK). Pages already fetched replay from the cache.
+Its log is `logs/feasibility_kalshi_rerun.log`. No Q1 frame, trade pull or analysis has run.
