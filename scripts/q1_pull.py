@@ -26,7 +26,7 @@ from prediction_markets import flb, q1
 from prediction_markets.http import CachedClient
 from prediction_markets.kalshi import BASE, Kalshi, parse_ts, path_ticker
 
-NET_CAP = 900e6
+NET_CAP = 600e6  # the held-out pull is estimated at about 390 MB (13 KB per market on dev)
 CHUNK = 500
 
 
@@ -134,7 +134,7 @@ def main() -> None:
                 flush=True,
             )
             if st.network_bytes > NET_CAP:
-                raise SystemExit("network download passed 900 MB: stop and ask before going further")
+                raise SystemExit("network download passed 600 MB: stop and ask before going further")
     (out / "pull_meta.json").write_text(
         json.dumps(
             {
