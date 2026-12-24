@@ -180,3 +180,38 @@ that is scored is:
   does `t0 − d × 24h` reaching `open_time`.
 
 Nothing else changes.
+
+## Addendum 2026-12-24 (2): scoring rules, one-shot wording, disclosure, corrections
+
+Added after independent review of the frozen text, before any price, quote, trade, candle or
+result was parsed for any question.
+
+1. **How a "test + band" claim is scored.** C1 is *supported* only if its Holm-adjusted
+   p-value is below 0.05 **and** its band holds (G ≥ 5 pp and the 95% CI lower bound > 0).
+   C2 likewise: Holm-adjusted p < 0.05 **and** taker 1–10c mean ≤ −40% **and** CI upper bound
+   < −20%. C3 is supported if its Holm-adjusted p < 0.05. C4 is *in* if both its bands hold;
+   C5 is *in* if β < 0. The test result and the band result are also reported separately.
+   "C1–C3 supported" in §6 means all three are supported in this sense. CIs are 95% bootstrap
+   percentile intervals.
+2. **Degrees of freedom.** The ψ t-test uses (number of event clusters − 1) degrees of
+   freedom; the "G − 1" in §6 reused G, the gap, by mistake.
+3. **Undefined or thin statistics.** A claim whose statistic cannot be computed is reported
+   *undetermined* and never counted as supported. C2 is undetermined if fewer than 30 events
+   contribute taker positions priced 1–10c. In C5, a month with no snapshots is left out of
+   the regression, and β is undetermined with fewer than 6 months. If the held-out sample ends
+   below the 30,000-market target after the per-market filters, the claims are scored as they
+   stand and the count is reported.
+4. **One-shot rule, restated.** The pin (`q1-heldout-pin` and its addendum) is made before
+   any held-out trade **or candlestick** is downloaded by the pipeline, and before any price,
+   quote or result field of a held-out market is parsed by any code. §2's "before any
+   held-out trade is downloaded" left out the candlesticks used for the spread filter.
+5. **Disclosure.** Raw listing payloads with results and prices for held-out markets are
+   already on disk, and a few values were printed during exploration; see
+   `prereg/disclosure-2026-12-24.md`. §8 left out the two candlestick pulls for
+   `KXFEDDECISION-26JUN-H26` made by the Q3 feasibility probe (field names kept, no values),
+   and its "a few dozen" markets were 70 (14 Fed-decision events).
+6. **Correction to addendum (1).** "Before any trade was downloaded" means before any trade
+   was downloaded for Q1; Fed-decision trades had been downloaded for the Q2 feasibility
+   probe (timestamps and counts only).
+7. **Stated now.** No power analysis was done. The Kalshi universe listing was still running
+   at the freeze; the frames are drawn from it once it finishes, by the frozen rule.

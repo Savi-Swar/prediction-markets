@@ -116,3 +116,45 @@ computed for any release. The FOMC decisions themselves are public and in the ca
   power and is reported as such.
 - The next-meeting market reacts to what a release implies for one meeting; a release that
   mainly changes later meetings will look like "no move".
+
+## Addendum 2026-12-24 (1): scoring rules, data tier, one-shot wording, corrections
+
+Added after independent review of the frozen text, before any price, quote, trade, candle or
+result was parsed for any question.
+
+1. **Claims table, restated** (the absolute-value bars in C1 broke the table's rendering;
+   `prereg/q2-claims.json` is unchanged and agrees with this):
+   - C1: |M| at releases is stochastically larger than at placebos (one-sided Mann–Whitney U,
+     release vs placebo, p < 0.05), **and** the median release |M| is at least twice the
+     median placebo |M|. Scored as test + band.
+2. **How C1 is scored.** C1 is *supported* only if both conditions hold. The p-value and
+   the ratio are also reported separately. C2–C4 are *in* or *out* on the point value.
+3. **Undefined or thin statistics.** A claim whose statistic cannot be computed is reported
+   *undetermined* and never counted as supported. C1 needs at least 5 releases with M
+   defined and at least 5 placebo windows. C2 and C3 need at least 5 moving releases. C4
+   needs at least 5 releases moving on both venues; otherwise each is undetermined.
+4. **Data tier.** §3 names `/historical/markets/{ticker}/candlesticks`. Markets settled after
+   Kalshi's archive cutoff (2026-11-05) are read from the live endpoint
+   `/series/KXFEDDECISION/markets/{ticker}/candlesticks`, which returns the same fields. This
+   applies to `KXFEDDECISION-26DEC`, the next-meeting market for the last held-out release
+   (FOMC, 2026-10-28).
+5. **One-shot rule, restated.** The pin (`q2-heldout-pin` and its addendum) is made before
+   any held-out Kalshi candle or trade, or Polymarket trade, is downloaded by the pipeline,
+   and before any price, quote or result field for a held-out release is parsed by any code.
+   §2 named candles only. Q2's held-out run also waits for `q3-heldout-pin` (shared FOMC
+   candles).
+6. **Disclosure.** See `prereg/disclosure-2026-12-24.md`. It covers raw payloads already on
+   disk, values printed during exploration (including one December 2026 candle of the
+   next-meeting market for the last held-out release), and Q2 dev's reading of a Q3 held-out
+   market.
+7. **Corrections.**
+   - §1: "12:25–12:29 UTC" holds only while US daylight time is in force. The rule is that
+     the CPI and jobs markets close a few minutes before the 8:30 ET release.
+   - §1: "17:55 UTC" holds for some meetings only. Kalshi's decision market closes 5 minutes
+     before the 2:00 ET statement for the first 4 of the 13 meetings and 1 minute before for
+     the other 9.
+8. **Stated now.** No power analysis was done. The Mann–Whitney test treats each release's
+   five placebos as independent of one another, which they are not (same market, nearby
+   days); its p-value is optimistic. As an unscored variant, the test is also reported with
+   one value per release (the median of its five placebos). That makes five reported variants;
+   total held-out analyses: 1 primary + 5 variants.

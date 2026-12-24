@@ -138,7 +138,7 @@ means a fixed number we chose.
 
 - **Default:** (1) mean post-fee return by role, all prices and by Table-2 price range;
   (2) taker-minus-maker difference; (3) the paper's Mincer–Zarnowitz regression
-  `Y − P = α + ψP` in cents on Yes contracts, null `α = ψ = 0`; (4) shrinkage: held-out ψ and
+  `Y − P = α + ψP` in cents on Yes contracts, scored one-sided on ψ (H0: ψ ≤ 0, claim C3); (4) shrinkage: held-out ψ and
   taker–maker gap against the paper's, and within the held-out the slope of the monthly
   taker–maker gap on log monthly Kalshi volume (all non-combo markets closing that month,
   measured from the API).
@@ -149,10 +149,11 @@ means a fixed number we chose.
 
 ### D-Q1-8 What counts as replicated, shrunk, failed
 
-- **Default:** _replicated_ = takers below makers by at least 5 percentage points with the CI
-  excluding zero, and ψ > 0 (Holm-adjusted p < 0.05). _Shrunk_ = held-out ψ and gap both below
-  the paper's point values with CIs excluding them. _Failed_ = gap CI includes zero or ψ ≤ 0.
-  The exact bands are in `prereg/q1-favorite-longshot.md`.
+- **Default:** _replicated_ = C1–C3 supported (gap ≥ 5 pp with CI lower bound > 0, taker
+  1–10c mean ≤ −40% with CI upper bound < −20%, ψ > 0; each with Holm-adjusted p < 0.05).
+  _Shrunk_ = C4 in: ψ in [0.005, 0.030] and gap in [5, 20] pp, scored on point values (no CI
+  condition). _Failed_ = C1 or C3 not supported. The prereg and its addenda are authoritative;
+  this entry restates them (aligned 2026-12-24 after review).
 - **Alternatives:** require every price range to match the paper's sign; equivalence test
   against the paper's numbers.
 - **Why:** the paper publishes point values but no CIs for the averages, so we test against

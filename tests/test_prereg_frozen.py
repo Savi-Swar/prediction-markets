@@ -19,6 +19,14 @@ spec.loader.exec_module(chk)
 TEXT = b"# Q9\n\nClaim: x > 0.\n"
 
 
+@pytest.fixture(autouse=True)
+def no_git_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Git hooks export GIT_DIR, GIT_INDEX_FILE, ...; they would point git at the real repo."""
+    for k in list(os.environ):
+        if k.startswith("GIT_"):
+            monkeypatch.delenv(k)
+
+
 def manifest(tmp: Path, body: bytes) -> None:
     (tmp / "prereg").mkdir(exist_ok=True)
     (tmp / "prereg/q9.md").write_bytes(body)

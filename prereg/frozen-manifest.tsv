@@ -1,0 +1,11 @@
+# First-pushed version of every frozen file: path, byte length, sha256 of those bytes, commit.
+# scripts/check_prereg_frozen.py fails unless each file's first <bytes> bytes hash to <sha256>.
+# Append-only: a new frozen file gets a new line when it is first pushed.
+prereg/q1-claims.json	2147	47200e6f92d11d3e4570405209f75e0050e591011f0af32d43f82f7016aafd3b	2e470b6054e4f857a85d438a6721f190a966f2f3
+prereg/q1-favorite-longshot.md	11072	43e2dea0362eb7b94ca6bd50785121ebfc2323b49e09c8bc37eb406e0cf8b21f	2e470b6054e4f857a85d438a6721f190a966f2f3
+prereg/q2-claims.json	1517	b1ce364eb3beade153c49be43846587491aea5b3e89fcb12f61bd6baee80291d	2e470b6054e4f857a85d438a6721f190a966f2f3
+prereg/q2-news-absorption.md	8250	80cdb53a6307d108607faf1dffe154a75342683bffe53af0dae837b4e9238669	2e470b6054e4f857a85d438a6721f190a966f2f3
+prereg/q3-claims.json	1732	a1a2ea5d50d1afc8c684680a48b4257e88a2d92ea48c6d11880d33d5bb650d83	2e470b6054e4f857a85d438a6721f190a966f2f3
+prereg/q3-cross-venue-band.md	8761	260b537560d372c9e8b2720865ed0b351e276954b38253da6bcae956060411d0	2e470b6054e4f857a85d438a6721f190a966f2f3
+data_static/teams.csv	1214	1b9ebab0ed92473c05a6892be4a627f7c3cc5a8b94db42821d06f1bdc1e2695d	fd19013577273e44c3ef7038bf1128be451629a4
+prereg/disclosure-2026-12-24.md	3599	e736d1e25a7f3774c2c9d954a0481c5bf254a522d5caada02cb8dbd99f267eec	first pushed with the 2026-12-24 review addenda

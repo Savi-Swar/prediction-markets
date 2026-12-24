@@ -170,3 +170,48 @@ Rules added to §2 and addendum 1:
    or one of its Polymarket codes.
 
 Nothing else changes. Both frames are rebuilt with these rules before any trade is pulled.
+
+## Addendum 2026-12-24 (3): review fixes, before any price, quote, trade or outcome is read
+
+Added after independent review of the frozen text and addenda (1)–(2), before any Q3 price,
+quote, trade, candle or outcome was parsed.
+
+1. **Claims table, restated** (the absolute-value bars broke two rows; `prereg/q3-claims.json`
+   is unchanged and agrees with this):
+   - C3: the median |d| is ≤ 2c in each of FOMC, NBA and NFL (band).
+   - C4: the 95th percentile of |d| is ≤ 6c for FOMC and ≤ 8c for NBA and NFL pooled (band).
+2. **Undefined or thin statistics.** A claim whose statistic cannot be computed is reported
+   *undetermined* and never counted as in. A family (FOMC, NBA, NFL, or games pooled) enters a
+   claim only if at least 5 of its events (meetings or games) have a matched minute; C1, C2,
+   C3 and C4 are undetermined if a family they name falls short. C5 is undetermined for a
+   family with no pair whose two outcomes are both resolved.
+3. **One-shot rule, restated.** The pin (`q3-heldout-pin` and its addendum) is made before
+   any held-out price, quote, trade, candle or result is downloaded by the pipeline or parsed
+   by any code. §2's "before any held-out price is downloaded" was already not met in the
+   letter: the held-out frame's Gamma slug lookups, fetched after the freeze, carry
+   `outcomePrices` and quotes in their payloads (not parsed; see
+   `prereg/disclosure-2026-12-24.md`). Q3's held-out run also waits for `q2-heldout-pin`
+   (shared FOMC candles).
+4. **Two markets tagged moneyline** (found in two cached 2025 events with near-identical
+   titles). The market whose `question` equals the event title exactly is taken. If no market
+   or more than one matches, the one with the smallest numeric Gamma market `id` is taken.
+   Prices and volumes are never used to choose.
+5. **Addendum (2) rule 2 and its example.** Rule 2 accepts an outcome equal to a code listed
+   for that team in `data_static/teams.csv` (its Kalshi code or one of its `pm_codes`), and
+   nothing else. "LAR" is not listed for the Rams (Kalshi code LA, Polymarket code `la`), so
+   `KXNFLGAME-25DEC07LAARI` stays skipped and is counted. Addendum (2)'s statement that rule 2
+   handles that market was wrong.
+6. **Slug dates.** An event found under the Kalshi date D is accepted without a start-time
+   check. The NFL plays no team twice on consecutive days, and in the NBA the cached
+   consecutive-day pairs with the same teams include duplicate Polymarket events for one game.
+   Addendum (2)'s check (US Eastern start on D) applies only to the D + 1 fallback. The frame
+   records which rule matched each game: slug D or D + 1, alias, moneyline fallback or
+   tie-break.
+7. **Correction to §2.** The "17:55 UTC" close holds for some meetings only. Kalshi's decision
+   market closes 5 minutes before the 2:00 ET statement for the first 4 of the 13 meetings and
+   1 minute before for the other 9. The measurement window is the 7 days before the event's
+   `close_time` (all its bucket markets close together).
+8. **Stated now.** The dev NFL window (May–August 2025) holds preseason games only. No power
+   analysis was done. The counts in addendum (2) ("16 of 167 NFL and 9 of 210 NBA") came from
+   a frame build that was overwritten. They cannot be reproduced from committed files; the
+   rebuilt frames, committed before any trade is pulled, are the record.
