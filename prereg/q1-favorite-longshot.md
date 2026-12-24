@@ -329,3 +329,32 @@ At the time of this addendum no held-out trade or candlestick has been downloade
 pipeline; the 30 markets of addendum (3) item 4 are the only held-out markets whose prices any
 code has read. C0 stands as failed (addendum (4) item 2). The pull starts only after the
 verifier has checked the tag and the download has the owner's approval.
+
+## Addendum 2026-12-24 (6): the first start stopped before any request; a memory fix; a second pin
+
+Written at about 21:30Z on 2026-12-24. No held-out trade or candlestick has been downloaded
+by the Q1 pipeline, and no held-out result exists.
+
+1. **What happened.** The held-out pull was started at 21:17:30Z from a clean checkout of
+   `q1-heldout-pin` (`0a2eba4`). It was stopped by hand at 21:22:19Z, 4 minutes 49 seconds
+   later, while it was still building its in-memory index of the frame's markets from cached
+   listing pages. The process had reached an 11.3 GB memory footprint on a 16 GB machine.
+   It had made no trade or candle request: the index is built before any is sent, the log has
+   no progress line, no `data/q1/heldout` folder was created, and the response cache holds the
+   same 73,240 files as before the start, the newest written at 20:45:08Z. The analysis did
+   not run.
+2. **Cause and change.** `scripts/q1_pull.py` kept every market of every series in the frame
+   (1,424 series for the held-out frame, millions of markets). It now keeps only the frame's
+   own tickers (commit `f532c3a`). The same listing pages are read and the same market
+   objects are kept for the frame's tickers. Checks at `f532c3a`: the dev and paper pulls,
+   re-run, write the same per-market files byte for byte (only the timing and network fields
+   of `pull_meta.json` differ); the held-out index finds 30,004 of 30,004 frame tickers at a
+   peak of 411 MB with no network traffic. That last check read the held-out series' listing
+   pages, as the frame draw did, and printed only counts and the memory peak.
+3. **What does not change.** Claims, bands, windows, exclusions, frames and every scoring file
+   are as pinned. `q1_pull.py` is one of the files the verifier read before the first pin, so
+   this change is read by the verifier before a new tag.
+4. **Second pin.** The held-out run uses a new tag, `q1-heldout-pin-2`; the pull refuses the
+   held-out window unless the checked-out commit carries it. The first tag stays on `0a2eba4`
+   and is not moved. Addendum (5)'s commands and its once-only rule stand, with the new tag in
+   place of the first. The new tag's commit is recorded in a following addendum.
