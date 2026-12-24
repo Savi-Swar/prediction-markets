@@ -89,3 +89,15 @@ def test_pm_winner_and_tags() -> None:
     assert q3_run.pm_winner({}) is None
     t = q3_run.tags("If the game is postponed or canceled, the market resolves 50-50.")
     assert t["postpone"] and t["cancel"] and not t["tie"]
+
+
+def test_payoffs_treat_ties_as_the_same_resolution() -> None:
+    assert q3_run.kalshi_payoff({"result": "yes"}) == 1.0 and q3_run.kalshi_payoff({"result": "no"}) == 0.0
+    assert q3_run.kalshi_payoff({"result": "scalar", "settlement_value_dollars": "0.5000"}) == 0.5
+    assert q3_run.kalshi_payoff({"result": ""}) is None
+    tie = {"closed": True, "outcomePrices": '["0.5", "0.5"]'}
+    assert q3_run.pm_payoff(tie, 0) == 0.5 and q3_run.pm_payoff(tie, 1) == 0.5
+    won = {"closed": True, "outcomePrices": '["0", "1"]'}
+    assert q3_run.pm_payoff(won, 1) == 1.0 and q3_run.pm_payoff(won, 0) == 0.0
+    assert q3_run.pm_payoff({"closed": True, "outcomePrices": '["0.37", "0.63"]'}, 0) is None
+    assert q3_run.pm_payoff({"closed": False, "outcomePrices": '["0", "1"]'}, 0) is None

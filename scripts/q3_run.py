@@ -103,12 +103,32 @@ class Pull:
         return out
 
     def pm_market(self, market_id: str) -> dict[str, Any]:
-        rows = self.pm.gamma.get("markets", {"id": market_id})
+        # Gamma's /markets lists open markets only unless closed=true is passed
+        rows = self.pm.gamma.get("markets", {"id": market_id, "closed": "true"}) or self.pm.gamma.get(
+            "markets", {"id": market_id}
+        )
         return dict(rows[0]) if rows else {}
 
 
-def kalshi_won(m: dict[str, Any]) -> int | None:
-    return {"yes": 1, "no": 0}.get(m.get("result") or "")
+def kalshi_payoff(m: dict[str, Any]) -> float | None:
+    """What one Yes contract paid: 1 (yes), 0 (no), or the scalar settlement (a tie at 0.5)."""
+    res = m.get("result") or ""
+    if res in ("yes", "no"):
+        return 1.0 if res == "yes" else 0.0
+    if res == "scalar" and m.get("settlement_value_dollars") not in (None, ""):
+        return float(m["settlement_value_dollars"])
+    return None
+
+
+def pm_payoff(pm_m: dict[str, Any], x_index: int) -> float | None:
+    """What one token of outcome X paid, from the final outcome prices of a resolved market."""
+    raw = pm_m.get("outcomePrices")
+    if not raw or not pm_m.get("closed"):
+        return None
+    prices = [float(v) for v in (json.loads(raw) if isinstance(raw, str) else raw)]
+    if len(prices) != 2 or abs(sum(prices) - 1) > 1e-6 or any(v not in (0.0, 0.5, 1.0) for v in prices):
+        return None  # not a final resolution (still trading or disputed)
+    return prices[x_index]
 
 
 def pm_winner(pm_m: dict[str, Any]) -> int | None:
@@ -192,12 +212,12 @@ def measure_pair(pull: Pull, p: dict[str, Any], same_minute_only: bool = False) 
     k_settle = parse_ts(km["settlement_ts"]) if km.get("settlement_ts") else parse_ts(km["close_time"])
     pm_settle_s = pm_m.get("closedTime") or pm_m.get("umaEndDate") or p.get("pm_closed_utc")
     pm_settle = parse_pm_ts(pm_settle_s) if pm_settle_s else k_settle
-    kw, pw = kalshi_won(km), pm_winner(pm_m)
+    kw, pw = kalshi_payoff(km), pm_payoff(pm_m, p["pm_x_index"])
     return {
         "minutes": minutes,
         "settle_ts": max(k_settle, pm_settle),
-        "kalshi_won": kw,
-        "pm_x_won": None if pw is None else int(pw == p["pm_x_index"]),
+        "kalshi_payoff": kw,
+        "pm_x_payoff": pw,
         "kalshi_rules": (km.get("rules_primary") or "") + "\n" + (km.get("rules_secondary") or ""),
         "pm_rules": pm_m.get("description") or "",
     }
@@ -298,24 +318,24 @@ def main() -> None:
         dev = collect_pairs(json.loads(Path("results/q3/frame_dev.json").read_text()))
         for p in dev:
             km = pull.kalshi_market(p["kalshi_ticker"])
-            pw = pm_winner(pull.pm_market(p["pm_market_id"]))
+            pw = pm_payoff(pull.pm_market(p["pm_market_id"]), p["pm_x_index"])
             outcome_pairs.append(
                 (
                     p,
                     {
-                        "kalshi_won": kalshi_won(km),
-                        "pm_x_won": None if pw is None else int(pw == p["pm_x_index"]),
+                        "kalshi_payoff": kalshi_payoff(km),
+                        "pm_x_payoff": pw,
                     },
                 )
             )
     mismatch: dict[str, dict[str, int]] = {}
     for p, r in outcome_pairs:
         fam = mismatch.setdefault(p["family"], {"pairs": 0, "mismatched": 0, "unresolved": 0})
-        if r["kalshi_won"] is None or r["pm_x_won"] is None:
+        if r["kalshi_payoff"] is None or r["pm_x_payoff"] is None:
             fam["unresolved"] += 1
             continue
         fam["pairs"] += 1
-        fam["mismatched"] += int(r["kalshi_won"] != r["pm_x_won"])
+        fam["mismatched"] += int(abs(r["kalshi_payoff"] - r["pm_x_payoff"]) > 1e-9)
     rho = {f: (v["mismatched"] / v["pairs"] if v["pairs"] else 0.0) for f, v in mismatch.items()}
     rho3 = {
         f: (3 / v["pairs"] if v["pairs"] and v["mismatched"] == 0 else rho[f]) for f, v in mismatch.items()
