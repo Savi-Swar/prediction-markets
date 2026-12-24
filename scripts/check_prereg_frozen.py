@@ -2,9 +2,10 @@
 
 Three independent checks, all byte-prefix rules (corrections go in dated addenda):
 
-1. Manifest: every line of prereg/frozen-manifest.tsv pins a file's first-pushed version
-   (path, byte length, sha256). The file's first <length> bytes must hash to that sha256.
-   Needs no git history, so it holds in any checkout.
+1. Manifest: every line of prereg/frozen-manifest.tsv pins a pushed version of a file (path,
+   byte length, sha256); the file's first <length> bytes must hash to that sha256. A file's
+   full current length must equal its longest pinned length (each push of an addendum adds a
+   line), and every file under prereg/ must be pinned. Needs no git history.
 2. History: for every file under prereg/ and every manifest path, the version in the first
    commit of HEAD's history that added it must be a byte prefix of the working-tree file.
    Skipped (and said so) outside a git repository or in a shallow clone.
@@ -41,11 +42,16 @@ def read_manifest(path: Path = MANIFEST) -> list[tuple[str, int, str]]:
 
 
 def check_manifest(bad: list[str]) -> int:
+    """Every pinned prefix holds, every frozen file's full current length is pinned, and every
+    file under prereg/ (other than the manifest itself) is in the manifest."""
     if not MANIFEST.exists():
         bad.append(f"{MANIFEST}: missing")
         return 0
+    rows = read_manifest()
     n = 0
-    for name, length, sha in read_manifest():
+    longest: dict[str, int] = {}
+    for name, length, sha in rows:
+        longest[name] = max(longest.get(name, 0), length)
         p = Path(name)
         if not p.exists():
             bad.append(f"{name}: deleted (pinned in manifest)")
@@ -54,6 +60,16 @@ def check_manifest(bad: list[str]) -> int:
         if len(head) < length or hashlib.sha256(head).hexdigest() != sha:
             bad.append(f"{name}: first {length} bytes no longer match the pinned sha256 {sha[:12]}")
         n += 1
+    for name, length in longest.items():
+        p = Path(name)
+        if p.exists() and p.stat().st_size != length:
+            bad.append(
+                f"{name}: {p.stat().st_size} bytes but the longest pinned version is {length};"
+                " pin the new version with a manifest line"
+            )
+    for p in sorted(Path("prereg").glob("*")):
+        if p.is_file() and p != MANIFEST and p.as_posix() not in longest:
+            bad.append(f"{p.as_posix()}: frozen file not in the manifest")
     return n
 
 
