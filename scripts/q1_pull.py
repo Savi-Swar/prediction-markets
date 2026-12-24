@@ -66,14 +66,15 @@ def one_market(
     if m.get("result") not in ("yes", "no"):
         rec["drop_reason"] = "not_settled_yes_no"
         return rec, []
-    candles = (
-        k.c.get(
+
+    def candles(start: float, end: float) -> list[dict[str, Any]]:
+        body = k.c.get(
             f"historical/markets/{path_ticker(t)}/candlesticks",
-            {"start_ts": int(close - 10 * q1.DAY), "end_ts": int(close + 3600), "period_interval": 60},
-        ).get("candlesticks")
-        or []
-    )
-    rec["spread"] = q1.final_spread(candles, close)
+            {"start_ts": int(start), "end_ts": int(end), "period_interval": 60},
+        )
+        return body.get("candlesticks") or []
+
+    rec["spread"] = q1.spread_before_close(candles, open_, close)
     paged = q1.PagedTrades(lambda ts, lim: k.trades_before(t, ts, limit=lim), close)
     snaps = flb.snapshots(t, close, open_, paged)
     rec["trade_requests"] = paged.calls

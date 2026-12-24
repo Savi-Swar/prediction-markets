@@ -152,6 +152,30 @@ def final_spread(candles: Sequence[dict[str, Any]], close_ts: float) -> float | 
     return None if best is None else best[1]
 
 
+SPREAD_FIRST_LOOKBACK = 10 * DAY  # the first candle request: the ten days before close
+SPREAD_OLDER_BLOCK = 190 * DAY  # older requests: hourly candles stay under Kalshi's per-request limit
+
+
+def spread_before_close(
+    fetch: Callable[[float, float], Sequence[dict[str, Any]]], open_ts: float, close_ts: float
+) -> float | None:
+    """Final spread per prereg §3, searching as far back as the market's open time.
+
+    `fetch(start_ts, end_ts)` returns the 60-minute candles in that range. The last ten days
+    are asked for first; only when they hold no candle with both a bid and an ask are older
+    blocks asked for, newest first, until one holds such a candle or `open_ts` is reached.
+    The text sets no limit on how old the last two-sided candle may be.
+    """
+    start = close_ts - SPREAD_FIRST_LOOKBACK
+    spread = final_spread(fetch(start, close_ts + 3600), close_ts)
+    end = start
+    while spread is None and end > open_ts:
+        start = max(open_ts, end - SPREAD_OLDER_BLOCK)
+        spread = final_spread(fetch(start, end), close_ts)
+        end = start
+    return spread
+
+
 def _side_close(side: dict[str, Any] | None) -> float | None:
     return candle_close(side)
 

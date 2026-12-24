@@ -1,0 +1,38 @@
+{
+ "generated_utc": "2026-12-24T20:37:37Z",
+ "git_commit": "9c4d68bff1f22ef4bbb91abcc42ee0e15680ab0c",
+ "note": "paper and dev windows only; diagnostic, not scored",
+ "windows": {
+  "dev": {
+   "markets_settled_yes_no": 5990,
+   "kept_by_the_code": 4802,
+   "no_two_sided_candle_in_last_10_days": 528,
+   "crossed": {
+    "last_quoted_candle_is_crossed": 0,
+    "kept_only_if_a_crossed_candle_counts": 0
+   },
+   "lookback": {
+    "older_two_sided_candle_exists": 240,
+    "and_its_spread_is_within_20c": 228,
+    "search_stopped_before_open_time": 18,
+    "older_search_days": 190.0
+   }
+  },
+  "paper": {
+   "markets_settled_yes_no": 10010,
+   "kept_by_the_code": 7784,
+   "no_two_sided_candle_in_last_10_days": 756,
+   "crossed": {
+    "last_quoted_candle_is_crossed": 0,
+    "kept_only_if_a_crossed_candle_counts": 0
+   },
+   "lookback": {
+    "older_two_sided_candle_exists": 500,
+    "and_its_spread_is_within_20c": 483,
+    "search_stopped_before_open_time": 134,
+    "older_search_days": 190.0
+   }
+  }
+ },
+ "network_mb": 5.47
+}
