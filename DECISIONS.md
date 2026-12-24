@@ -68,6 +68,12 @@ means a fixed number we chose.
   up to 400 MB more of Kalshi listings?" Savi replied: "ya both downloads are good". The fixed
   probe (cap enforced in the client before every fetch, combo series skipped) reruns with a
   hard stop at 400 MB; anything more needs a new OK.
+- **2026-12-24, what that used, and the Q1 trade pulls.** The listing re-run downloaded
+  201.8 MB. The Q1 trade and candle pulls for the paper and dev windows then downloaded 67.3 MB
+  and 78.3 MB; they were not named in the OK above, and each is far under the 1 GB line.
+- **2026-12-24 (~21:10Z), held-out pull approved.** Asked through Control for about 390 MB of
+  trades and candles for the 30,004 held-out markets, with a hard stop at 600 MB. Savi
+  replied: "ya ok the kalshi download". The pull's stop is 600 MB, enforced before every fetch.
 
 ---
 
