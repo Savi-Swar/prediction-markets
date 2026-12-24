@@ -5,10 +5,13 @@ Three questions, each frozen in `prereg/` before any scored analysis. Each is me
 held-out period that is used once, with costs measured from the venues' own fee data and
 error bars clustered by event.
 
-**Status: pre-registered, not yet scored.** The three predictions are frozen in
-[`prereg/`](prereg/) (pushed 2026-12-24, with two dated addenda written before any data was
-read). The results sections get real numbers only after each pre-registration has been
-independently checked and scored on its held-out window.
+**Status: Q2 and Q3 scored; Q1 not yet run.** The three predictions were frozen in
+[`prereg/`](prereg/) on 2026-12-24 (commit `2e470b6`, tag `prereg-freeze`). Later changes are
+dated addenda appended to the frozen text: some were written before any data was read, and
+some after the dev-window results were seen but before the held-out pins, and each says which.
+Q2 and Q3 were each scored once on their held-out windows from pin `9f6a7c9`, and a second,
+independent implementation reproduced every scored number and verdict. Q1's held-out window
+has not been read.
 
 ## Questions
 
