@@ -1,0 +1,3384 @@
+{
+  "generated_at": "2026-12-24T05:52:27Z",
+  "note": "trade timestamps and counts only; no price field was read",
+  "kalshi_timestamp_decimal_digits_max": 6,
+  "n_releases": 47,
+  "busiest_market_trades_post_60m": {
+    "min": 4,
+    "median": 140.0,
+    "max": 1813
+  },
+  "busiest_market_first_trade_after_release_s": {
+    "median": 18.49184799194336,
+    "p90": 177.86676158905024,
+    "max": 1278.7371709346771
+  },
+  "releases_with_trade_in_first_60s": 32,
+  "polymarket_fed_decision_events": [
+    {
+      "slug": "fed-interest-rates-december-2024",
+      "title": "Fed decision in December?",
+      "endDate": "2024-12-18T12:00:00Z",
+      "n_markets": 6,
+      "volume": 58771668.63480185
+    },
+    {
+      "slug": "fed-interest-rates-january-2025",
+      "title": "Fed decision in January?",
+      "endDate": "2025-01-29T12:00:00Z",
+      "n_markets": 5,
+      "volume": 190915049.199301
+    },
+    {
+      "slug": "fed-decision-in-march",
+      "title": "Fed decision in March?",
+      "endDate": "2025-03-19T12:00:00Z",
+      "n_markets": 4,
+      "volume": 78037951.238159
+    },
+    {
+      "slug": "fed-decision-in-may-2025",
+      "title": "Fed decision in May?",
+      "endDate": "2025-05-07T12:00:00Z",
+      "n_markets": 4,
+      "volume": 88372825.451562
+    },
+    {
+      "slug": "fed-decision-in-june",
+      "title": "Fed decision in June?",
+      "endDate": "2025-06-18T12:00:00Z",
+      "n_markets": 4,
+      "volume": 106895985.982213
+    },
+    {
+      "slug": "fed-decision-in-july",
+      "title": "Fed decision in July?",
+      "endDate": "2025-07-30T12:00:00Z",
+      "n_markets": 4,
+      "volume": 136613627.403447
+    },
+    {
+      "slug": "fed-decision-in-september",
+      "title": "Fed decision in September?",
+      "endDate": "2025-09-17T12:00:00Z",
+      "n_markets": 4,
+      "volume": 220591460.745363
+    },
+    {
+      "slug": "fed-decision-in-october",
+      "title": "Fed decision in October?",
+      "endDate": "2025-10-29T12:00:00Z",
+      "n_markets": 4,
+      "volume": 252485550.016563
+    },
+    {
+      "slug": "fed-decision-in-december",
+      "title": "Fed decision in December?",
+      "endDate": "2025-12-10T00:00:00Z",
+      "n_markets": 4,
+      "volume": 393905949.377453
+    },
+    {
+      "slug": "fed-decision-in-january",
+      "title": "Fed decision in January?",
+      "endDate": "2026-01-28T00:00:00Z",
+      "n_markets": 4,
+      "volume": 659499548.531115
+    },
+    {
+      "slug": "fed-decision-in-march-885",
+      "title": "Fed decision in March?",
+      "endDate": "2026-03-18T00:00:00Z",
+      "n_markets": 4,
+      "volume": 260075340.35964626
+    },
+    {
+      "slug": "fed-decision-in-april",
+      "title": "Fed decision in April?",
+      "endDate": "2026-04-29T00:00:00Z",
+      "n_markets": 4,
+      "volume": 284224765.2922818
+    },
+    {
+      "slug": "fed-decision-in-june-825",
+      "title": "Fed Decision in June?",
+      "endDate": "2026-06-17T00:00:00Z",
+      "n_markets": 5,
+      "volume": 164640886.54780918
+    },
+    {
+      "slug": "fed-decision-in-july-181",
+      "title": "Fed Decision in July?",
+      "endDate": "2026-07-29T00:00:00Z",
+      "n_markets": 5,
+      "volume": 143954093.78149703
+    },
+    {
+      "slug": "fed-decision-in-september-762",
+      "title": "Fed Decision in September?",
+      "endDate": "2026-09-16T00:00:00Z",
+      "n_markets": 5,
+      "volume": 208022817.85385925
+    },
+    {
+      "slug": "fed-decision-in-october-20260617190323537",
+      "title": "Fed Decision in October?",
+      "endDate": "2026-10-29T03:59:00Z",
+      "n_markets": 5,
+      "volume": 101896355.099398
+    },
+    {
+      "slug": "fed-decision-in-december-20260729232808632",
+      "title": "Fed Decision in December?",
+      "endDate": "2026-12-10T04:59:00Z",
+      "n_markets": 5,
+      "volume": 190948872.97127202
+    }
+  ],
+  "network_mb": 10.3,
+  "rows": [
+    {
+      "release": "EMPSIT:2025-04",
+      "window": "dev",
+      "release_utc": "2025-05-02T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-25MAY",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-25MAY-C25",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 29,
+        "trades_post_60m": 256,
+        "trades_post_first_60s": 41,
+        "first_trade_after_s": 33.096909046173096,
+        "median_gap_post_s": 8.126404047012329
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-25MAY-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 2,
+          "trades_post_60m": 4,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 730.653482913971,
+          "median_gap_post_s": 397.2046310901642
+        },
+        {
+          "ticker": "KXFEDDECISION-25MAY-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 1,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 1463.0525119304657,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25MAY-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 17,
+          "trades_post_60m": 158,
+          "trades_post_first_60s": 49,
+          "first_trade_after_s": 12.608474969863892,
+          "median_gap_post_s": 10.466930866241455
+        },
+        {
+          "ticker": "KXFEDDECISION-25MAY-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 8,
+          "trades_post_60m": 25,
+          "trades_post_first_60s": 1,
+          "first_trade_after_s": 23.324398040771484,
+          "median_gap_post_s": 77.32566452026367
+        },
+        {
+          "ticker": "KXFEDDECISION-25MAY-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 29,
+          "trades_post_60m": 256,
+          "trades_post_first_60s": 41,
+          "first_trade_after_s": 33.096909046173096,
+          "median_gap_post_s": 8.126404047012329
+        }
+      ]
+    },
+    {
+      "release": "FOMC:2025-05-06/07",
+      "window": "dev",
+      "release_utc": "2025-05-07T18:00:00Z",
+      "kalshi_event": "KXFEDDECISION-25JUN",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-25JUN-H0",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 6,
+        "trades_post_60m": 129,
+        "trades_post_first_60s": 24,
+        "first_trade_after_s": 21.844774961471558,
+        "median_gap_post_s": 6.1266090869903564
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-25JUN-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 2,
+          "trades_post_60m": 6,
+          "trades_post_first_60s": 2,
+          "first_trade_after_s": 43.669612884521484,
+          "median_gap_post_s": 42.851816177368164
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUN-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 8,
+          "trades_post_first_60s": 2,
+          "first_trade_after_s": 43.67217493057251,
+          "median_gap_post_s": 20.987668991088867
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUN-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 6,
+          "trades_post_60m": 129,
+          "trades_post_first_60s": 24,
+          "first_trade_after_s": 21.844774961471558,
+          "median_gap_post_s": 6.1266090869903564
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUN-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 8,
+          "trades_post_first_60s": 2,
+          "first_trade_after_s": 43.74635910987854,
+          "median_gap_post_s": 299.81782722473145
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUN-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 2,
+          "trades_post_60m": 13,
+          "trades_post_first_60s": 2,
+          "first_trade_after_s": 43.744065046310425,
+          "median_gap_post_s": 43.19749999046326
+        }
+      ]
+    },
+    {
+      "release": "CPI:2025-04",
+      "window": "dev",
+      "release_utc": "2025-05-13T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-25JUN",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-25JUN-C25",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 41,
+        "trades_post_60m": 152,
+        "trades_post_first_60s": 8,
+        "first_trade_after_s": 44.1832320690155,
+        "median_gap_post_s": 15.976603984832764
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-25JUN-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 2,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 2824.1140570640564,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUN-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 2,
+          "trades_post_60m": 5,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 846.1935288906097,
+          "median_gap_post_s": 373.0968644618988
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUN-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 20,
+          "trades_post_60m": 67,
+          "trades_post_first_60s": 1,
+          "first_trade_after_s": 25.611028909683228,
+          "median_gap_post_s": 20.991549491882324
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUN-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 6,
+          "trades_post_60m": 21,
+          "trades_post_first_60s": 2,
+          "first_trade_after_s": 3.921175956726074,
+          "median_gap_post_s": 109.80099952220917
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUN-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 41,
+          "trades_post_60m": 152,
+          "trades_post_first_60s": 8,
+          "first_trade_after_s": 44.1832320690155,
+          "median_gap_post_s": 15.976603984832764
+        }
+      ]
+    },
+    {
+      "release": "EMPSIT:2025-05",
+      "window": "dev",
+      "release_utc": "2025-06-06T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-25JUN",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-25JUN-C25",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 11,
+        "trades_post_60m": 82,
+        "trades_post_first_60s": 0,
+        "first_trade_after_s": 87.62920188903809,
+        "median_gap_post_s": 26.42975902557373
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-25JUN-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUN-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 2,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUN-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 9,
+          "trades_post_60m": 55,
+          "trades_post_first_60s": 2,
+          "first_trade_after_s": 13.912688970565796,
+          "median_gap_post_s": 9.485459566116333
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUN-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 4,
+          "trades_post_60m": 2,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 688.6404609680176,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUN-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 11,
+          "trades_post_60m": 82,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 87.62920188903809,
+          "median_gap_post_s": 26.42975902557373
+        }
+      ]
+    },
+    {
+      "release": "CPI:2025-05",
+      "window": "dev",
+      "release_utc": "2025-06-11T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-25JUN",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-25JUN-C25",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 17,
+        "trades_post_60m": 53,
+        "trades_post_first_60s": 0,
+        "first_trade_after_s": 107.71805810928345,
+        "median_gap_post_s": 41.407252073287964
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-25JUN-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUN-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 1,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 1667.1680369377136,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUN-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 45,
+          "trades_post_first_60s": 1,
+          "first_trade_after_s": 57.89278292655945,
+          "median_gap_post_s": 50.36534893512726
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUN-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 7,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 67.02709698677063,
+          "median_gap_post_s": 277.6769343614578
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUN-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 17,
+          "trades_post_60m": 53,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 107.71805810928345,
+          "median_gap_post_s": 41.407252073287964
+        }
+      ]
+    },
+    {
+      "release": "FOMC:2025-06-17/18",
+      "window": "dev",
+      "release_utc": "2025-06-18T18:00:00Z",
+      "kalshi_event": "KXFEDDECISION-25JUL",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-25JUL-H0",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 11,
+        "trades_post_60m": 63,
+        "trades_post_first_60s": 1,
+        "first_trade_after_s": 43.3221709728241,
+        "median_gap_post_s": 7.521658539772034
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-25JUL-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUL-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUL-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 11,
+          "trades_post_60m": 63,
+          "trades_post_first_60s": 1,
+          "first_trade_after_s": 43.3221709728241,
+          "median_gap_post_s": 7.521658539772034
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUL-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 18,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 92.61462998390198,
+          "median_gap_post_s": 0.0
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUL-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 12,
+          "trades_post_60m": 36,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 98.53512811660767,
+          "median_gap_post_s": 0.23053383827209473
+        }
+      ]
+    },
+    {
+      "release": "EMPSIT:2025-06",
+      "window": "dev",
+      "release_utc": "2025-07-03T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-25JUL",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-25JUL-H0",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 27,
+        "trades_post_60m": 413,
+        "trades_post_first_60s": 39,
+        "first_trade_after_s": 8.846443891525269,
+        "median_gap_post_s": 0.0
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-25JUL-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUL-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUL-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 27,
+          "trades_post_60m": 413,
+          "trades_post_first_60s": 39,
+          "first_trade_after_s": 8.846443891525269,
+          "median_gap_post_s": 0.0
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUL-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 12,
+          "trades_post_60m": 39,
+          "trades_post_first_60s": 1,
+          "first_trade_after_s": 8.924181938171387,
+          "median_gap_post_s": 43.56808650493622
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUL-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 31,
+          "trades_post_60m": 382,
+          "trades_post_first_60s": 48,
+          "first_trade_after_s": 8.929711103439331,
+          "median_gap_post_s": 1.0745031833648682
+        }
+      ]
+    },
+    {
+      "release": "CPI:2025-06",
+      "window": "dev",
+      "release_utc": "2025-07-15T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-25JUL",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-25JUL-C25",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 13,
+        "trades_post_60m": 74,
+        "trades_post_first_60s": 1,
+        "first_trade_after_s": 11.48826003074646,
+        "median_gap_post_s": 22.284353971481323
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-25JUL-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 3,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 931.257472038269,
+          "median_gap_post_s": 735.9526109695435
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUL-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 3,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 2350.311798095703,
+          "median_gap_post_s": 16.68194591999054
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUL-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 13,
+          "trades_post_60m": 42,
+          "trades_post_first_60s": 18,
+          "first_trade_after_s": 13.347992897033691,
+          "median_gap_post_s": 11.356897115707397
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUL-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 6,
+          "trades_post_60m": 16,
+          "trades_post_first_60s": 1,
+          "first_trade_after_s": 17.71287202835083,
+          "median_gap_post_s": 93.09610199928284
+        },
+        {
+          "ticker": "KXFEDDECISION-25JUL-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 13,
+          "trades_post_60m": 74,
+          "trades_post_first_60s": 1,
+          "first_trade_after_s": 11.48826003074646,
+          "median_gap_post_s": 22.284353971481323
+        }
+      ]
+    },
+    {
+      "release": "FOMC:2025-07-29/30",
+      "window": "dev",
+      "release_utc": "2025-07-30T18:00:00Z",
+      "kalshi_event": "KXFEDDECISION-25SEP",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-25SEP-H0",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 0,
+        "trades_post_60m": 46,
+        "trades_post_first_60s": 0,
+        "first_trade_after_s": 965.7685809135437,
+        "median_gap_post_s": 23.19485092163086
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-25SEP-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25SEP-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25SEP-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 46,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 965.7685809135437,
+          "median_gap_post_s": 23.19485092163086
+        },
+        {
+          "ticker": "KXFEDDECISION-25SEP-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 9,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 983.9399321079254,
+          "median_gap_post_s": 112.54677844047546
+        },
+        {
+          "ticker": "KXFEDDECISION-25SEP-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 43,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 950.8679571151733,
+          "median_gap_post_s": 19.61956298351288
+        }
+      ]
+    },
+    {
+      "release": "EMPSIT:2025-07",
+      "window": "dev",
+      "release_utc": "2025-08-01T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-25SEP",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-25SEP-H0",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 7,
+        "trades_post_60m": 367,
+        "trades_post_first_60s": 7,
+        "first_trade_after_s": 14.993463039398193,
+        "median_gap_post_s": 1.090545415878296
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-25SEP-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25SEP-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 2,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 1074.7300930023193,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25SEP-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 7,
+          "trades_post_60m": 367,
+          "trades_post_first_60s": 7,
+          "first_trade_after_s": 14.993463039398193,
+          "median_gap_post_s": 1.090545415878296
+        },
+        {
+          "ticker": "KXFEDDECISION-25SEP-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 4,
+          "trades_post_60m": 127,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 141.14513397216797,
+          "median_gap_post_s": 2.7762045860290527
+        },
+        {
+          "ticker": "KXFEDDECISION-25SEP-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 8,
+          "trades_post_60m": 321,
+          "trades_post_first_60s": 44,
+          "first_trade_after_s": 10.79059910774231,
+          "median_gap_post_s": 2.5816675424575806
+        }
+      ]
+    },
+    {
+      "release": "CPI:2025-07",
+      "window": "dev",
+      "release_utc": "2025-08-12T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-25SEP",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-25SEP-H0",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 8,
+        "trades_post_60m": 139,
+        "trades_post_first_60s": 10,
+        "first_trade_after_s": 14.403103113174438,
+        "median_gap_post_s": 10.682120561599731
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-25SEP-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25SEP-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 2,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 242.92928504943848,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25SEP-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 8,
+          "trades_post_60m": 139,
+          "trades_post_first_60s": 10,
+          "first_trade_after_s": 14.403103113174438,
+          "median_gap_post_s": 10.682120561599731
+        },
+        {
+          "ticker": "KXFEDDECISION-25SEP-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 3,
+          "trades_post_60m": 45,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 190.0277988910675,
+          "median_gap_post_s": 31.644585490226746
+        },
+        {
+          "ticker": "KXFEDDECISION-25SEP-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 10,
+          "trades_post_60m": 101,
+          "trades_post_first_60s": 6,
+          "first_trade_after_s": 34.820940017700195,
+          "median_gap_post_s": 10.573241472244263
+        }
+      ]
+    },
+    {
+      "release": "EMPSIT:2025-08",
+      "window": "heldout",
+      "release_utc": "2025-09-05T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-25SEP",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-25SEP-C26",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 23,
+        "trades_post_60m": 324,
+        "trades_post_first_60s": 8,
+        "first_trade_after_s": 5.9956700801849365,
+        "median_gap_post_s": 5.525614023208618
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-25SEP-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25SEP-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25SEP-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 26,
+          "trades_post_60m": 184,
+          "trades_post_first_60s": 9,
+          "first_trade_after_s": 6.103607892990112,
+          "median_gap_post_s": 9.308533191680908
+        },
+        {
+          "ticker": "KXFEDDECISION-25SEP-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 23,
+          "trades_post_60m": 324,
+          "trades_post_first_60s": 8,
+          "first_trade_after_s": 5.9956700801849365,
+          "median_gap_post_s": 5.525614023208618
+        },
+        {
+          "ticker": "KXFEDDECISION-25SEP-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 5,
+          "trades_post_60m": 186,
+          "trades_post_first_60s": 10,
+          "first_trade_after_s": 6.194392919540405,
+          "median_gap_post_s": 7.425824165344238
+        }
+      ]
+    },
+    {
+      "release": "CPI:2025-08",
+      "window": "heldout",
+      "release_utc": "2025-09-11T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-25SEP",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-25SEP-C26",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 50,
+        "trades_post_60m": 454,
+        "trades_post_first_60s": 50,
+        "first_trade_after_s": 5.4680140018463135,
+        "median_gap_post_s": 2.722632884979248
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-25SEP-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 4,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 336.5366370677948,
+          "median_gap_post_s": 891.9047720432281
+        },
+        {
+          "ticker": "KXFEDDECISION-25SEP-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 2,
+          "trades_post_60m": 1,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 1444.48637008667,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25SEP-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 29,
+          "trades_post_60m": 137,
+          "trades_post_first_60s": 7,
+          "first_trade_after_s": 38.54103493690491,
+          "median_gap_post_s": 11.829497933387756
+        },
+        {
+          "ticker": "KXFEDDECISION-25SEP-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 50,
+          "trades_post_60m": 454,
+          "trades_post_first_60s": 50,
+          "first_trade_after_s": 5.4680140018463135,
+          "median_gap_post_s": 2.722632884979248
+        },
+        {
+          "ticker": "KXFEDDECISION-25SEP-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 33,
+          "trades_post_60m": 204,
+          "trades_post_first_60s": 22,
+          "first_trade_after_s": 11.120452880859375,
+          "median_gap_post_s": 5.135790109634399
+        }
+      ]
+    },
+    {
+      "release": "FOMC:2025-09-16/17",
+      "window": "heldout",
+      "release_utc": "2025-09-17T18:00:00Z",
+      "kalshi_event": "KXFEDDECISION-25OCT",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-25OCT-C25",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 13,
+        "trades_post_60m": 114,
+        "trades_post_first_60s": 0,
+        "first_trade_after_s": 67.57254695892334,
+        "median_gap_post_s": 1.9006669521331787
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-25OCT-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25OCT-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 1,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 2093.5452699661255,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25OCT-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 5,
+          "trades_post_60m": 47,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 112.30911111831665,
+          "median_gap_post_s": 15.174254059791565
+        },
+        {
+          "ticker": "KXFEDDECISION-25OCT-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 23,
+          "trades_post_first_60s": 2,
+          "first_trade_after_s": 36.52583408355713,
+          "median_gap_post_s": 0.6053975820541382
+        },
+        {
+          "ticker": "KXFEDDECISION-25OCT-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 13,
+          "trades_post_60m": 114,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 67.57254695892334,
+          "median_gap_post_s": 1.9006669521331787
+        }
+      ]
+    },
+    {
+      "release": "CPI:2025-09",
+      "window": "heldout",
+      "release_utc": "2025-10-24T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-25OCT",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-25OCT-H0",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 143,
+        "trades_post_60m": 36,
+        "trades_post_first_60s": 2,
+        "first_trade_after_s": 2.3711659908294678,
+        "median_gap_post_s": 68.75382208824158
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-25OCT-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25OCT-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25OCT-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 143,
+          "trades_post_60m": 36,
+          "trades_post_first_60s": 2,
+          "first_trade_after_s": 2.3711659908294678,
+          "median_gap_post_s": 68.75382208824158
+        },
+        {
+          "ticker": "KXFEDDECISION-25OCT-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 5,
+          "trades_post_60m": 15,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 222.6216299533844,
+          "median_gap_post_s": 159.1659585237503
+        },
+        {
+          "ticker": "KXFEDDECISION-25OCT-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 4,
+          "trades_post_60m": 31,
+          "trades_post_first_60s": 1,
+          "first_trade_after_s": 24.168390035629272,
+          "median_gap_post_s": 67.60416996479034
+        }
+      ]
+    },
+    {
+      "release": "FOMC:2025-10-28/29",
+      "window": "heldout",
+      "release_utc": "2025-10-29T18:00:00Z",
+      "kalshi_event": "KXFEDDECISION-25DEC",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-25DEC-H0",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 8,
+        "trades_post_60m": 154,
+        "trades_post_first_60s": 0,
+        "first_trade_after_s": 282.9586389064789,
+        "median_gap_post_s": 4.1615729331970215
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-25DEC-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 1,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 2741.707617044449,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25DEC-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 1,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 2720.61558508873,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25DEC-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 8,
+          "trades_post_60m": 154,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 282.9586389064789,
+          "median_gap_post_s": 4.1615729331970215
+        },
+        {
+          "ticker": "KXFEDDECISION-25DEC-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 10,
+          "trades_post_60m": 145,
+          "trades_post_first_60s": 2,
+          "first_trade_after_s": 10.916904926300049,
+          "median_gap_post_s": 2.511992931365967
+        },
+        {
+          "ticker": "KXFEDDECISION-25DEC-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 7,
+          "trades_post_60m": 11,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 350.3331971168518,
+          "median_gap_post_s": 130.64978158473969
+        }
+      ]
+    },
+    {
+      "release": "EMPSIT:2025-09",
+      "window": "heldout",
+      "release_utc": "2025-11-20T13:30:00Z",
+      "kalshi_event": "KXFEDDECISION-25DEC",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-25DEC-C25",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 25,
+        "trades_post_60m": 286,
+        "trades_post_first_60s": 40,
+        "first_trade_after_s": 18.49184799194336,
+        "median_gap_post_s": 2.290921926498413
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-25DEC-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25DEC-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-25DEC-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 25,
+          "trades_post_60m": 160,
+          "trades_post_first_60s": 13,
+          "first_trade_after_s": 14.18759799003601,
+          "median_gap_post_s": 10.395968914031982
+        },
+        {
+          "ticker": "KXFEDDECISION-25DEC-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 25,
+          "trades_post_60m": 286,
+          "trades_post_first_60s": 40,
+          "first_trade_after_s": 18.49184799194336,
+          "median_gap_post_s": 2.290921926498413
+        },
+        {
+          "ticker": "KXFEDDECISION-25DEC-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 4,
+          "trades_post_60m": 27,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 312.7343120574951,
+          "median_gap_post_s": 55.908661007881165
+        }
+      ]
+    },
+    {
+      "release": "FOMC:2025-12-09/10",
+      "window": "heldout",
+      "release_utc": "2025-12-10T19:00:00Z",
+      "kalshi_event": "KXFEDDECISION-26JAN",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26JAN-C25",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 9,
+        "trades_post_60m": 96,
+        "trades_post_first_60s": 0,
+        "first_trade_after_s": 95.9200758934021,
+        "median_gap_post_s": 16.13810086250305
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26JAN-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26JAN-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 1,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 1259.0840458869934,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26JAN-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 6,
+          "trades_post_60m": 54,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 122.5286009311676,
+          "median_gap_post_s": 36.21877408027649
+        },
+        {
+          "ticker": "KXFEDDECISION-26JAN-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 19,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 122.55232810974121,
+          "median_gap_post_s": 42.065555453300476
+        },
+        {
+          "ticker": "KXFEDDECISION-26JAN-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 9,
+          "trades_post_60m": 96,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 95.9200758934021,
+          "median_gap_post_s": 16.13810086250305
+        }
+      ]
+    },
+    {
+      "release": "EMPSIT:2025-11",
+      "window": "heldout",
+      "release_utc": "2025-12-16T13:30:00Z",
+      "kalshi_event": "KXFEDDECISION-26JAN",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26JAN-C25",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 10,
+        "trades_post_60m": 134,
+        "trades_post_first_60s": 20,
+        "first_trade_after_s": 6.22599196434021,
+        "median_gap_post_s": 4.751497983932495
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26JAN-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26JAN-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26JAN-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 81,
+          "trades_post_first_60s": 19,
+          "first_trade_after_s": 24.198647022247314,
+          "median_gap_post_s": 0.0
+        },
+        {
+          "ticker": "KXFEDDECISION-26JAN-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 14,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 145.1441810131073,
+          "median_gap_post_s": 0.0
+        },
+        {
+          "ticker": "KXFEDDECISION-26JAN-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 10,
+          "trades_post_60m": 134,
+          "trades_post_first_60s": 20,
+          "first_trade_after_s": 6.22599196434021,
+          "median_gap_post_s": 4.751497983932495
+        }
+      ]
+    },
+    {
+      "release": "CPI:2025-11",
+      "window": "heldout",
+      "release_utc": "2025-12-18T13:30:00Z",
+      "kalshi_event": "KXFEDDECISION-26JAN",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26JAN-H0",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 17,
+        "trades_post_60m": 280,
+        "trades_post_first_60s": 7,
+        "first_trade_after_s": 23.566023111343384,
+        "median_gap_post_s": 1.1530709266662598
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26JAN-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26JAN-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26JAN-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 17,
+          "trades_post_60m": 280,
+          "trades_post_first_60s": 7,
+          "first_trade_after_s": 23.566023111343384,
+          "median_gap_post_s": 1.1530709266662598
+        },
+        {
+          "ticker": "KXFEDDECISION-26JAN-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 5,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 880.953409910202,
+          "median_gap_post_s": 283.044468998909
+        },
+        {
+          "ticker": "KXFEDDECISION-26JAN-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 9,
+          "trades_post_60m": 111,
+          "trades_post_first_60s": 5,
+          "first_trade_after_s": 27.855966091156006,
+          "median_gap_post_s": 11.915101528167725
+        }
+      ]
+    },
+    {
+      "release": "EMPSIT:2025-12",
+      "window": "heldout",
+      "release_utc": "2026-01-09T13:30:00Z",
+      "kalshi_event": "KXFEDDECISION-26JAN",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26JAN-C25",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 22,
+        "trades_post_60m": 140,
+        "trades_post_first_60s": 27,
+        "first_trade_after_s": 17.13344097137451,
+        "median_gap_post_s": 12.582129001617432
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26JAN-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26JAN-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26JAN-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 3,
+          "trades_post_60m": 101,
+          "trades_post_first_60s": 26,
+          "first_trade_after_s": 25.726145029067993,
+          "median_gap_post_s": 3.133870482444763
+        },
+        {
+          "ticker": "KXFEDDECISION-26JAN-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 16,
+          "trades_post_first_60s": 1,
+          "first_trade_after_s": 40.59350895881653,
+          "median_gap_post_s": 34.73861312866211
+        },
+        {
+          "ticker": "KXFEDDECISION-26JAN-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 22,
+          "trades_post_60m": 140,
+          "trades_post_first_60s": 27,
+          "first_trade_after_s": 17.13344097137451,
+          "median_gap_post_s": 12.582129001617432
+        }
+      ]
+    },
+    {
+      "release": "CPI:2025-12",
+      "window": "heldout",
+      "release_utc": "2026-01-13T13:30:00Z",
+      "kalshi_event": "KXFEDDECISION-26JAN",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26JAN-H0",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 151,
+        "trades_post_60m": 348,
+        "trades_post_first_60s": 8,
+        "first_trade_after_s": 10.070863008499146,
+        "median_gap_post_s": 5.263918161392212
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26JAN-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26JAN-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 2,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26JAN-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 151,
+          "trades_post_60m": 348,
+          "trades_post_first_60s": 8,
+          "first_trade_after_s": 10.070863008499146,
+          "median_gap_post_s": 5.263918161392212
+        },
+        {
+          "ticker": "KXFEDDECISION-26JAN-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 5,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 618.3315560817719,
+          "median_gap_post_s": 813.1941269636154
+        },
+        {
+          "ticker": "KXFEDDECISION-26JAN-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 33,
+          "trades_post_60m": 96,
+          "trades_post_first_60s": 8,
+          "first_trade_after_s": 8.726517915725708,
+          "median_gap_post_s": 21.3873188495636
+        }
+      ]
+    },
+    {
+      "release": "FOMC:2026-01-27/28",
+      "window": "heldout",
+      "release_utc": "2026-01-28T19:00:00Z",
+      "kalshi_event": "KXFEDDECISION-26MAR",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26MAR-H0",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 7,
+        "trades_post_60m": 143,
+        "trades_post_first_60s": 0,
+        "first_trade_after_s": 139.4698131084442,
+        "median_gap_post_s": 4.040419936180115
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26MAR-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 2,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 1908.2842910289764,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26MAR-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 2,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 2656.785001039505,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26MAR-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 7,
+          "trades_post_60m": 143,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 139.4698131084442,
+          "median_gap_post_s": 4.040419936180115
+        },
+        {
+          "ticker": "KXFEDDECISION-26MAR-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 19,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 492.2951340675354,
+          "median_gap_post_s": 102.91217160224915
+        },
+        {
+          "ticker": "KXFEDDECISION-26MAR-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 7,
+          "trades_post_60m": 62,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 116.87390494346619,
+          "median_gap_post_s": 38.92993903160095
+        }
+      ]
+    },
+    {
+      "release": "EMPSIT:2026-01",
+      "window": "heldout",
+      "release_utc": "2026-02-11T13:30:00Z",
+      "kalshi_event": "KXFEDDECISION-26MAR",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26MAR-H0",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 4,
+        "trades_post_60m": 178,
+        "trades_post_first_60s": 28,
+        "first_trade_after_s": 14.72323989868164,
+        "median_gap_post_s": 0.7629330158233643
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26MAR-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 4,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 330.49818992614746,
+          "median_gap_post_s": 0.0
+        },
+        {
+          "ticker": "KXFEDDECISION-26MAR-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 2,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 1847.5315248966217,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26MAR-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 4,
+          "trades_post_60m": 178,
+          "trades_post_first_60s": 28,
+          "first_trade_after_s": 14.72323989868164,
+          "median_gap_post_s": 0.7629330158233643
+        },
+        {
+          "ticker": "KXFEDDECISION-26MAR-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 3,
+          "trades_post_60m": 30,
+          "trades_post_first_60s": 4,
+          "first_trade_after_s": 45.567322969436646,
+          "median_gap_post_s": 0.0
+        },
+        {
+          "ticker": "KXFEDDECISION-26MAR-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 20,
+          "trades_post_60m": 129,
+          "trades_post_first_60s": 11,
+          "first_trade_after_s": 14.909159898757935,
+          "median_gap_post_s": 12.153843879699707
+        }
+      ]
+    },
+    {
+      "release": "CPI:2026-01",
+      "window": "heldout",
+      "release_utc": "2026-02-13T13:30:00Z",
+      "kalshi_event": "KXFEDDECISION-26MAR",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26MAR-H0",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 2,
+        "trades_post_60m": 47,
+        "trades_post_first_60s": 2,
+        "first_trade_after_s": 22.038639068603516,
+        "median_gap_post_s": 22.0699725151062
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26MAR-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26MAR-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26MAR-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 2,
+          "trades_post_60m": 47,
+          "trades_post_first_60s": 2,
+          "first_trade_after_s": 22.038639068603516,
+          "median_gap_post_s": 22.0699725151062
+        },
+        {
+          "ticker": "KXFEDDECISION-26MAR-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 1,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 3504.8771839141846,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26MAR-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 6,
+          "trades_post_60m": 44,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 154.68290090560913,
+          "median_gap_post_s": 58.37052083015442
+        }
+      ]
+    },
+    {
+      "release": "EMPSIT:2026-02",
+      "window": "heldout",
+      "release_utc": "2026-03-06T13:30:00Z",
+      "kalshi_event": "KXFEDDECISION-26MAR",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26MAR-C25",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 3,
+        "trades_post_60m": 91,
+        "trades_post_first_60s": 0,
+        "first_trade_after_s": 97.62863492965698,
+        "median_gap_post_s": 25.092155933380127
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26MAR-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 2,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 211.4772560596466,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26MAR-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 3,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 203.5775020122528,
+          "median_gap_post_s": 1572.2841390371323
+        },
+        {
+          "ticker": "KXFEDDECISION-26MAR-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 3,
+          "trades_post_60m": 26,
+          "trades_post_first_60s": 8,
+          "first_trade_after_s": 1.9306728839874268,
+          "median_gap_post_s": 76.13229489326477
+        },
+        {
+          "ticker": "KXFEDDECISION-26MAR-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 5,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 197.2685089111328,
+          "median_gap_post_s": 430.9317356348038
+        },
+        {
+          "ticker": "KXFEDDECISION-26MAR-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 3,
+          "trades_post_60m": 91,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 97.62863492965698,
+          "median_gap_post_s": 25.092155933380127
+        }
+      ]
+    },
+    {
+      "release": "CPI:2026-02",
+      "window": "heldout",
+      "release_utc": "2026-03-11T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-26MAR",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26MAR-C25",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 5,
+        "trades_post_60m": 13,
+        "trades_post_first_60s": 0,
+        "first_trade_after_s": 159.8021719455719,
+        "median_gap_post_s": 263.1376315355301
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26MAR-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 1,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 3355.937758922577,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26MAR-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 1,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 1615.0375299453735,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26MAR-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 2,
+          "trades_post_60m": 8,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 86.95500493049622,
+          "median_gap_post_s": 272.30459117889404
+        },
+        {
+          "ticker": "KXFEDDECISION-26MAR-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 1,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 2890.768105983734,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26MAR-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 5,
+          "trades_post_60m": 13,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 159.8021719455719,
+          "median_gap_post_s": 263.1376315355301
+        }
+      ]
+    },
+    {
+      "release": "FOMC:2026-03-17/18",
+      "window": "heldout",
+      "release_utc": "2026-03-18T18:00:00Z",
+      "kalshi_event": "KXFEDDECISION-26APR",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26APR-H0",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 7,
+        "trades_post_60m": 46,
+        "trades_post_first_60s": 1,
+        "first_trade_after_s": 17.71209406852722,
+        "median_gap_post_s": 33.846309185028076
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26APR-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 2,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 1505.3164629936218,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26APR-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 2,
+          "trades_post_60m": 5,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 1329.8368110656738,
+          "median_gap_post_s": 394.2014719247818
+        },
+        {
+          "ticker": "KXFEDDECISION-26APR-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 7,
+          "trades_post_60m": 46,
+          "trades_post_first_60s": 1,
+          "first_trade_after_s": 17.71209406852722,
+          "median_gap_post_s": 33.846309185028076
+        },
+        {
+          "ticker": "KXFEDDECISION-26APR-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 7,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 300.25466799736023,
+          "median_gap_post_s": 384.72277760505676
+        },
+        {
+          "ticker": "KXFEDDECISION-26APR-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 5,
+          "trades_post_60m": 28,
+          "trades_post_first_60s": 1,
+          "first_trade_after_s": 7.596374034881592,
+          "median_gap_post_s": 78.14533805847168
+        }
+      ]
+    },
+    {
+      "release": "EMPSIT:2026-03",
+      "window": "heldout",
+      "release_utc": "2026-04-03T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-26APR",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26APR-C25",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 6,
+        "trades_post_60m": 4,
+        "trades_post_first_60s": 0,
+        "first_trade_after_s": 162.7391939163208,
+        "median_gap_post_s": 563.0576128959656
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26APR-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26APR-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 1,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 348.7543830871582,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26APR-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 3,
+          "trades_post_60m": 2,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 795.1060810089111,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26APR-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26APR-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 6,
+          "trades_post_60m": 4,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 162.7391939163208,
+          "median_gap_post_s": 563.0576128959656
+        }
+      ]
+    },
+    {
+      "release": "CPI:2026-03",
+      "window": "heldout",
+      "release_utc": "2026-04-10T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-26APR",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26APR-H0",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 1,
+        "trades_post_60m": 6,
+        "trades_post_first_60s": 0,
+        "first_trade_after_s": 1278.7371709346771,
+        "median_gap_post_s": 234.36968684196472
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26APR-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 1,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 2724.3652839660645,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26APR-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 3,
+          "trades_post_60m": 4,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 1578.566771030426,
+          "median_gap_post_s": 245.9708070755005
+        },
+        {
+          "ticker": "KXFEDDECISION-26APR-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 6,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 1278.7371709346771,
+          "median_gap_post_s": 234.36968684196472
+        },
+        {
+          "ticker": "KXFEDDECISION-26APR-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 1,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 419.5257089138031,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26APR-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 5,
+          "trades_post_60m": 4,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 164.03308606147766,
+          "median_gap_post_s": 1021.1367709636688
+        }
+      ]
+    },
+    {
+      "release": "FOMC:2026-04-28/29",
+      "window": "heldout",
+      "release_utc": "2026-04-29T18:00:00Z",
+      "kalshi_event": "KXFEDDECISION-26JUN",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26JUN-C25",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 9,
+        "trades_post_60m": 66,
+        "trades_post_first_60s": 2,
+        "first_trade_after_s": 53.43156695365906,
+        "median_gap_post_s": 15.655288934707642
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26JUN-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUN-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 3,
+          "trades_post_60m": 4,
+          "trades_post_first_60s": 1,
+          "first_trade_after_s": 26.482705116271973,
+          "median_gap_post_s": 594.5674769878387
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUN-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 2,
+          "trades_post_60m": 52,
+          "trades_post_first_60s": 1,
+          "first_trade_after_s": 22.09232497215271,
+          "median_gap_post_s": 35.34889101982117
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUN-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 13,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 87.10223698616028,
+          "median_gap_post_s": 130.86512649059296
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUN-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 9,
+          "trades_post_60m": 66,
+          "trades_post_first_60s": 2,
+          "first_trade_after_s": 53.43156695365906,
+          "median_gap_post_s": 15.655288934707642
+        }
+      ]
+    },
+    {
+      "release": "EMPSIT:2026-04",
+      "window": "heldout",
+      "release_utc": "2026-05-08T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-26JUN",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26JUN-C25",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 2,
+        "trades_post_60m": 17,
+        "trades_post_first_60s": 0,
+        "first_trade_after_s": 200.55811309814453,
+        "median_gap_post_s": 0.0
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26JUN-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUN-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 8,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 214.42592906951904,
+          "median_gap_post_s": 0.0
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUN-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 13,
+          "trades_post_first_60s": 8,
+          "first_trade_after_s": 57.45101499557495,
+          "median_gap_post_s": 0.0
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUN-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUN-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 2,
+          "trades_post_60m": 17,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 200.55811309814453,
+          "median_gap_post_s": 0.0
+        }
+      ]
+    },
+    {
+      "release": "CPI:2026-04",
+      "window": "heldout",
+      "release_utc": "2026-05-12T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-26JUN",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26JUN-H25",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 0,
+        "trades_post_60m": 8,
+        "trades_post_first_60s": 0,
+        "first_trade_after_s": 731.2293260097504,
+        "median_gap_post_s": 196.383770942688
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26JUN-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUN-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 8,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 731.2293260097504,
+          "median_gap_post_s": 196.383770942688
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUN-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 2,
+          "trades_post_60m": 3,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 190.41936206817627,
+          "median_gap_post_s": 996.3414044380188
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUN-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 1,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 3262.8239340782166,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUN-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 5,
+          "trades_post_60m": 4,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 643.1532609462738,
+          "median_gap_post_s": 285.7487540245056
+        }
+      ]
+    },
+    {
+      "release": "EMPSIT:2026-05",
+      "window": "heldout",
+      "release_utc": "2026-06-05T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-26JUN",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26JUN-C25",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 3,
+        "trades_post_60m": 16,
+        "trades_post_first_60s": 0,
+        "first_trade_after_s": 93.51431703567505,
+        "median_gap_post_s": 54.29049801826477
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26JUN-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUN-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 9,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 580.2281270027161,
+          "median_gap_post_s": 313.5797395706177
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUN-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 4,
+          "trades_post_60m": 10,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 805.2432720661163,
+          "median_gap_post_s": 6.624328851699829
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUN-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 3,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 1132.1129460334778,
+          "median_gap_post_s": 815.2132694721222
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUN-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 3,
+          "trades_post_60m": 16,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 93.51431703567505,
+          "median_gap_post_s": 54.29049801826477
+        }
+      ]
+    },
+    {
+      "release": "CPI:2026-05",
+      "window": "heldout",
+      "release_utc": "2026-06-10T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-26JUN",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26JUN-H25",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 5,
+        "trades_post_60m": 18,
+        "trades_post_first_60s": 0,
+        "first_trade_after_s": 123.34041094779968,
+        "median_gap_post_s": 129.41378498077393
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26JUN-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 1,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 2131.67529797554,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUN-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 5,
+          "trades_post_60m": 18,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 123.34041094779968,
+          "median_gap_post_s": 129.41378498077393
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUN-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 2,
+          "trades_post_60m": 5,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 674.5891790390015,
+          "median_gap_post_s": 214.80811548233032
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUN-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 2,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 1200.736741065979,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUN-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 5,
+          "trades_post_60m": 9,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 478.4121890068054,
+          "median_gap_post_s": 376.14077603816986
+        }
+      ]
+    },
+    {
+      "release": "FOMC:2026-06-16/17",
+      "window": "heldout",
+      "release_utc": "2026-06-17T18:00:00Z",
+      "kalshi_event": "KXFEDDECISION-26JUL",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26JUL-H25",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 10,
+        "trades_post_60m": 154,
+        "trades_post_first_60s": 1,
+        "first_trade_after_s": 16.98874807357788,
+        "median_gap_post_s": 6.555462837219238
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26JUL-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 5,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 598.2089240550995,
+          "median_gap_post_s": 295.02464842796326
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUL-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 10,
+          "trades_post_60m": 154,
+          "trades_post_first_60s": 1,
+          "first_trade_after_s": 16.98874807357788,
+          "median_gap_post_s": 6.555462837219238
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUL-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 10,
+          "trades_post_60m": 125,
+          "trades_post_first_60s": 1,
+          "first_trade_after_s": 32.10955500602722,
+          "median_gap_post_s": 10.316307425498962
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUL-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 22,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 208.7920789718628,
+          "median_gap_post_s": 6.563293218612671
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUL-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 16,
+          "trades_post_60m": 87,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 138.46332001686096,
+          "median_gap_post_s": 13.454496026039124
+        }
+      ]
+    },
+    {
+      "release": "EMPSIT:2026-06",
+      "window": "heldout",
+      "release_utc": "2026-07-02T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-26JUL",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26JUL-H0",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 7,
+        "trades_post_60m": 83,
+        "trades_post_first_60s": 18,
+        "first_trade_after_s": 8.43623399734497,
+        "median_gap_post_s": 15.312580466270447
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26JUL-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 2,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 358.0626139640808,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUL-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 68,
+          "trades_post_first_60s": 11,
+          "first_trade_after_s": 20.9668710231781,
+          "median_gap_post_s": 0.0
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUL-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 7,
+          "trades_post_60m": 83,
+          "trades_post_first_60s": 18,
+          "first_trade_after_s": 8.43623399734497,
+          "median_gap_post_s": 15.312580466270447
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUL-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUL-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 10,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 687.2577059268951,
+          "median_gap_post_s": 209.4508650302887
+        }
+      ]
+    },
+    {
+      "release": "CPI:2026-06",
+      "window": "heldout",
+      "release_utc": "2026-07-14T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-26JUL",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26JUL-H0",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 30,
+        "trades_post_60m": 411,
+        "trades_post_first_60s": 82,
+        "first_trade_after_s": 6.138279914855957,
+        "median_gap_post_s": 0.0
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26JUL-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 1,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 583.1694569587708,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUL-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 13,
+          "trades_post_60m": 170,
+          "trades_post_first_60s": 22,
+          "first_trade_after_s": 5.33570408821106,
+          "median_gap_post_s": 0.0
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUL-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 30,
+          "trades_post_60m": 411,
+          "trades_post_first_60s": 82,
+          "first_trade_after_s": 6.138279914855957,
+          "median_gap_post_s": 0.0
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUL-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 4,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 179.99008798599243,
+          "median_gap_post_s": 737.0208930969238
+        },
+        {
+          "ticker": "KXFEDDECISION-26JUL-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 11,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 169.05208492279053,
+          "median_gap_post_s": 212.40662002563477
+        }
+      ]
+    },
+    {
+      "release": "FOMC:2026-07-28/29",
+      "window": "heldout",
+      "release_utc": "2026-07-29T18:00:00Z",
+      "kalshi_event": "KXFEDDECISION-26SEP",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26SEP-H25",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 8,
+        "trades_post_60m": 330,
+        "trades_post_first_60s": 35,
+        "first_trade_after_s": 2.562506914138794,
+        "median_gap_post_s": 0.13419604301452637
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26SEP-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 2,
+          "trades_post_60m": 58,
+          "trades_post_first_60s": 9,
+          "first_trade_after_s": 2.7576210498809814,
+          "median_gap_post_s": 3.8283028602600098
+        },
+        {
+          "ticker": "KXFEDDECISION-26SEP-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 8,
+          "trades_post_60m": 330,
+          "trades_post_first_60s": 35,
+          "first_trade_after_s": 2.562506914138794,
+          "median_gap_post_s": 0.13419604301452637
+        },
+        {
+          "ticker": "KXFEDDECISION-26SEP-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 5,
+          "trades_post_60m": 265,
+          "trades_post_first_60s": 25,
+          "first_trade_after_s": 2.75763201713562,
+          "median_gap_post_s": 5.307252526283264
+        },
+        {
+          "ticker": "KXFEDDECISION-26SEP-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 2,
+          "trades_post_60m": 35,
+          "trades_post_first_60s": 9,
+          "first_trade_after_s": 2.7577250003814697,
+          "median_gap_post_s": 5.105395436286926
+        },
+        {
+          "ticker": "KXFEDDECISION-26SEP-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 4,
+          "trades_post_60m": 62,
+          "trades_post_first_60s": 9,
+          "first_trade_after_s": 2.757828950881958,
+          "median_gap_post_s": 24.394906044006348
+        }
+      ]
+    },
+    {
+      "release": "EMPSIT:2026-07",
+      "window": "heldout",
+      "release_utc": "2026-08-07T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-26SEP",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26SEP-H0",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 5,
+        "trades_post_60m": 293,
+        "trades_post_first_60s": 44,
+        "first_trade_after_s": 7.958296060562134,
+        "median_gap_post_s": 0.16710162162780762
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26SEP-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 14,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 111.29887104034424,
+          "median_gap_post_s": 0.0
+        },
+        {
+          "ticker": "KXFEDDECISION-26SEP-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 5,
+          "trades_post_60m": 190,
+          "trades_post_first_60s": 88,
+          "first_trade_after_s": 11.75445294380188,
+          "median_gap_post_s": 0.1706218719482422
+        },
+        {
+          "ticker": "KXFEDDECISION-26SEP-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 5,
+          "trades_post_60m": 293,
+          "trades_post_first_60s": 44,
+          "first_trade_after_s": 7.958296060562134,
+          "median_gap_post_s": 0.16710162162780762
+        },
+        {
+          "ticker": "KXFEDDECISION-26SEP-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 1,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 2876.9885959625244,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26SEP-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 7,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 420.24524092674255,
+          "median_gap_post_s": 400.8443669080734
+        }
+      ]
+    },
+    {
+      "release": "CPI:2026-07",
+      "window": "heldout",
+      "release_utc": "2026-08-12T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-26SEP",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26SEP-H0",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 47,
+        "trades_post_60m": 183,
+        "trades_post_first_60s": 60,
+        "first_trade_after_s": 6.6186230182647705,
+        "median_gap_post_s": 0.7212824821472168
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26SEP-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26SEP-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 34,
+          "trades_post_60m": 138,
+          "trades_post_first_60s": 44,
+          "first_trade_after_s": 6.699846982955933,
+          "median_gap_post_s": 0.0
+        },
+        {
+          "ticker": "KXFEDDECISION-26SEP-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 47,
+          "trades_post_60m": 183,
+          "trades_post_first_60s": 60,
+          "first_trade_after_s": 6.6186230182647705,
+          "median_gap_post_s": 0.7212824821472168
+        },
+        {
+          "ticker": "KXFEDDECISION-26SEP-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 1,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 549.0464510917664,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26SEP-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 7,
+          "trades_post_first_60s": 1,
+          "first_trade_after_s": 6.135073900222778,
+          "median_gap_post_s": 562.7473859786987
+        }
+      ]
+    },
+    {
+      "release": "EMPSIT:2026-08",
+      "window": "heldout",
+      "release_utc": "2026-09-04T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-26SEP",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26SEP-H0",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 42,
+        "trades_post_60m": 559,
+        "trades_post_first_60s": 148,
+        "first_trade_after_s": 1.1840219497680664,
+        "median_gap_post_s": 0.133276104927063
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26SEP-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 9,
+          "trades_post_first_60s": 1,
+          "first_trade_after_s": 29.84280800819397,
+          "median_gap_post_s": 206.7976155281067
+        },
+        {
+          "ticker": "KXFEDDECISION-26SEP-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 17,
+          "trades_post_60m": 210,
+          "trades_post_first_60s": 46,
+          "first_trade_after_s": 1.2664899826049805,
+          "median_gap_post_s": 2.0456511974334717
+        },
+        {
+          "ticker": "KXFEDDECISION-26SEP-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 42,
+          "trades_post_60m": 559,
+          "trades_post_first_60s": 148,
+          "first_trade_after_s": 1.1840219497680664,
+          "median_gap_post_s": 0.133276104927063
+        },
+        {
+          "ticker": "KXFEDDECISION-26SEP-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 4,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 681.1698229312897,
+          "median_gap_post_s": 537.2698211669922
+        },
+        {
+          "ticker": "KXFEDDECISION-26SEP-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 2,
+          "trades_post_60m": 12,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 193.37499499320984,
+          "median_gap_post_s": 189.84679412841797
+        }
+      ]
+    },
+    {
+      "release": "CPI:2026-08",
+      "window": "heldout",
+      "release_utc": "2026-09-11T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-26SEP",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26SEP-H0",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 65,
+        "trades_post_60m": 1813,
+        "trades_post_first_60s": 326,
+        "first_trade_after_s": 0.06756401062011719,
+        "median_gap_post_s": 0.3303515911102295
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26SEP-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 39,
+          "trades_post_first_60s": 16,
+          "first_trade_after_s": 19.26932406425476,
+          "median_gap_post_s": 14.327445030212402
+        },
+        {
+          "ticker": "KXFEDDECISION-26SEP-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 38,
+          "trades_post_60m": 1295,
+          "trades_post_first_60s": 436,
+          "first_trade_after_s": 1.464493989944458,
+          "median_gap_post_s": 0.013955950736999512
+        },
+        {
+          "ticker": "KXFEDDECISION-26SEP-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 65,
+          "trades_post_60m": 1813,
+          "trades_post_first_60s": 326,
+          "first_trade_after_s": 0.06756401062011719,
+          "median_gap_post_s": 0.3303515911102295
+        },
+        {
+          "ticker": "KXFEDDECISION-26SEP-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 7,
+          "trades_post_first_60s": 2,
+          "first_trade_after_s": 51.937779903411865,
+          "median_gap_post_s": 64.76130950450897
+        },
+        {
+          "ticker": "KXFEDDECISION-26SEP-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 3,
+          "trades_post_60m": 20,
+          "trades_post_first_60s": 2,
+          "first_trade_after_s": 51.9383819103241,
+          "median_gap_post_s": 14.328003883361816
+        }
+      ]
+    },
+    {
+      "release": "FOMC:2026-09-15/16",
+      "window": "heldout",
+      "release_utc": "2026-09-16T18:00:00Z",
+      "kalshi_event": "KXFEDDECISION-26OCT",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26OCT-H25",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 15,
+        "trades_post_60m": 379,
+        "trades_post_first_60s": 13,
+        "first_trade_after_s": 13.798439979553223,
+        "median_gap_post_s": 0.0
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26OCT-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 31,
+          "trades_post_first_60s": 5,
+          "first_trade_after_s": 32.41576409339905,
+          "median_gap_post_s": 33.691701889038086
+        },
+        {
+          "ticker": "KXFEDDECISION-26OCT-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 15,
+          "trades_post_60m": 379,
+          "trades_post_first_60s": 13,
+          "first_trade_after_s": 13.798439979553223,
+          "median_gap_post_s": 0.0
+        },
+        {
+          "ticker": "KXFEDDECISION-26OCT-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 8,
+          "trades_post_60m": 344,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 68.41983008384705,
+          "median_gap_post_s": 0.6081640720367432
+        },
+        {
+          "ticker": "KXFEDDECISION-26OCT-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 1,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 3083.1800639629364,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26OCT-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 15,
+          "trades_post_60m": 39,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 86.8858540058136,
+          "median_gap_post_s": 4.502970457077026
+        }
+      ]
+    },
+    {
+      "release": "EMPSIT:2026-09",
+      "window": "heldout",
+      "release_utc": "2026-10-02T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-26OCT",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26OCT-H0",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 17,
+        "trades_post_60m": 292,
+        "trades_post_first_60s": 111,
+        "first_trade_after_s": 1.3312768936157227,
+        "median_gap_post_s": 0.008157014846801758
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26OCT-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26OCT-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 10,
+          "trades_post_60m": 117,
+          "trades_post_first_60s": 59,
+          "first_trade_after_s": 1.2921171188354492,
+          "median_gap_post_s": 0.45705699920654297
+        },
+        {
+          "ticker": "KXFEDDECISION-26OCT-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 17,
+          "trades_post_60m": 292,
+          "trades_post_first_60s": 111,
+          "first_trade_after_s": 1.3312768936157227,
+          "median_gap_post_s": 0.008157014846801758
+        },
+        {
+          "ticker": "KXFEDDECISION-26OCT-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26OCT-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 2,
+          "trades_post_60m": 5,
+          "trades_post_first_60s": 1,
+          "first_trade_after_s": 43.340373039245605,
+          "median_gap_post_s": 23.569424033164978
+        }
+      ]
+    },
+    {
+      "release": "CPI:2026-09",
+      "window": "heldout",
+      "release_utc": "2026-10-14T12:30:00Z",
+      "kalshi_event": "KXFEDDECISION-26OCT",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26OCT-H25",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 10,
+        "trades_post_60m": 1667,
+        "trades_post_first_60s": 121,
+        "first_trade_after_s": 1.4132969379425049,
+        "median_gap_post_s": 0.1009594202041626
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26OCT-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 1,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 1334.094113111496,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26OCT-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 10,
+          "trades_post_60m": 1667,
+          "trades_post_first_60s": 121,
+          "first_trade_after_s": 1.4132969379425049,
+          "median_gap_post_s": 0.1009594202041626
+        },
+        {
+          "ticker": "KXFEDDECISION-26OCT-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 81,
+          "trades_post_60m": 847,
+          "trades_post_first_60s": 81,
+          "first_trade_after_s": 1.279973030090332,
+          "median_gap_post_s": 0.0010759830474853516
+        },
+        {
+          "ticker": "KXFEDDECISION-26OCT-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 0,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": null,
+          "median_gap_post_s": null
+        },
+        {
+          "ticker": "KXFEDDECISION-26OCT-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 2,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 1210.2628290653229,
+          "median_gap_post_s": null
+        }
+      ]
+    },
+    {
+      "release": "FOMC:2026-10-27/28",
+      "window": "heldout",
+      "release_utc": "2026-10-28T18:00:00Z",
+      "kalshi_event": "KXFEDDECISION-26DEC",
+      "n_markets": 5,
+      "busiest_market": {
+        "ticker": "KXFEDDECISION-26DEC-H25",
+        "open_before_release": true,
+        "close_after_window": true,
+        "trades_pre_30m": 6,
+        "trades_post_60m": 322,
+        "trades_post_first_60s": 12,
+        "first_trade_after_s": 50.17809510231018,
+        "median_gap_post_s": 0.777263879776001
+      },
+      "all_markets": [
+        {
+          "ticker": "KXFEDDECISION-26DEC-C26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 0,
+          "trades_post_60m": 9,
+          "trades_post_first_60s": 0,
+          "first_trade_after_s": 2844.091378927231,
+          "median_gap_post_s": 0.0
+        },
+        {
+          "ticker": "KXFEDDECISION-26DEC-H25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 6,
+          "trades_post_60m": 322,
+          "trades_post_first_60s": 12,
+          "first_trade_after_s": 50.17809510231018,
+          "median_gap_post_s": 0.777263879776001
+        },
+        {
+          "ticker": "KXFEDDECISION-26DEC-H0",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 5,
+          "trades_post_60m": 310,
+          "trades_post_first_60s": 3,
+          "first_trade_after_s": 13.242969989776611,
+          "median_gap_post_s": 0.8213229179382324
+        },
+        {
+          "ticker": "KXFEDDECISION-26DEC-C25",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 1,
+          "trades_post_60m": 155,
+          "trades_post_first_60s": 1,
+          "first_trade_after_s": 50.18981194496155,
+          "median_gap_post_s": 0.07638096809387207
+        },
+        {
+          "ticker": "KXFEDDECISION-26DEC-H26",
+          "open_before_release": true,
+          "close_after_window": true,
+          "trades_pre_30m": 5,
+          "trades_post_60m": 147,
+          "trades_post_first_60s": 1,
+          "first_trade_after_s": 50.19015693664551,
+          "median_gap_post_s": 3.2323774099349976
+        }
+      ]
+    }
+  ]
+}

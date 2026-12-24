@@ -1,0 +1,19 @@
+# First-pushed version of every frozen file: path, byte length, sha256 of those bytes, commit.
+# scripts/check_prereg_frozen.py fails unless each file's first <bytes> bytes hash to <sha256>.
+# Append-only: a new frozen file gets a new line when it is first pushed.
+prereg/q1-claims.json	2147	47200e6f92d11d3e4570405209f75e0050e591011f0af32d43f82f7016aafd3b	2e470b6054e4f857a85d438a6721f190a966f2f3
+prereg/q1-favorite-longshot.md	11072	43e2dea0362eb7b94ca6bd50785121ebfc2323b49e09c8bc37eb406e0cf8b21f	2e470b6054e4f857a85d438a6721f190a966f2f3
+prereg/q2-claims.json	1517	b1ce364eb3beade153c49be43846587491aea5b3e89fcb12f61bd6baee80291d	2e470b6054e4f857a85d438a6721f190a966f2f3
+prereg/q2-news-absorption.md	8250	80cdb53a6307d108607faf1dffe154a75342683bffe53af0dae837b4e9238669	2e470b6054e4f857a85d438a6721f190a966f2f3
+prereg/q3-claims.json	1732	a1a2ea5d50d1afc8c684680a48b4257e88a2d92ea48c6d11880d33d5bb650d83	2e470b6054e4f857a85d438a6721f190a966f2f3
+prereg/q3-cross-venue-band.md	8761	260b537560d372c9e8b2720865ed0b351e276954b38253da6bcae956060411d0	2e470b6054e4f857a85d438a6721f190a966f2f3
+data_static/teams.csv	1214	1b9ebab0ed92473c05a6892be4a627f7c3cc5a8b94db42821d06f1bdc1e2695d	fd19013577273e44c3ef7038bf1128be451629a4
+prereg/disclosure-2026-12-24.md	3599	e736d1e25a7f3774c2c9d954a0481c5bf254a522d5caada02cb8dbd99f267eec	first pushed with the 2026-12-24 review addenda
+prereg/q1-favorite-longshot.md	14562	ecc4754cbba34879826f664659411d2c8e5f2e6cbe3399ab9b3a5abfe6d0c397	pushed with the 2026-12-24 round-6 fixes
+prereg/q2-news-absorption.md	11543	f58151a1d8c0f5eb9363a1bdabe3bc3d96b30e571cf01e2bbdf2d42e2d86683e	pushed with the 2026-12-24 round-6 fixes
+prereg/q3-cross-venue-band.md	14691	05f364bbadd7578517159bb36e1bb1535c6c376e361927d081334c2e8d448bac	pushed with the 2026-12-24 round-6 fixes
+prereg/disclosure-2026-12-24.md	5606	c8b77056b585b136bd8fa881c35e0bb51211d9a8714d2b00642d44ab983ba02f	pushed with the 2026-12-24 round-6 fixes
+prereg/q2-news-absorption.md	12994	3db8fafbdd4f699343bd739290246eeb3b40c71b7b0979281cf2912de98ebd8c	held-out pin addenda, 2026-12-24
+prereg/q3-cross-venue-band.md	16607	cae37d5de0df69164a2a54ff2a0789caac6a97f261fd7ae30a16a6d19ad1dcdc	held-out pin addenda, 2026-12-24
+prereg/q2-news-absorption.md	14571	e2186c27cf28f1b789ecc43c789e2be56aa7a5c0a5b302bbfa91653b2bf28a4f	held-out interruption addenda, 2026-12-24
+prereg/q3-cross-venue-band.md	18580	5a7324cfa47d39f80f3f5756b402249061e5a2e49ff90a3f4498d3d347b1ccff	held-out interruption addenda, 2026-12-24

@@ -1,0 +1,1350 @@
+{
+  "generated_utc": "2026-12-24T06:01:28.957775Z",
+  "fed": [
+    {
+      "meeting": "2025-05-06/07",
+      "statement_utc": "2025-05-07T18:00:00.000000Z",
+      "kalshi_event": "KXFEDDECISION-25MAY",
+      "kalshi_markets": 5,
+      "polymarket_candidates": [
+        "fed-decision-in-may-2025"
+      ],
+      "buckets_matched": 3,
+      "overlap_days": 49.16319444444444,
+      "kalshi_close_vs_statement_min": -5.0,
+      "polymarket_fees_enabled": [
+        false
+      ],
+      "polymarket_trade_counts": {
+        "50+ bps decrease": {
+          "pages": 2,
+          "trades_read": 1756,
+          "trades_within": {
+            "24h": 1382,
+            "48h": 1755
+          },
+          "oldest_seen_before_close_h": 48.095,
+          "reached_market_start": false
+        },
+        "25 bps decrease": {
+          "pages": 4,
+          "trades_read": 3248,
+          "trades_within": {
+            "24h": 2273,
+            "48h": 3247
+          },
+          "oldest_seen_before_close_h": 48.03388888888889,
+          "reached_market_start": false
+        },
+        "No change": {
+          "pages": 3,
+          "trades_read": 2900,
+          "trades_within": {
+            "24h": 2182,
+            "48h": 2899
+          },
+          "oldest_seen_before_close_h": 48.065,
+          "reached_market_start": false
+        },
+        "25+ bps increase": {
+          "pages": 1,
+          "trades_read": 675,
+          "trades_within": {
+            "24h": 570,
+            "48h": 674
+          },
+          "oldest_seen_before_close_h": 48.187222222222225,
+          "reached_market_start": false
+        }
+      }
+    },
+    {
+      "meeting": "2025-06-17/18",
+      "statement_utc": "2025-06-18T18:00:00.000000Z",
+      "kalshi_event": "KXFEDDECISION-25JUN",
+      "kalshi_markets": 5,
+      "polymarket_candidates": [
+        "fed-decision-in-june"
+      ],
+      "buckets_matched": 3,
+      "overlap_days": 42.16319444444444,
+      "kalshi_close_vs_statement_min": -5.0,
+      "polymarket_fees_enabled": [
+        false
+      ],
+      "polymarket_trade_counts": {
+        "50+ bps decrease": {
+          "pages": 2,
+          "trades_read": 1580,
+          "trades_within": {
+            "24h": 827,
+            "48h": 1579
+          },
+          "oldest_seen_before_close_h": 48.01222222222222,
+          "reached_market_start": false
+        },
+        "25 bps decrease": {
+          "pages": 3,
+          "trades_read": 2370,
+          "trades_within": {
+            "24h": 1541,
+            "48h": 2369
+          },
+          "oldest_seen_before_close_h": 48.02722222222222,
+          "reached_market_start": false
+        },
+        "No change": {
+          "pages": 4,
+          "trades_read": 3180,
+          "trades_within": {
+            "24h": 1753,
+            "48h": 3179
+          },
+          "oldest_seen_before_close_h": 48.005,
+          "reached_market_start": false
+        },
+        "25+ bps increase": {
+          "pages": 1,
+          "trades_read": 335,
+          "trades_within": {
+            "24h": 189,
+            "48h": 334
+          },
+          "oldest_seen_before_close_h": 48.485277777777775,
+          "reached_market_start": false
+        }
+      }
+    },
+    {
+      "meeting": "2025-07-29/30",
+      "statement_utc": "2025-07-30T18:00:00.000000Z",
+      "kalshi_event": "KXFEDDECISION-25JUL",
+      "kalshi_markets": 5,
+      "polymarket_candidates": [
+        "fed-decision-in-july"
+      ],
+      "buckets_matched": 3,
+      "overlap_days": 42.16319444444444,
+      "kalshi_close_vs_statement_min": -5.0,
+      "polymarket_fees_enabled": [
+        false
+      ],
+      "polymarket_trade_counts": {
+        "50+ bps decrease": {
+          "pages": 3,
+          "trades_read": 2677,
+          "trades_within": {
+            "24h": 1270,
+            "48h": 2676
+          },
+          "oldest_seen_before_close_h": 48.00194444444445,
+          "reached_market_start": false
+        },
+        "25 bps decrease": {
+          "pages": 3,
+          "trades_read": 2884,
+          "trades_within": {
+            "24h": 1709,
+            "48h": 2883
+          },
+          "oldest_seen_before_close_h": 48.006388888888885,
+          "reached_market_start": false
+        },
+        "No change": {
+          "pages": 5,
+          "trades_read": 4027,
+          "trades_within": {
+            "24h": 2299,
+            "48h": 4026
+          },
+          "oldest_seen_before_close_h": 48.03527777777778,
+          "reached_market_start": false
+        },
+        "25+ bps increase": {
+          "pages": 1,
+          "trades_read": 270,
+          "trades_within": {
+            "24h": 198,
+            "48h": 269
+          },
+          "oldest_seen_before_close_h": 48.11694444444444,
+          "reached_market_start": false
+        }
+      }
+    },
+    {
+      "meeting": "2025-09-16/17",
+      "statement_utc": "2025-09-17T18:00:00.000000Z",
+      "kalshi_event": "KXFEDDECISION-25SEP",
+      "kalshi_markets": 5,
+      "polymarket_candidates": [
+        "fed-decision-in-september"
+      ],
+      "buckets_matched": 3,
+      "overlap_days": 49.16319444444444,
+      "kalshi_close_vs_statement_min": -5.0,
+      "polymarket_fees_enabled": [
+        false
+      ],
+      "polymarket_trade_counts": {
+        "50+ bps decrease": {
+          "pages": 10,
+          "trades_read": 9391,
+          "trades_within": {
+            "24h": 6974,
+            "48h": 9390
+          },
+          "oldest_seen_before_close_h": 48.00555555555555,
+          "reached_market_start": false
+        },
+        "25 bps decrease": {
+          "pages": 8,
+          "trades_read": 7670,
+          "trades_within": {
+            "24h": 5803,
+            "48h": 7669
+          },
+          "oldest_seen_before_close_h": 48.01722222222222,
+          "reached_market_start": false
+        },
+        "No change": {
+          "pages": 9,
+          "trades_read": 8964,
+          "trades_within": {
+            "24h": 6288,
+            "48h": 8963
+          },
+          "oldest_seen_before_close_h": 48.02,
+          "reached_market_start": false
+        },
+        "25+ bps increase": {
+          "pages": 3,
+          "trades_read": 2787,
+          "trades_within": {
+            "24h": 1211,
+            "48h": 2786
+          },
+          "oldest_seen_before_close_h": 48.05111111111111,
+          "reached_market_start": false
+        }
+      }
+    },
+    {
+      "meeting": "2025-10-28/29",
+      "statement_utc": "2025-10-29T18:00:00.000000Z",
+      "kalshi_event": "KXFEDDECISION-25OCT",
+      "kalshi_markets": 5,
+      "polymarket_candidates": [
+        "fed-decision-in-october"
+      ],
+      "buckets_matched": 3,
+      "overlap_days": 85.16597222222222,
+      "kalshi_close_vs_statement_min": -1.0,
+      "polymarket_fees_enabled": [
+        false
+      ],
+      "polymarket_trade_counts": {
+        "50+ bps decrease": {
+          "pages": 9,
+          "trades_read": 8256,
+          "trades_within": {
+            "24h": 5392,
+            "48h": 8255
+          },
+          "oldest_seen_before_close_h": 48.00083333333333,
+          "reached_market_start": false
+        },
+        "25 bps decrease": {
+          "pages": 12,
+          "trades_read": 11150,
+          "trades_within": {
+            "24h": 6679,
+            "48h": 11149
+          },
+          "oldest_seen_before_close_h": 48.0125,
+          "reached_market_start": false
+        },
+        "No change": {
+          "pages": 8,
+          "trades_read": 7106,
+          "trades_within": {
+            "24h": 5352,
+            "48h": 7105
+          },
+          "oldest_seen_before_close_h": 48.02916666666667,
+          "reached_market_start": false
+        },
+        "25+ bps increase": {
+          "pages": 2,
+          "trades_read": 1050,
+          "trades_within": {
+            "24h": 852,
+            "48h": 1049
+          },
+          "oldest_seen_before_close_h": 48.075833333333335,
+          "reached_market_start": false
+        }
+      }
+    },
+    {
+      "meeting": "2025-12-09/10",
+      "statement_utc": "2025-12-10T19:00:00.000000Z",
+      "kalshi_event": "KXFEDDECISION-25DEC",
+      "kalshi_markets": 5,
+      "polymarket_candidates": [
+        "fed-decision-in-december"
+      ],
+      "buckets_matched": 3,
+      "overlap_days": 127.2076388888889,
+      "kalshi_close_vs_statement_min": -1.0,
+      "polymarket_fees_enabled": [
+        false
+      ],
+      "polymarket_trade_counts": {
+        "50+ bps decrease": {
+          "pages": 10,
+          "trades_read": 9864,
+          "trades_within": {
+            "24h": 6591,
+            "48h": 9863
+          },
+          "oldest_seen_before_close_h": 48.00527777777778,
+          "reached_market_start": false
+        },
+        "25 bps decrease": {
+          "pages": 13,
+          "trades_read": 12461,
+          "trades_within": {
+            "24h": 7756,
+            "48h": 12460
+          },
+          "oldest_seen_before_close_h": 48.00805555555556,
+          "reached_market_start": false
+        },
+        "No change": {
+          "pages": 6,
+          "trades_read": 5838,
+          "trades_within": {
+            "24h": 4343,
+            "48h": 5837
+          },
+          "oldest_seen_before_close_h": 48.020833333333336,
+          "reached_market_start": false
+        },
+        "25+ bps increase": {
+          "pages": 1,
+          "trades_read": 933,
+          "trades_within": {
+            "24h": 701,
+            "48h": 932
+          },
+          "oldest_seen_before_close_h": 48.10194444444444,
+          "reached_market_start": false
+        }
+      }
+    },
+    {
+      "meeting": "2026-01-27/28",
+      "statement_utc": "2026-01-28T19:00:00.000000Z",
+      "kalshi_event": "KXFEDDECISION-26JAN",
+      "kalshi_markets": 5,
+      "polymarket_candidates": [
+        "fed-decision-in-january"
+      ],
+      "buckets_matched": 3,
+      "overlap_days": 121.2076388888889,
+      "kalshi_close_vs_statement_min": -1.0,
+      "polymarket_fees_enabled": [
+        false
+      ],
+      "polymarket_trade_counts": {
+        "50+ bps decrease": {
+          "pages": 9,
+          "trades_read": 8774,
+          "trades_within": {
+            "24h": 689,
+            "48h": 2096,
+            "168h": 8773
+          },
+          "oldest_seen_before_close_h": 168.00722222222223,
+          "reached_market_start": false
+        },
+        "25 bps decrease": {
+          "pages": 16,
+          "trades_read": 15325,
+          "trades_within": {
+            "24h": 4155,
+            "48h": 6340,
+            "168h": 15324
+          },
+          "oldest_seen_before_close_h": 168.02166666666668,
+          "reached_market_start": false
+        },
+        "No change": {
+          "pages": 29,
+          "trades_read": 28070,
+          "trades_within": {
+            "24h": 8228,
+            "48h": 12827,
+            "168h": 28069
+          },
+          "oldest_seen_before_close_h": 168.01944444444445,
+          "reached_market_start": false
+        },
+        "25+ bps increase": {
+          "pages": 5,
+          "trades_read": 4412,
+          "trades_within": {
+            "24h": 1692,
+            "48h": 2999,
+            "168h": 4411
+          },
+          "oldest_seen_before_close_h": 168.0011111111111,
+          "reached_market_start": false
+        }
+      }
+    },
+    {
+      "meeting": "2026-03-17/18",
+      "statement_utc": "2026-03-18T18:00:00.000000Z",
+      "kalshi_event": "KXFEDDECISION-26MAR",
+      "kalshi_markets": 5,
+      "polymarket_candidates": [
+        "fed-decision-in-march-885"
+      ],
+      "buckets_matched": 3,
+      "overlap_days": 139.95685187408495,
+      "kalshi_close_vs_statement_min": -1.0,
+      "polymarket_fees_enabled": [
+        false
+      ],
+      "polymarket_trade_counts": {
+        "50+ bps decrease": {
+          "pages": 1,
+          "trades_read": 714,
+          "trades_within": {
+            "24h": 412,
+            "48h": 713
+          },
+          "oldest_seen_before_close_h": 48.06138888888889,
+          "reached_market_start": false
+        },
+        "25 bps decrease": {
+          "pages": 5,
+          "trades_read": 4555,
+          "trades_within": {
+            "24h": 2465,
+            "48h": 4554
+          },
+          "oldest_seen_before_close_h": 48.00694444444444,
+          "reached_market_start": false
+        },
+        "No change": {
+          "pages": 7,
+          "trades_read": 6410,
+          "trades_within": {
+            "24h": 3962,
+            "48h": 6409
+          },
+          "oldest_seen_before_close_h": 48.04972222222222,
+          "reached_market_start": false
+        },
+        "25+ bps increase": {
+          "pages": 2,
+          "trades_read": 1043,
+          "trades_within": {
+            "24h": 726,
+            "48h": 1042
+          },
+          "oldest_seen_before_close_h": 48.01083333333333,
+          "reached_market_start": false
+        }
+      }
+    },
+    {
+      "meeting": "2026-04-28/29",
+      "statement_utc": "2026-04-29T18:00:00.000000Z",
+      "kalshi_event": "KXFEDDECISION-26APR",
+      "kalshi_markets": 5,
+      "polymarket_candidates": [
+        "fed-decision-in-april"
+      ],
+      "buckets_matched": 3,
+      "overlap_days": 167.72107360703802,
+      "kalshi_close_vs_statement_min": -1.0,
+      "polymarket_fees_enabled": [
+        true
+      ],
+      "polymarket_trade_counts": {
+        "50+ bps decrease": {
+          "pages": 1,
+          "trades_read": 390,
+          "trades_within": {
+            "24h": 245,
+            "48h": 389
+          },
+          "oldest_seen_before_close_h": 48.611666666666665,
+          "reached_market_start": false
+        },
+        "25 bps decrease": {
+          "pages": 1,
+          "trades_read": 910,
+          "trades_within": {
+            "24h": 689,
+            "48h": 909
+          },
+          "oldest_seen_before_close_h": 48.06611111111111,
+          "reached_market_start": false
+        },
+        "No change": {
+          "pages": 4,
+          "trades_read": 3007,
+          "trades_within": {
+            "24h": 1911,
+            "48h": 3006
+          },
+          "oldest_seen_before_close_h": 48.02388888888889,
+          "reached_market_start": false
+        },
+        "25+ bps increase": {
+          "pages": 1,
+          "trades_read": 986,
+          "trades_within": {
+            "24h": 735,
+            "48h": 985
+          },
+          "oldest_seen_before_close_h": 48.23222222222222,
+          "reached_market_start": false
+        }
+      }
+    },
+    {
+      "meeting": "2026-06-16/17",
+      "statement_utc": "2026-06-17T18:00:00.000000Z",
+      "kalshi_event": "KXFEDDECISION-26JUN",
+      "kalshi_markets": 5,
+      "polymarket_candidates": [
+        "fed-decision-in-june-825"
+      ],
+      "buckets_matched": 5,
+      "overlap_days": 188.84237236004736,
+      "kalshi_close_vs_statement_min": -1.0,
+      "polymarket_fees_enabled": [
+        true
+      ],
+      "polymarket_trade_counts": {
+        "50+ bps decrease": {
+          "pages": 1,
+          "trades_read": 436,
+          "trades_within": {
+            "24h": 160,
+            "48h": 435
+          },
+          "oldest_seen_before_close_h": 48.175,
+          "reached_market_start": false
+        },
+        "25 bps decrease": {
+          "pages": 2,
+          "trades_read": 1503,
+          "trades_within": {
+            "24h": 785,
+            "48h": 1502
+          },
+          "oldest_seen_before_close_h": 48.06,
+          "reached_market_start": false
+        },
+        "No change": {
+          "pages": 2,
+          "trades_read": 1763,
+          "trades_within": {
+            "24h": 1180,
+            "48h": 1762
+          },
+          "oldest_seen_before_close_h": 48.01555555555556,
+          "reached_market_start": false
+        },
+        "25 bps increase": {
+          "pages": 2,
+          "trades_read": 1628,
+          "trades_within": {
+            "24h": 888,
+            "48h": 1627
+          },
+          "oldest_seen_before_close_h": 48.200833333333335,
+          "reached_market_start": false
+        },
+        "50+ bps increase": {
+          "pages": 1,
+          "trades_read": 84,
+          "trades_within": {
+            "24h": 59,
+            "48h": 83
+          },
+          "oldest_seen_before_close_h": 48.396388888888886,
+          "reached_market_start": false
+        }
+      }
+    },
+    {
+      "meeting": "2026-07-28/29",
+      "statement_utc": "2026-07-29T18:00:00.000000Z",
+      "kalshi_event": "KXFEDDECISION-26JUL",
+      "kalshi_markets": 5,
+      "polymarket_candidates": [
+        "fed-decision-in-july-181"
+      ],
+      "buckets_matched": 5,
+      "overlap_days": 131.7403025254966,
+      "kalshi_close_vs_statement_min": -1.0,
+      "polymarket_fees_enabled": [
+        true
+      ],
+      "polymarket_trade_counts": {
+        "50+ bps decrease": {
+          "pages": 2,
+          "trades_read": 1946,
+          "trades_within": {
+            "24h": 346,
+            "48h": 1945
+          },
+          "oldest_seen_before_close_h": 48.069722222222225,
+          "reached_market_start": false
+        },
+        "25 bps decrease": {
+          "pages": 3,
+          "trades_read": 2302,
+          "trades_within": {
+            "24h": 1377,
+            "48h": 2301
+          },
+          "oldest_seen_before_close_h": 48.064166666666665,
+          "reached_market_start": false
+        },
+        "No change": {
+          "pages": 10,
+          "trades_read": 9351,
+          "trades_within": {
+            "24h": 6159,
+            "48h": 9350
+          },
+          "oldest_seen_before_close_h": 48.02305555555556,
+          "reached_market_start": false
+        },
+        "25 bps increase": {
+          "pages": 6,
+          "trades_read": 5217,
+          "trades_within": {
+            "24h": 3228,
+            "48h": 5216
+          },
+          "oldest_seen_before_close_h": 48.00416666666667,
+          "reached_market_start": false
+        },
+        "50+ bps increase": {
+          "pages": 3,
+          "trades_read": 2779,
+          "trades_within": {
+            "24h": 1947,
+            "48h": 2778
+          },
+          "oldest_seen_before_close_h": 48.05722222222222,
+          "reached_market_start": false
+        }
+      }
+    },
+    {
+      "meeting": "2026-09-15/16",
+      "statement_utc": "2026-09-16T18:00:00.000000Z",
+      "kalshi_event": "KXFEDDECISION-26SEP",
+      "kalshi_markets": 5,
+      "polymarket_candidates": [
+        "fed-decision-in-september-762"
+      ],
+      "buckets_matched": 5,
+      "overlap_days": 125.85814234100557,
+      "kalshi_close_vs_statement_min": -1.0,
+      "polymarket_fees_enabled": [
+        true
+      ],
+      "polymarket_trade_counts": {
+        "50+ bps decrease": {
+          "pages": 1,
+          "trades_read": 261,
+          "trades_within": {
+            "24h": 155,
+            "48h": 260
+          },
+          "oldest_seen_before_close_h": 48.1925,
+          "reached_market_start": false
+        },
+        "25 bps decrease": {
+          "pages": 2,
+          "trades_read": 1632,
+          "trades_within": {
+            "24h": 996,
+            "48h": 1631
+          },
+          "oldest_seen_before_close_h": 48.00138888888889,
+          "reached_market_start": false
+        },
+        "No change": {
+          "pages": 11,
+          "trades_read": 10252,
+          "trades_within": {
+            "24h": 6072,
+            "48h": 10251
+          },
+          "oldest_seen_before_close_h": 48.020833333333336,
+          "reached_market_start": false
+        },
+        "25 bps increase": {
+          "pages": 6,
+          "trades_read": 5752,
+          "trades_within": {
+            "24h": 3773,
+            "48h": 5751
+          },
+          "oldest_seen_before_close_h": 48.00138888888889,
+          "reached_market_start": false
+        },
+        "50+ bps increase": {
+          "pages": 2,
+          "trades_read": 1936,
+          "trades_within": {
+            "24h": 1334,
+            "48h": 1935
+          },
+          "oldest_seen_before_close_h": 48.0225,
+          "reached_market_start": false
+        }
+      }
+    },
+    {
+      "meeting": "2026-10-27/28",
+      "statement_utc": "2026-10-28T18:00:00.000000Z",
+      "kalshi_event": "KXFEDDECISION-26OCT",
+      "kalshi_markets": 5,
+      "polymarket_candidates": [
+        "fed-decision-in-october-20260617190323537"
+      ],
+      "buckets_matched": 5,
+      "overlap_days": 132.72620119105335,
+      "kalshi_close_vs_statement_min": -1.0,
+      "polymarket_fees_enabled": [
+        true
+      ],
+      "polymarket_trade_counts": {
+        "50+ bps decrease": {
+          "pages": 1,
+          "trades_read": 123,
+          "trades_within": {
+            "24h": 47,
+            "48h": 64,
+            "168h": 122
+          },
+          "oldest_seen_before_close_h": 169.77194444444444,
+          "reached_market_start": false
+        },
+        "25 bps decrease": {
+          "pages": 3,
+          "trades_read": 2227,
+          "trades_within": {
+            "24h": 149,
+            "48h": 196,
+            "168h": 2226
+          },
+          "oldest_seen_before_close_h": 168.01527777777778,
+          "reached_market_start": false
+        },
+        "No change": {
+          "pages": 10,
+          "trades_read": 9128,
+          "trades_within": {
+            "24h": 3332,
+            "48h": 5041,
+            "168h": 9127
+          },
+          "oldest_seen_before_close_h": 168.06833333333333,
+          "reached_market_start": false
+        },
+        "25 bps increase": {
+          "pages": 5,
+          "trades_read": 4651,
+          "trades_within": {
+            "24h": 2055,
+            "48h": 2834,
+            "168h": 4650
+          },
+          "oldest_seen_before_close_h": 168.0186111111111,
+          "reached_market_start": false
+        },
+        "50+ bps increase": {
+          "pages": 4,
+          "trades_read": 3578,
+          "trades_within": {
+            "24h": 1849,
+            "48h": 2542,
+            "168h": 3577
+          },
+          "oldest_seen_before_close_h": 168.01694444444445,
+          "reached_market_start": false
+        }
+      }
+    }
+  ],
+  "candles": {
+    "ticker": "KXFEDDECISION-26JUN-H26",
+    "tier": "historical",
+    "24h": {
+      "rows": 93,
+      "fields": [
+        "end_period_ts",
+        "open_interest",
+        "price",
+        "volume",
+        "yes_ask",
+        "yes_bid"
+      ],
+      "minutes_in_span": 1440
+    },
+    "3d": {
+      "rows": 184,
+      "fields": [
+        "end_period_ts",
+        "open_interest",
+        "price",
+        "volume",
+        "yes_ask",
+        "yes_bid"
+      ],
+      "minutes_in_span": 4320
+    }
+  },
+  "nba": {
+    "series": "KXNBAGAME",
+    "kalshi_games_in_window": 1556,
+    "sampled": 40,
+    "matched": 36,
+    "unmatched_slugs": [
+      "nba-ind-dal-2025-10-29",
+      "nba-nop-dal-2025-11-05",
+      "nba-lal-por-2025-11-03",
+      "nba-okc-lac-2025-11-04"
+    ],
+    "polymarket_trades_per_game_sorted": [
+      1424,
+      4643,
+      5492,
+      6082,
+      6402,
+      7039,
+      8072,
+      8975,
+      9465,
+      14732
+    ],
+    "rows": [
+      {
+        "kalshi_event": "KXNBAGAME-25MAY24OKCMIN",
+        "slug": "nba-okc-min-2025-05-24",
+        "matched": true,
+        "moneyline_markets": 0
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26FEB11LACHOU",
+        "slug": "nba-lac-hou-2026-02-11",
+        "matched": true,
+        "moneyline_markets": 1,
+        "polymarket_trades": 6082,
+        "polymarket_pages": 7,
+        "fees_enabled": false
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26OCT30NYKPHI",
+        "slug": "nba-nyk-phi-2026-10-30",
+        "matched": true,
+        "moneyline_markets": 1,
+        "polymarket_trades": 6402,
+        "polymarket_pages": 7,
+        "fees_enabled": true
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26JAN16LACTOR",
+        "slug": "nba-lac-tor-2026-01-16",
+        "matched": true,
+        "moneyline_markets": 1,
+        "polymarket_trades": 9465,
+        "polymarket_pages": 10,
+        "fees_enabled": false
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26MAR13NOPHOU",
+        "slug": "nba-nop-hou-2026-03-13",
+        "matched": true,
+        "moneyline_markets": 1,
+        "polymarket_trades": 8975,
+        "polymarket_pages": 9,
+        "fees_enabled": false
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26JAN22HOUPHI",
+        "slug": "nba-hou-phi-2026-01-22",
+        "matched": true,
+        "moneyline_markets": 1,
+        "polymarket_trades": 7039,
+        "polymarket_pages": 8,
+        "fees_enabled": false
+      },
+      {
+        "kalshi_event": "KXNBAGAME-25OCT29INDDAL",
+        "slug": "nba-ind-dal-2025-10-29",
+        "matched": false
+      },
+      {
+        "kalshi_event": "KXNBAGAME-25DEC10PHXOKC",
+        "slug": "nba-phx-okc-2025-12-10",
+        "matched": true,
+        "moneyline_markets": 1,
+        "polymarket_trades": 4643,
+        "polymarket_pages": 5,
+        "fees_enabled": false
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26APR08MINORL",
+        "slug": "nba-min-orl-2026-04-08",
+        "matched": true,
+        "moneyline_markets": 1,
+        "polymarket_trades": 8072,
+        "polymarket_pages": 9,
+        "fees_enabled": true
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26MAY15DETCLE",
+        "slug": "nba-det-cle-2026-05-15",
+        "matched": true,
+        "moneyline_markets": 1,
+        "polymarket_trades": 14732,
+        "polymarket_pages": 15,
+        "fees_enabled": true
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26OCT26CHIBOS",
+        "slug": "nba-chi-bos-2026-10-26",
+        "matched": true,
+        "moneyline_markets": 1,
+        "polymarket_trades": 1424,
+        "polymarket_pages": 2,
+        "fees_enabled": true
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26JAN22SASUTA",
+        "slug": "nba-sas-uta-2026-01-22",
+        "matched": true,
+        "moneyline_markets": 1,
+        "polymarket_trades": 5492,
+        "polymarket_pages": 6,
+        "fees_enabled": false
+      },
+      {
+        "kalshi_event": "KXNBAGAME-25NOV15DENMIN",
+        "slug": "nba-den-min-2025-11-15",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNBAGAME-25DEC01HOUUTA",
+        "slug": "nba-hou-uta-2025-12-01",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26MAR03DETCLE",
+        "slug": "nba-det-cle-2026-03-03",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNBAGAME-25APR30GSWHOU",
+        "slug": "nba-gsw-hou-2025-04-30",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNBAGAME-25NOV24UTAGSW",
+        "slug": "nba-uta-gsw-2025-11-24",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNBAGAME-25DEC28BOSPOR",
+        "slug": "nba-bos-por-2025-12-28",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNBAGAME-25OCT12MIAORL",
+        "slug": "nba-mia-orl-2025-10-12",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26OCT21CHABKN",
+        "slug": "nba-cha-bkn-2026-10-21",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26OCT09MEMCHI",
+        "slug": "nba-mem-chi-2026-10-09",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26APR07CHABOS",
+        "slug": "nba-cha-bos-2026-04-07",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26APR06CLEMEM",
+        "slug": "nba-cle-mem-2026-04-06",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26JAN19BOSDET",
+        "slug": "nba-bos-det-2026-01-19",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNBAGAME-25NOV24MINSAC",
+        "slug": "nba-min-sac-2025-11-24",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26MAR23LALDET",
+        "slug": "nba-lal-det-2026-03-23",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26MAR13CHILAC",
+        "slug": "nba-chi-lac-2026-03-13",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26JAN31DALHOU",
+        "slug": "nba-dal-hou-2026-01-31",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNBAGAME-25OCT13DALUTA",
+        "slug": "nba-dal-uta-2025-10-13",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26OCT25MEMSAC",
+        "slug": "nba-mem-sac-2026-10-25",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNBAGAME-25NOV05NOPDAL",
+        "slug": "nba-nop-dal-2025-11-05",
+        "matched": false
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26JAN01MIADET",
+        "slug": "nba-mia-det-2026-01-01",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26APR10NOPBOS",
+        "slug": "nba-nop-bos-2026-04-10",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNBAGAME-25NOV03LALPOR",
+        "slug": "nba-lal-por-2025-11-03",
+        "matched": false
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26MAR29GSWDEN",
+        "slug": "nba-gsw-den-2026-03-29",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNBAGAME-25NOV04OKCLAC",
+        "slug": "nba-okc-lac-2025-11-04",
+        "matched": false
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26JAN07LACNYK",
+        "slug": "nba-lac-nyk-2026-01-07",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26MAR19MILUTA",
+        "slug": "nba-mil-uta-2026-03-19",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26JAN23PHXATL",
+        "slug": "nba-phx-atl-2026-01-23",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNBAGAME-26MAR15DETTOR",
+        "slug": "nba-det-tor-2026-03-15",
+        "matched": true,
+        "moneyline_markets": 1
+      }
+    ]
+  },
+  "nfl": {
+    "series": "KXNFLGAME",
+    "kalshi_games_in_window": 490,
+    "sampled": 30,
+    "matched": 28,
+    "unmatched_slugs": [
+      "nfl-jac-cin-2025-09-14",
+      "nfl-sf-lar-2026-09-10"
+    ],
+    "polymarket_trades_per_game_sorted": [
+      611,
+      1047,
+      1076,
+      1473,
+      1794,
+      2386,
+      2691,
+      3200,
+      3944,
+      3950
+    ],
+    "rows": [
+      {
+        "kalshi_event": "KXNFLGAME-25DEC07PITBAL",
+        "slug": "nfl-pit-bal-2025-12-07",
+        "matched": true,
+        "moneyline_markets": 1,
+        "polymarket_trades": 3944,
+        "polymarket_pages": 4,
+        "fees_enabled": false
+      },
+      {
+        "kalshi_event": "KXNFLGAME-25OCT12DALCAR",
+        "slug": "nfl-dal-car-2025-10-12",
+        "matched": true,
+        "moneyline_markets": 1,
+        "polymarket_trades": 2386,
+        "polymarket_pages": 3,
+        "fees_enabled": false
+      },
+      {
+        "kalshi_event": "KXNFLGAME-26OCT25SFATL",
+        "slug": "nfl-sf-atl-2026-10-25",
+        "matched": true,
+        "moneyline_markets": 1,
+        "polymarket_trades": 1794,
+        "polymarket_pages": 2,
+        "fees_enabled": true
+      },
+      {
+        "kalshi_event": "KXNFLGAME-26OCT04INDWAS",
+        "slug": "nfl-ind-was-2026-10-04",
+        "matched": true,
+        "moneyline_markets": 1,
+        "polymarket_trades": 3200,
+        "polymarket_pages": 4,
+        "fees_enabled": true
+      },
+      {
+        "kalshi_event": "KXNFLGAME-25SEP07PITNYJ",
+        "slug": "nfl-pit-nyj-2025-09-07",
+        "matched": true,
+        "moneyline_markets": 1,
+        "polymarket_trades": 1473,
+        "polymarket_pages": 2,
+        "fees_enabled": false
+      },
+      {
+        "kalshi_event": "KXNFLGAME-26AUG13GBPIT",
+        "slug": "nfl-gb-pit-2026-08-13",
+        "matched": true,
+        "moneyline_markets": 1,
+        "polymarket_trades": 1047,
+        "polymarket_pages": 2,
+        "fees_enabled": true
+      },
+      {
+        "kalshi_event": "KXNFLGAME-25SEP14JACCIN",
+        "slug": "nfl-jac-cin-2025-09-14",
+        "matched": false
+      },
+      {
+        "kalshi_event": "KXNFLGAME-25NOV16CARATL",
+        "slug": "nfl-car-atl-2025-11-16",
+        "matched": true,
+        "moneyline_markets": 1,
+        "polymarket_trades": 2691,
+        "polymarket_pages": 3,
+        "fees_enabled": false
+      },
+      {
+        "kalshi_event": "KXNFLGAME-25AUG10NOLAC",
+        "slug": "nfl-no-lac-2025-08-10",
+        "matched": true,
+        "moneyline_markets": 1,
+        "polymarket_trades": 611,
+        "polymarket_pages": 1,
+        "fees_enabled": false
+      },
+      {
+        "kalshi_event": "KXNFLGAME-25NOV23NECIN",
+        "slug": "nfl-ne-cin-2025-11-23",
+        "matched": true,
+        "moneyline_markets": 1,
+        "polymarket_trades": 3950,
+        "polymarket_pages": 4,
+        "fees_enabled": false
+      },
+      {
+        "kalshi_event": "KXNFLGAME-26OCT25TBCAR",
+        "slug": "nfl-tb-car-2026-10-25",
+        "matched": true,
+        "moneyline_markets": 1,
+        "polymarket_trades": 1076,
+        "polymarket_pages": 2,
+        "fees_enabled": true
+      },
+      {
+        "kalshi_event": "KXNFLGAME-26AUG28NYGNYJ",
+        "slug": "nfl-nyg-nyj-2026-08-28",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNFLGAME-26JAN18LACHI",
+        "slug": "nfl-la-chi-2026-01-18",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNFLGAME-25SEP14LATEN",
+        "slug": "nfl-la-ten-2025-09-14",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNFLGAME-25DEC21KCTEN",
+        "slug": "nfl-kc-ten-2025-12-21",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNFLGAME-25AUG07INDBAL",
+        "slug": "nfl-ind-bal-2025-08-07",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNFLGAME-25SEP21PITNE",
+        "slug": "nfl-pit-ne-2025-09-21",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNFLGAME-26SEP10SFLAR",
+        "slug": "nfl-sf-lar-2026-09-10",
+        "matched": false
+      },
+      {
+        "kalshi_event": "KXNFLGAME-25AUG07CINPHI",
+        "slug": "nfl-cin-phi-2025-08-07",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNFLGAME-25DEC28NYGLV",
+        "slug": "nfl-nyg-lv-2025-12-28",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNFLGAME-25AUG23INDCIN",
+        "slug": "nfl-ind-cin-2025-08-23",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNFLGAME-26SEP13ATLPIT",
+        "slug": "nfl-atl-pit-2026-09-13",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNFLGAME-25NOV02KCBUF",
+        "slug": "nfl-kc-buf-2025-11-02",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNFLGAME-26JAN04WASPHI",
+        "slug": "nfl-was-phi-2026-01-04",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNFLGAME-26JAN04CLECIN",
+        "slug": "nfl-cle-cin-2026-01-04",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNFLGAME-25NOV23CLELV",
+        "slug": "nfl-cle-lv-2025-11-23",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNFLGAME-26SEP20GBNYJ",
+        "slug": "nfl-gb-nyj-2026-09-20",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNFLGAME-25NOV23ATLNO",
+        "slug": "nfl-atl-no-2025-11-23",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNFLGAME-25SEP11WASGB",
+        "slug": "nfl-was-gb-2025-09-11",
+        "matched": true,
+        "moneyline_markets": 1
+      },
+      {
+        "kalshi_event": "KXNFLGAME-25DEC28NOTEN",
+        "slug": "nfl-no-ten-2025-12-28",
+        "matched": true,
+        "moneyline_markets": 1
+      }
+    ]
+  },
+  "network_mb": 10.60731,
+  "requests": 481,
+  "elapsed_s": 136.8259298801422
+}

@@ -1,0 +1,71 @@
+{
+  "question": "Q3 cross-venue no-arbitrage band (Kalshi vs Polymarket)",
+  "prose": "prereg/q3-cross-venue-band.md",
+  "drafted_utc": "2026-12-24",
+  "windows_event_date_utc": {
+    "dev": ["2025-05-01T00:00:00Z", "2025-09-01T00:00:00Z"],
+    "heldout": ["2025-09-01T00:00:00Z", "2026-11-01T00:00:00Z"]
+  },
+  "families": {
+    "fomc": {
+      "kalshi_series": "KXFEDDECISION",
+      "window_hours_before_kalshi_close": 168
+    },
+    "nba": {
+      "kalshi_series": "KXNBAGAME",
+      "window_hours_before_game_start": 24,
+      "heldout_games": 200,
+      "dev_games": 40
+    },
+    "nfl": {
+      "kalshi_series": "KXNFLGAME",
+      "window_hours_before_game_start": 24,
+      "heldout_games": 150,
+      "dev_games": 20
+    }
+  },
+  "kalshi_carry_forward_max_minutes": 60,
+  "seed": 20261224,
+  "bootstrap": {
+    "resamples": 2000,
+    "cluster": "event",
+    "ci": "percentile 95%"
+  },
+  "holm_family": [],
+  "claims": [
+    {
+      "id": "C1",
+      "kind": "band",
+      "band": "fomc violation share <= 0.02 of matched minutes"
+    },
+    {
+      "id": "C2",
+      "kind": "band",
+      "band": "games (nba+nfl) violation share <= 0.05 of matched minutes"
+    },
+    {
+      "id": "C3",
+      "kind": "band",
+      "band": "median |d| <= 0.02 in each of fomc, nba, nfl"
+    },
+    {
+      "id": "C4",
+      "kind": "band",
+      "band": "p95 |d| <= 0.06 fomc and <= 0.08 games pooled"
+    },
+    {
+      "id": "C5",
+      "kind": "band",
+      "band": "fomc mismatched pairs == 0 and games mismatched share <= 0.01"
+    }
+  ],
+  "variants": [
+    "no_capital_cost",
+    "kalshi_maker_leg",
+    "no_carry_forward",
+    "rho_rule_of_three",
+    "polymarket_fee_lower_bound",
+    "fomc_last_48h",
+    "games_last_6h"
+  ]
+}

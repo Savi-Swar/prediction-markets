@@ -1,0 +1,8 @@
+category,effective_utc,taker_rate,source,note
+economics,2000-01-01T00:00:00Z,0.0,inference,"no fee line before the category's start; presumed free"
+economics,2026-03-30T00:00:00Z,0.05,"Polymarket changelog 2026-03-30 (start); help page 13364478 table as of 2026-07-10 (rate)","rate between 03-30 and 07-10 assumed equal to the 07-10 table"
+economics,2026-11-20T00:00:00Z,0.01,"Polymarket changelog 2026-11-20; docs.polymarket.com/trading/fees","outside the study windows"
+sports,2000-01-01T00:00:00Z,0.0,inference,"NBA/NFL presumed free before 'other sports' start"
+sports,2026-03-30T00:00:00Z,0.03,"Polymarket changelog 2026-03-30","other sports (NCAAB/Serie A started 2026-02-18)"
+sports,2026-07-10T00:00:00Z,0.05,"Polymarket changelog 2026-07-10","sports 0.03 to 0.05"
+sports,2026-11-20T00:00:00Z,0.05,"Polymarket changelog 2026-11-20; docs.polymarket.com/trading/fees","outside the study windows"

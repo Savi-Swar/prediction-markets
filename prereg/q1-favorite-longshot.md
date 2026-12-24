@@ -1,0 +1,217 @@
+# Pre-registration Q1: favorite-longshot bias, makers vs takers, after the paper's sample
+
+Frozen on push. Never edited after that; corrections go in dated addenda appended at the end
+of this file (CI checks that the pushed text stays a byte prefix). The machine-readable claims
+are in `prereg/q1-claims.json`; if the two disagree, this file wins and the gap is logged in an
+addendum.
+
+Author: Savitur Swarup (pipeline and text drafted with Claude Code). Drafted 2026-12-24.
+
+## 1. Question
+
+Bürgi, Deng & Whelan (GWU working paper 2026-001, January 2026; "BDW") find on Kalshi
+(2021 to April 2025) that buying contracts loses money on average, much more for takers
+(−31.46% average return after fees) than for makers (−9.64%), and that low-priced contracts
+are overpriced (favorite-longshot bias; Mincer–Zarnowitz slope ψ = 0.034, SE 0.005). The
+figures were checked against the paper itself (`docs/paper-check.md`).
+
+Does this still hold on Kalshi markets that closed after their sample ended, and did it shrink
+as Kalshi's volume grew?
+
+## 2. Data and windows
+
+- Source: Kalshi public trade API (`/historical/markets`, `/historical/trades`,
+  `/historical/markets/{ticker}/candlesticks`, `/series/fee_changes`), no account.
+- Windows, by market `close_time` (UTC):
+  - **Paper window** (pipeline check only): 2021-01-01 to 2025-04-30.
+  - **Dev** (exploratory; used to debug the pipeline after this freeze): 2025-05-01 to
+    2025-08-31.
+  - **Held-out** (scored once): 2025-09-01 to 2026-10-31. Everything in it is older than
+    Kalshi's archive cutoff (2026-11-05T00:00Z), so it is one data tier.
+- **One-shot rule:** before any held-out trade is downloaded, the pipeline commit is pinned
+  (git tag `q1-heldout-pin`, recorded in a dated addendum here). The held-out run uses that
+  commit unchanged. If a bug is found after that, the pinned result is still reported first,
+  and the fix and the re-run are reported beside it, labelled post hoc.
+
+## 3. Sample
+
+- **Universe:** every market listed under every Kalshi series except those with frequency
+  `hourly` or `fifteen_min` (their markets are open under 24 hours, so the filter below drops
+  them anyway).
+- **Filters (BDW's):** binary market settled `yes` or `no` (voided, scalar and unsettled
+  markets out); open at least 24 hours (`close_time − open_time`); `volume` at least 1,000
+  contracts (Kalshi contracts pay $1, so this is our reading of BDW's "$1,000"); final bid–ask
+  spread at most 20c, read from the last 60-minute candlestick with both a bid and an ask
+  before `close_time`; combo (multivariate) markets out (`mve_collection_ticker` set).
+  Markets with no candlestick that has both a bid and an ask fail the spread filter.
+- **Event sampling:** the frame is drawn from the listing alone, so it uses the listing
+  filters (binary `market_type`, status settled or finalized, open at least 24 hours, `volume`
+  at least 1,000, not a combo); the settlement result and the spread filter need per-market
+  downloads and are applied afterwards, so the analysed count ends below the target. Events
+  with at least one listing-qualifying market are shuffled with seed 20261224 (numpy
+  `default_rng(20261224).permutation` of the event tickers sorted alphabetically). Events are
+  taken in that order, with all their listing-qualifying markets, until the market count
+  reaches 30,000 (held-out), 6,000 (dev) or 10,000 (paper window). The frame (event list in
+  sampled order, with market counts) is written to `results/q1/` and committed before any
+  trade of that window is downloaded.
+- **Snapshots (BDW footnote 3):** for each market, the last regular trade at or before
+  `close_time` (day 0), then for d = 1 … 10 the last regular trade at or before
+  `close_time − d × 24h`, kept only if it falls in `(close_time − (d+1) × 24h, close_time − d × 24h]`;
+  the first day with no such trade ends the market's series, as does reaching `open_time`.
+  Block trades are skipped (the latest earlier regular trade is used).
+- **Price grid:** snapshots with a Yes price below $0.01 or above $0.99 are counted and dropped.
+
+## 4. Returns and fees
+
+At each snapshot the taker bought the side `taker_side` at that side's trade price `P`; the
+maker holds the other side at `1 − P_taker`. A position on a side that wins pays $1. Return
+(BDW eq. 2): `R = (Y − P − C) / (P + C)` with `Y ∈ {0, 1}` and `C` the per-contract fee.
+
+Fees, per contract, at the trade's time:
+
+- `C = ceil_to_cent(coef × m × 100 × P × (1 − P)) / 100` (BDW's 100-contract convention),
+  `coef` = 0.07 for takers, 0.0175 for makers on series whose fee regime at the trade time is
+  `quadratic_with_maker_fees` (or `..._combo_...`), 0 for makers otherwise; `m` = the series'
+  `fee_multiplier` at the trade time.
+- Regime and multiplier at the trade time come from `/series/fee_changes?show_historical=true`.
+  That history starts 2025-10-04. Before a series' first recorded change, the regime is
+  `quadratic` with m = 1 (taker 0.07, makers free). A series with no recorded change uses its
+  current `fee_type` and `fee_multiplier` throughout.
+- Paper window: BDW's own model (taker 0.07 × 1, makers free) for every trade.
+- A series with a fee type other than the quadratic family is dropped and counted.
+
+## 5. Statistics
+
+All CIs are 95% percentile intervals from an event-clustered bootstrap, 2,000 resamples,
+seed 20261224, resampling events with replacement and keeping all their snapshots. Return
+means are snapshot-weighted (each snapshot position counts once), as in BDW.
+
+- **Mean return by role**, all prices and by BDW's ten price ranges (1–10c, 11–20c, 21–30c,
+  31–40c, 41–49c, 50–59c, 60–69c, 70–79c, 80–89c, 90–99c of the position's own price; the
+  50c row is in the upper range, which BDW's Table 2 counts imply).
+- **Gap** `G = mean(R_maker) − mean(R_taker)` in percentage points (BDW: 21.82 pp).
+- **Mincer–Zarnowitz:** OLS of `100 × (Y − P)` on a constant and `100 × P` over Yes-side
+  snapshot prices (one row per snapshot, the Yes price), CR1 cluster-robust SEs by event;
+  ψ is the slope.
+- **Volume trend:** for each held-out calendar month (by close time; 14 months), `G_month`
+  from that month's snapshots, and `V_month` = summed `volume` of every non-combo Kalshi market
+  closing in that month (from the universe listing, not only the sample). OLS of `G_month` on
+  `ln V_month`; slope β with a CI from the same event bootstrap (refitting the 14-point
+  regression in each resample).
+
+## 6. Claims (held-out unless stated)
+
+Hypothesis tests C1–C3 form one family, Holm-corrected at family-wise 5%. One-sided bootstrap
+p-values are `(1 + #{resamples on the wrong side of 0}) / 2001`; the ψ p-value is the CR1
+t-test, one-sided, with G − 1 degrees of freedom. Band claims are scored in or out from the
+point estimate unless a CI condition is written.
+
+| id  | claim                                                                                                                                   | scored as                  |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| C0  | **Pipeline check, paper window.** Taker mean within ±5 pp of −31.46% and maker mean within ±5 pp of −9.64%.                             | gate: pass/fail            |
+| C1  | Takers do worse than makers: `G ≥ 5 pp`, 95% CI lower bound > 0.                                                                        | test (H0: G ≤ 0) + band    |
+| C2  | Longshots still lose for takers: taker mean return on 1–10c positions ≤ −40%, CI upper bound < −20%.                                    | test (H0: mean ≥ 0) + band |
+| C3  | Favorite-longshot bias persists: ψ > 0.                                                                                                 | test (H0: ψ ≤ 0)           |
+| C4  | It shrank from the paper: ψ in [0.005, 0.030] and G in [5, 20] pp (both must hold).                                                     | band                       |
+| C5  | Within the held-out, the gap falls as volume grows: β < 0. Not predicted to reach significance (14 monthly points); its CI is reported. | sign                       |
+
+If C0 fails, the pipeline is debugged on the paper and dev windows only (never the held-out),
+every change is logged in an addendum, and C0 is re-run; a C0 that never passes is reported as
+a failed reproduction, and the held-out run still goes ahead with the C0 result stated beside
+it.
+
+What the results would mean, written now: C1–C3 supported = the paper's pattern replicates
+out of sample. C4 in = it is still there but smaller. C1 or C3 failing = the bias is gone or
+too small to see in 30,000 markets.
+
+## 7. Robustness variants (seven, all reported, none scored, no significance claimed)
+
+1. Maker-fee lower bound: makers never pay.
+2. Maker-fee upper bound: makers pay 0.0175 × m on every trade after 2025-04-30.
+3. Sub-cent prices kept (snapshots below $0.01 or above $0.99 included).
+4. Day-0 snapshot only.
+5. Sports series excluded (series `category` = Sports).
+6. Dollar-weighted returns (each snapshot weighted by its trade's `count × price`).
+7. No spread filter.
+
+Each variant re-reports C1–C5 quantities. No other variant is run on the held-out data; any
+extra analysis is labelled exploratory and does not change the scored claims. Total held-out
+analyses: 1 primary + 7 variants.
+
+## 8. What was looked at before this freeze
+
+- The paper (both versions) and its figures.
+- Kalshi structural market fields for the universe listing: tickers, series, category,
+  open/close times, status, market type, `volume`, combo flag. No result, settlement value,
+  price, bid, ask or trade was read for any market closing after 2025-04-30, except as below.
+- For the Q2 and Q3 feasibility probes: trade timestamps and counts (not prices) of Kalshi
+  Fed-decision markets around releases; Polymarket structural event/market fields and trade
+  counts. Those markets are a few dozen out of tens of thousands.
+- One truncated API response printed during exploration showed the September 2025 FOMC
+  decision market's `expiration_value` ("Cut 25bps"), which is public macro knowledge. The
+  release calendar (`data_static/release_calendar.csv`) records FOMC decisions, also public.
+- No Kalshi return, calibration or bias statistic of any kind has been computed on post-paper
+  data.
+
+## 9. Limits stated now
+
+- BDW's exact market list is not public; our universe, filters and the volume-in-contracts
+  reading may differ, which is why C0 has a ±5 pp tolerance rather than an exact match.
+- Kalshi's fee-change history starts 2025-10-04; maker fees before that are imputed from the
+  general schedule, bounded by variants 1–2.
+- Trade-level taker side is Kalshi's label; we cannot see the order book, so a snapshot is a
+  trade, not a quote.
+- Sampling 30,000 markets by event, not all of them, adds sampling error; the event bootstrap
+  covers it.
+
+## Addendum 2026-12-24 (1): snapshot anchor
+
+Added after the push of `2e470b6`, before any trade was downloaded or any analysis run.
+
+Section 3 "Snapshots" anchors the daily marks at `close_time`. That misstates BDW's rule and
+the pipeline. BDW footnote 3 anchors them at the clock time of the closing-day trade ("the
+last trade on a market was at 5:57pm ... we also record the last trade before 5.57pm for each
+of the previous days"), and `src/prediction_markets/flb.py::snapshots` does that. The rule
+that is scored is:
+
+- day 0: the last regular trade at or before `close_time`, at time `t0`;
+- for d = 1 … 10: the last regular trade at or before `t0 − d × 24h`, kept only if it falls in
+  `(t0 − (d+1) × 24h, t0 − d × 24h]`; the first day with no such trade ends the series, as
+  does `t0 − d × 24h` reaching `open_time`.
+
+Nothing else changes.
+
+## Addendum 2026-12-24 (2): scoring rules, one-shot wording, disclosure, corrections
+
+Added after independent review of the frozen text, before any price, quote, trade, candle or
+result was parsed for any question.
+
+1. **How a "test + band" claim is scored.** C1 is *supported* only if its Holm-adjusted
+   p-value is below 0.05 **and** its band holds (G ≥ 5 pp and the 95% CI lower bound > 0).
+   C2 likewise: Holm-adjusted p < 0.05 **and** taker 1–10c mean ≤ −40% **and** CI upper bound
+   < −20%. C3 is supported if its Holm-adjusted p < 0.05. C4 is *in* if both its bands hold;
+   C5 is *in* if β < 0. The test result and the band result are also reported separately.
+   "C1–C3 supported" in §6 means all three are supported in this sense. CIs are 95% bootstrap
+   percentile intervals.
+2. **Degrees of freedom.** The ψ t-test uses (number of event clusters − 1) degrees of
+   freedom; the "G − 1" in §6 reused G, the gap, by mistake.
+3. **Undefined or thin statistics.** A claim whose statistic cannot be computed is reported
+   *undetermined* and never counted as supported. C2 is undetermined if fewer than 30 events
+   contribute taker positions priced 1–10c. In C5, a month with no snapshots is left out of
+   the regression, and β is undetermined with fewer than 6 months. If the held-out sample ends
+   below the 30,000-market target after the per-market filters, the claims are scored as they
+   stand and the count is reported.
+4. **One-shot rule, restated.** The pin (`q1-heldout-pin` and its addendum) is made before
+   any held-out trade **or candlestick** is downloaded by the pipeline, and before any price,
+   quote or result field of a held-out market is parsed by any code. §2's "before any
+   held-out trade is downloaded" left out the candlesticks used for the spread filter.
+5. **Disclosure.** Raw listing payloads with results and prices for held-out markets are
+   already on disk, and a few values were printed during exploration; see
+   `prereg/disclosure-2026-12-24.md`. §8 left out the two candlestick pulls for
+   `KXFEDDECISION-26JUN-H26` made by the Q3 feasibility probe (field names kept, no values),
+   and its "a few dozen" markets were 70 (14 Fed-decision events).
+6. **Correction to addendum (1).** "Before any trade was downloaded" means before any trade
+   was downloaded for Q1; Fed-decision trades had been downloaded for the Q2 feasibility
+   probe (timestamps and counts only).
+7. **Stated now.** No power analysis was done. The Kalshi universe listing was still running
+   at the freeze; the frames are drawn from it once it finishes, by the frozen rule.
