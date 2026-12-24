@@ -68,6 +68,15 @@ class FeeRegime:
     multiplier: float
 
 
+def current_regime(series: dict[str, Any]) -> FeeRegime:
+    """A series' current fee settings; a missing type or multiplier means quadratic x1.
+
+    A multiplier of 0 is a real setting (no fee) and is kept, not read as missing.
+    """
+    m = series.get("fee_multiplier")
+    return FeeRegime(series.get("fee_type") or "quadratic", 1.0 if m is None else float(m))
+
+
 class FeeBook:
     """Kalshi fee regime per series at a time (prereg §4).
 
@@ -123,14 +132,16 @@ class FeeBook:
 
 
 def final_spread(candles: Sequence[dict[str, Any]], close_ts: float) -> float | None:
-    """Spread of the last 60-minute candle at or before close with both a bid and an ask.
+    """Spread of the last 60-minute candle before close with both a bid and an ask (prereg §3).
 
-    A side counts as quoted when its close is present, the bid is > 0 and the ask < 1 (a
-    settled market's candles reset to bid 0 / ask 1, which this excludes).
+    A candle counts when its hour ends at or before `close_ts`; one whose hour runs past the
+    close is not "before close_time". A side counts as quoted when its close is present, the
+    bid is > 0 and the ask < 1 (a settled market's candles reset to bid 0 / ask 1, which this
+    excludes).
     """
     best: tuple[float, float] | None = None
     for c in candles:
-        if float(c["end_period_ts"]) > close_ts + 3600:
+        if float(c["end_period_ts"]) > close_ts:
             continue
         bid, ask = _side_close(c.get("yes_bid")), _side_close(c.get("yes_ask"))
         if bid is None or ask is None or not (bid > 0) or not (ask < 1) or ask < bid:

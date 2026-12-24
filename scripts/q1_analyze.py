@@ -174,6 +174,8 @@ def main() -> None:
         "git_dirty": bool(git("status", "--porcelain", "--untracked-files=no", "--", ".", ":!results")),
         "git_tags_at_head": git("tag", "--points-at", "HEAD").split(),
         "prereg_sha256": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in PREREG},
+        "resamples": args.resamples,
+        "universe_sha256": hashlib.sha256(Path(args.universe).read_bytes()).hexdigest(),
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "elapsed_s": round(time.time() - t0, 1),
         "counts": counts(markets, positions),

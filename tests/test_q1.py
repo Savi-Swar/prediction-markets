@@ -226,3 +226,25 @@ def test_paged_trades_gives_same_snapshots_as_per_mark_calls() -> None:
         if page == 1000 and n_trades == 50:
             assert paged.calls == 1  # whole history in one page
     q1.PagedTrades.PAGE = 1000
+
+
+def test_final_spread_ignores_a_candle_that_ends_after_close() -> None:
+    """Prereg section 3: the last 60-minute candle with both sides *before* close_time."""
+    close = 100_000.0
+    cs = [
+        candle(close - 3600, "0.40", "0.45"),
+        candle(close + 1800, "0.10", "0.60"),  # its hour runs past the close: not counted
+    ]
+    assert q1.final_spread(cs, close) == pytest.approx(0.05)
+    assert q1.final_spread([candle(close + 1, "0.40", "0.45")], close) is None
+    # a candle ending exactly at close lies wholly before it and counts
+    assert q1.final_spread([candle(close, "0.40", "0.47")], close) == pytest.approx(0.07)
+
+
+def test_current_regime_keeps_a_zero_fee_multiplier() -> None:
+    assert q1.current_regime({"fee_type": "quadratic", "fee_multiplier": 0}) == q1.FeeRegime("quadratic", 0.0)
+    assert q1.current_regime({"fee_type": "quadratic", "fee_multiplier": 0.5}) == q1.FeeRegime(
+        "quadratic", 0.5
+    )
+    assert q1.current_regime({}) == q1.FeeRegime("quadratic", 1.0)
+    assert q1.current_regime({"fee_type": None, "fee_multiplier": None}) == q1.FeeRegime("quadratic", 1.0)

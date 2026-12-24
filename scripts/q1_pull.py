@@ -103,10 +103,7 @@ def main() -> None:
     # The client also enforces the cap before every fetch, in every worker thread.
     k = Kalshi(CachedClient(BASE, rate=args.rate, max_network_bytes=NET_CAP))
     series_meta = {s["ticker"]: s for s in k.series_list()}
-    current = {
-        s: q1.FeeRegime(v.get("fee_type") or "quadratic", float(v.get("fee_multiplier") or 1))
-        for s, v in series_meta.items()
-    }
+    current = {s: q1.current_regime(v) for s, v in series_meta.items()}
     feebook = q1.FeeBook(k.fee_changes(), current, paper_model=args.window == "paper")
     idx = market_index(k, {e["series_ticker"] for e in frame["events"]})
     missing = [t for t in tickers if t not in idx]
