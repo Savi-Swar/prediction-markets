@@ -14,6 +14,7 @@ import time
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
 
 from prediction_markets import q1, stats
@@ -62,6 +63,17 @@ def counts(markets: pd.DataFrame, positions: pd.DataFrame) -> dict[str, Any]:
     }
 
 
+MIN_EVENTS_C2 = 30  # prereg Q1 addendum (2) item 3
+MIN_MONTHS_C5 = 6
+
+
+def verdict(determined: bool, ok: bool, yes: str) -> str:
+    """'supported' / 'not supported' for tests, 'in' / 'out' for bands; thin data is undetermined."""
+    if not determined:
+        return "undetermined"
+    return yes if ok else ("not supported" if yes == "supported" else "out")
+
+
 def score(window: str, primary: dict[str, Any], trend: dict[str, Any] | None) -> dict[str, Any]:
     if window == "paper":
         t, m = primary["taker_mean"]["point"], primary["maker_mean"]["point"]
@@ -74,25 +86,48 @@ def score(window: str, primary: dict[str, Any], trend: dict[str, Any] | None) ->
         {"C1": gap["p_one_sided"], "C2": low["p_one_sided"], "C3": primary["psi_p_one_sided"]},
         alpha=0.05,
     )
+    c1_band = gap["point"] >= 5 and gap["ci95"][0] > 0
+    c2_band = low["point"] <= -0.40 and low["ci95"][1] < -0.20
+    c2_det = primary.get("n_events_taker_1_10c", 0) >= MIN_EVENTS_C2 and np.isfinite(low["point"])
+    c5_det = trend is not None and trend.get("n_months", 0) >= MIN_MONTHS_C5 and np.isfinite(trend["beta"])
     return {
         "holm": h,
         "C1": {
-            "band": gap["point"] >= 5 and gap["ci95"][0] > 0,
+            "verdict": verdict(np.isfinite(gap["point"]), h["C1"]["reject"] and c1_band, "supported"),
+            "band": c1_band,
             "test_rejects_h0": h["C1"]["reject"],
             "gap_pp": gap["point"],
             "ci95": gap["ci95"],
         },
         "C2": {
-            "band": low["point"] <= -0.40 and low["ci95"][1] < -0.20,
+            "verdict": verdict(c2_det, h["C2"]["reject"] and c2_band, "supported"),
+            "band": c2_band,
             "test_rejects_h0": h["C2"]["reject"],
             "mean": low["point"],
             "ci95": low["ci95"],
+            "n_events": primary.get("n_events_taker_1_10c"),
         },
-        "C3": {"test_rejects_h0": h["C3"]["reject"], "psi": psi},
-        "C4": {"band": 0.005 <= psi <= 0.030 and 5 <= gap["point"] <= 20, "psi": psi, "gap_pp": gap["point"]},
-        "C5": None
-        if trend is None
-        else {"sign_negative": trend["beta"] < 0, "beta": trend["beta"], "ci95": trend["ci95"]},
+        "C3": {
+            "verdict": verdict(np.isfinite(psi), h["C3"]["reject"], "supported"),
+            "test_rejects_h0": h["C3"]["reject"],
+            "psi": psi,
+        },
+        "C4": {
+            "verdict": verdict(
+                np.isfinite(psi) and np.isfinite(gap["point"]),
+                0.005 <= psi <= 0.030 and 5 <= gap["point"] <= 20,
+                "in",
+            ),
+            "psi": psi,
+            "gap_pp": gap["point"],
+        },
+        "C5": {
+            "verdict": verdict(c5_det, trend is not None and trend["beta"] < 0, "in"),
+            "beta": None if trend is None else trend["beta"],
+            "ci95": None if trend is None else trend["ci95"],
+            "n_months": None if trend is None else trend.get("n_months"),
+        },
+        "minimums": {"C2_events": MIN_EVENTS_C2, "C5_months": MIN_MONTHS_C5},
     }
 
 

@@ -278,6 +278,7 @@ def summarize(
     out["n_positions"] = len(df)
     out["n_markets"] = int(df.ticker.nunique())
     out["n_events"] = g
+    out["n_events_taker_1_10c"] = int(np.unique(codes[low_taker]).size)  # C2 minimum (addendum 2)
     return out
 
 
@@ -339,6 +340,7 @@ def volume_trend(
         "beta": beta,
         "ci95": [float(lo), float(hi)],
         "months": mlist,
+        "n_months": len(gaps),  # months with both roles present (C5 minimum, addendum 2)
         "gap_pp_by_month": [float(g) for g in gaps],
         "ln_volume_by_month": [float(v) for v in x],
     }
