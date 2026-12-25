@@ -3,12 +3,28 @@
 Savitur Swarup. Draft, December 2026. Code, data pipeline and pre-registrations:
 <https://github.com/Savi-Swar/prediction-markets>.
 
-> **Status.** Methods are final (they restate the frozen pre-registrations). Results sections
-> are written only from scored runs; until then they say so.
+> **Status.** Methods restate the frozen pre-registrations. All three questions are scored.
+> Q2 and Q3 were each scored once from a pinned commit. Q1's result comes from a commit changed
+> after its pin and is labelled post hoc, as its pre-registration requires (section 3).
 
 ## Abstract
 
-To be written from the scored results.
+Three pre-registered measurements on free public data from Kalshi and Polymarket.
+**(1) Favorite-longshot bias.** On 24,416 Kalshi markets closing between September 2025 and
+October 2026, takers lost 42.03% per contract on average after fees and makers 8.36%. The gap,
+33.67 percentage points (95% CI 30.81 to 36.63), is larger than the 21.82 points Bürgi, Deng
+and Whelan report for 2021 to April 2025, and taker positions bought at 1–10c lost 88.24%.
+Weighted by dollars the gap is not distinguishable from zero (−1.49 points, CI −12.05 to
+5.15). Two cautions attach to this result: the pipeline did not reproduce the paper's maker
+average on the paper's own window (−4.00% against −9.64%), and the held-out run was completed
+from a commit changed after its pin, so it is labelled post hoc. **(2) News absorption.**
+The market for the next FOMC decision moves by a median 1.23 basis points of expected rate
+change at a CPI, jobs or FOMC release, against 0.09 at placebo times; half of the move is in
+within 2 minutes and 90% within 11. **(3) Cross-venue band.** Matched Kalshi and Polymarket
+contracts sit a median 0.5c to 0.7c apart, and all 738 held-out pairs settled the same way.
+Game markets leave the measured cost band in 0.17% of matched minutes. FOMC buckets leave it
+in 20.2% (CI 8.2% to 33.5%) against a pre-registered 2%, almost all in near-certain buckets
+where the fee is a fraction of a cent.
 
 ## 1. Introduction
 
@@ -63,7 +79,103 @@ held-out, the slope of the monthly gap on log monthly Kalshi volume. Claims C1�
 Holm-corrected; C4 (shrinkage bands) and C5 (sign of the volume slope) are scored in or out.
 Seven robustness variants are reported and not scored.
 
-**Results.** Not yet scored.
+**Results (post hoc under the pre-registration's rule; see "How the run went").** The frame
+holds 30,004 markets in 7,454 events. Dropped: 4,822 with a final spread over 20c, 446 with no
+two-sided candle, 261 not settled yes or no, and 16 for which Kalshi answers HTTP 404. 24,459
+markets pass, and 24,416 of them, in 6,555 events, have a snapshot priced on the 1–99c grid:
+51,971 snapshots (`results/q1/heldout.json`, commit `6d0556b`, 2,000 resamples).
+
+| Claim | Band | Held-out | Verdict |
+|---|---|---|---|
+| C1 gap G | ≥ 5 pp, CI lower bound > 0, Holm p < 0.05 | 33.67 pp (95% CI 30.81 to 36.63); p 0.0005, Holm 0.0010 | supported |
+| C2 taker mean at 1–10c | ≤ −40%, CI upper bound < −20%, Holm p < 0.05 | −88.24% (95% CI −91.76 to −84.60); 5,692 events; p 0.0005, Holm 0.0010 | supported |
+| C3 slope ψ | > 0, Holm p < 0.05 | 0.0164 (SE 0.0048, 6,555 clusters); p 0.0003, Holm 0.0010 | supported |
+| C4 shrank | ψ in [0.005, 0.030] and G in [5, 20] pp | ψ in; G above its band | out |
+| C5 volume slope β | < 0 | −0.24 pp per log-unit (95% CI −7.43 to 6.28); 14 months | in |
+
+The taker mean is −42.03% (95% CI −44.06 to −40.02) and the maker mean −8.36% (−10.27 to
+−6.33). The two bootstrap p-values are at their floor of 1/2001. By the price paid:
+
+| Price paid | Taker positions | Taker mean | Maker positions | Maker mean |
+|---|---|---|---|---|
+| 1–10c | 22,339 | −88.24% | 9,164 | −63.09% |
+| 11–20c | 3,026 | −24.04% | 1,975 | +13.07% |
+| 21–30c | 2,807 | −16.49% | 1,979 | +10.87% |
+| 31–40c | 2,531 | −10.95% | 2,327 | +7.86% |
+| 41–49c | 2,579 | −6.17% | 2,892 | +3.52% |
+| 50–59c | 3,244 | −6.80% | 2,931 | +3.04% |
+| 60–69c | 2,327 | −6.81% | 2,531 | +3.10% |
+| 70–79c | 1,979 | −5.78% | 2,807 | +3.84% |
+| 80–89c | 1,975 | −3.20% | 3,026 | +3.34% |
+| 90–99c | 9,164 | +0.55% | 22,339 | +1.35% |
+
+Takers buy the cheap side far more often than the dear side (22,339 positions at 1–10c against
+9,164 at 90–99c) and lose most of the stake there. Makers earn 1% to 13% everywhere except on
+the cheap side, where the 9,164 positions they hold lose 63.09%. Read against the frozen
+meanings: C1–C3 supported says the paper's pattern is present out of sample; C4 out says it is
+not smaller by the gap, which at 33.67 pp is above both the paper's 21.82 pp and this
+pipeline's 25.21 pp on the paper's window. The slope ψ moved the other way, to about half the
+paper's 0.034 (this pipeline: 0.0277 on the paper's window). C5's sign is negative, but its
+interval spans zero: the monthly gap was 20.4 pp in September 2025, 50.9 pp in February 2026
+and 20.6 pp in October 2026, while monthly volume ended more than six times where it began.
+
+**Variants** (seven pre-registered, all reported, none scored; pipeline output).
+
+| Variant | Markets | Taker mean | Maker mean | Gap, pp (95% CI) | Taker 1–10c | ψ | β |
+|---|---|---|---|---|---|---|---|
+| Primary | 24,416 | −42.03% | −8.36% | 33.67 (30.81 to 36.63) | −88.24% | 0.0164 | −0.24 |
+| Makers never pay a fee | 24,416 | −42.03% | −8.25% | 33.78 (30.91 to 36.74) | −88.24% | 0.0164 | −0.34 |
+| Makers always pay after 2025-04-30 | 24,416 | −42.03% | −8.73% | 33.30 (30.46 to 36.25) | −88.24% | 0.0164 | −0.25 |
+| Sub-cent prices kept | 24,459 | −42.09% | −8.47% | 33.61 (30.78 to 36.35) | −88.29% | 0.0163 | −0.33 |
+| Closing-day snapshot only | 24,382 | −72.08% | −23.24% | 48.84 (45.98 to 51.35) | −98.84% | 0.0254 | −13.64 |
+| Sports excluded | 4,487 | −39.98% | −6.02% | 33.96 (27.33 to 40.52) | −87.80% | 0.0254 | −12.21 |
+| Dollar-weighted | 24,416 | +0.78% | −0.71% | −1.49 (−12.05 to 5.15) | −77.29% | 0.0164 | −0.24 |
+| No spread filter | 29,681 | −41.08% | −6.21% | 34.86 (31.93 to 37.69) | −87.34% | 0.0089 | −13.83 |
+
+The dollar-weighted row changes the reading most. Weighted by the money in each sampled
+trade, takers are at +0.78% (95% CI −4.08 to 8.39) and makers at −0.71% (−3.68 to 1.06): the
+per-contract losses come from cheap contracts that carry little money. The fee bounds move
+the maker mean by less than half a point. Excluding sports leaves the gap where it was on
+under a fifth of the markets. Three variants put β near −12 to −14 pp; only the closing-day one has an
+interval clear of zero (−21.00 to −6.57).
+
+**The pipeline check failed (C0).** On the paper's window the pipeline gives a taker mean of
+−29.21% (paper −31.46%, inside the ±5 pp tolerance) and a maker mean of −4.00% (paper −9.64%,
+5.64 pp off, outside it), on 8,278 markets in 2,442 events. Three runs gave maker means of
+−3.88%, −3.51% and −4.00%. The difference is concentrated in one price range: makers at 1–10c
+average −19.0% here against about −35% read from the paper's Figure 6. Scaled to the window
+the sample is also smaller than the paper's (about 33,440 markets against 46,282), so the
+universe or the filters differ in a way that was not found
+(`results/q1/paper_c0_diagnostics.json`). As pre-registered, this is reported as a failed
+reproduction of the maker mean and the held-out run went ahead once. One change between
+the C0 runs needs saying plainly: the spread filter first read only the last ten days
+of candles, where the frozen text sets no limit. The fix came after two failed C0 runs, from
+writing tests against the text, and it moved both means toward the paper's. By the
+verifier's count it adds 229 dev and 494 paper-window markets, and 241 dev and 512
+paper-window spreads then come from a candle older than ten days (the oldest 212 and 369
+days). The development window, seen before the pin, gave a gap of 45.04 pp.
+
+**How the run went.** The first start, from the first pin, was stopped by hand after
+under five minutes while it built an index in memory, before any request; the index was fixed and the
+commit pinned again (addenda 6 and 7). From that second pin the pull fetched 26,000 of the
+30,004 markets and stopped: Kalshi lists the 16 markets of one event
+(`KXMLBMENTION-25OCT25`) but answers 404 for their trades. That pinned run did not complete
+and has no result. A rule was then added, with tests, before any held-out value had been read
+and before the analysis had run: a market Kalshi answers 404 for is dropped and counted, and
+the analysis is not run if more than 300 markets are dropped this way. The verifier read the
+change; the commit was pinned a third time; the same command resumed from the same cache and
+the analysis ran once (addenda 8 to 10). Section 2 of the pre-registration says a fix after
+the pin is reported beside the pinned result and labelled post hoc, and this result carries
+that label. What the label covers here is narrow: 16 of 30,004 markets are removed, by a rule
+that cannot see outcomes.
+
+**Caveats specific to Q1.** Thirty of the frame's markets (20 NBA and 10 NFL games) are also
+in Q3's held-out sample, so their prices and results had been read by Q3's run before Q1's
+pin; they stay in the frame. Thirty-three frame markets belong to a series whose fee
+multiplier is 0.5 today. No claim was undetermined, so the rule that an undetermined claim
+enters the Holm step with p = 1 was not needed. Returns are per contract and per sampled
+trade; nothing here is a trading result. An independent recomputation of the held-out numbers
+by the verifier is not finished at the time of writing.
 
 ## 4. Q2: how fast Fed-path prices absorb releases
 
@@ -165,10 +277,21 @@ unchanged from the same cache (addendum 5).
 
 ## 6. Limits
 
-Written with the results. Stated in advance in each pre-registration: trades rather than order
-books on Polymarket and top of book only on Kalshi; Kalshi's fee history starts in October
-2025 and earlier maker fees are bounded rather than known; one-minute resolution in Q2; game
-slugs that do not follow the venue's pattern are unmatched and counted.
+Stated in advance in each pre-registration: trades rather than order books on Polymarket and
+top of book only on Kalshi; Kalshi's fee history starts in October 2025 and earlier maker fees
+are bounded rather than known; one-minute resolution in Q2; game slugs that do not follow the
+venue's pattern are unmatched and counted.
+
+Learned from the runs. Q1's pipeline did not reproduce the paper's maker average on the
+paper's window, so its sample differs from the paper's in a way that was not found, and its
+held-out result is post hoc by its own rule. Q1 samples whole events and is mostly sports
+(19,929 of 24,416 analysed markets); its per-contract gap does not survive dollar weighting.
+Kalshi does not publish which account traded, so "takers" and "makers" are roles in a trade,
+not groups of traders. Bootstrap p-values stop at 1/2001. Q2 measures 25 releases and its
+fourth claim rests on 5. Q3 prices no depth and no queue position, and its one failed claim
+turns on how a resolution risk with zero observed events is priced. All three held-out runs
+were interrupted and resumed from the same cache; each is recorded in a dated addendum. The
+pipelines have one author; the check on them is one independent reimplementation.
 
 ## 7. Reproducing
 
