@@ -72,22 +72,30 @@ def test_a_market_the_api_answered_404_for_is_not_sampled_and_is_counted_once() 
     assert kept(drop="api_404:trades", spread_filter=False) == []
     markets = pd.DataFrame(
         {
-            "ticker": ["A", "B", "C", "D"],
-            "drop_reason": ["api_404:trades", "api_404:candlesticks", "", ""],
-            "result": ["yes", "no", "yes", "no"],
-            "spread": pd.Series([0.02, None, 0.02, None], dtype=float),
-            "n_snapshots": [0, 0, 1, 0],
+            "ticker": ["A", "B", "C", "D", "E", "F"],
+            "drop_reason": [
+                "api_404:trades",
+                "api_404:candlesticks",
+                "",
+                "",
+                "fee_type:non-quadratic fee type flat for S",
+                "not_settled_yes_no",
+            ],
+            "result": ["yes", "no", "yes", "no", "yes", "scalar"],
+            "spread": pd.Series([0.02, None, 0.02, None, 0.02, None], dtype=float),
+            "n_snapshots": [0, 0, 1, 0, 1, 0],
         }
     )
     positions = pd.DataFrame({"ticker": ["C"], "role": ["taker"], "yes_price": [0.5]})
     c = q1a.counts(markets, positions)
+    # each dropped market is in exactly one count; only D has no two-sided candle and no snapshot
     assert c["dropped_api_404"] == 2
-    # the 404 markets are in no other count: only D has no two-sided candle and no snapshot
+    assert c["dropped_fee_type"] == 1
+    assert c["dropped_not_settled_yes_no"] == 1
     assert c["dropped_no_two_sided_candle"] == 1
     assert c["markets_with_no_snapshot"] == 1
     assert c["dropped_spread_over_20c"] == 0
-    assert c["dropped_not_settled_yes_no"] == 0 and c["dropped_fee_type"] == 0
-    assert c["markets_in_frame_pulled"] == 4
+    assert c["markets_in_frame_pulled"] == 6
 
 
 def test_prices_outside_1_to_99_cents_are_dropped_unless_kept_by_the_variant() -> None:

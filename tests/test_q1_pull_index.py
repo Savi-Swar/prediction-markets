@@ -194,6 +194,27 @@ def test_any_other_http_error_still_stops_the_pull(code: int) -> None:
         )
 
 
+@pytest.mark.parametrize("exc", [httpx.ConnectError("refused"), httpx.ReadTimeout("slow")])
+def test_an_error_with_no_http_response_still_stops_the_pull(exc: httpx.HTTPError) -> None:
+    """Only an answered 404 drops a market: a connection failure or a timeout is not one."""
+
+    class Broken(Kalshi404):
+        def trades_before(self, ticker: str, max_ts: float, limit: int = 5) -> list[Any]:
+            raise exc
+
+    with pytest.raises(type(exc)):
+        q1p.one_market(Broken(None), dict(MARKET), None, "")
+
+    class BrokenCandles:
+        def get(self, path: str, params: dict[str, Any]) -> dict[str, Any]:
+            raise exc
+
+    k = Kalshi404(None)
+    k.c = BrokenCandles()  # type: ignore[assignment]
+    with pytest.raises(type(exc)):
+        q1p.one_market(k, dict(MARKET), None, "")
+
+
 def test_a_market_with_no_trades_and_no_404_is_not_marked_dropped() -> None:
     rec, rows = q1p.one_market(Kalshi404(None), dict(MARKET), None, "")
     assert rec["drop_reason"] == "" and rows == [] and rec["n_snapshots"] == 0

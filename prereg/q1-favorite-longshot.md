@@ -437,3 +437,54 @@ only counts of markets, requests and megabytes.
 7. **What does not change.** Claims, bands, windows, exclusions, the frames and every scoring
    rule are as pinned; the only code changes are those of item 5. The new tag's commit is
    recorded in a following addendum.
+
+## Addendum 2026-12-25 (9): section 2's rule for a fix after the pin; a stop bound; corrections
+
+Written at about 01:58Z on 2026-12-25, before any new tag. The held-out pull is still stopped,
+the analysis has not run, and no held-out return, price, spread or result has been read. The
+verifier read addendum (8) and asked for the items below.
+
+1. **Section 2's rule applies, and addendum (8) did not apply it.** Section 2 says: "The
+   held-out run uses that commit unchanged. If a bug is found after that, the pinned result is
+   still reported first, and the fix and the re-run are reported beside it, labelled post
+   hoc." Addendum (2), item 4, puts the pin before any held-out trade or candlestick is
+   downloaded or parsed by any code. Under `q1-heldout-pin-2` the pipeline downloaded and
+   parsed 26,000 held-out markets, so the change of addendum (8) is a fix after the pin. The
+   rule is met this way:
+   - **Reported first, as the pinned result:** the run from `q1-heldout-pin-2` did not
+     complete. It stopped on the 404 after 26,000 of 30,004 markets, no analysis ran, and it
+     has no result.
+   - **Reported beside it:** the result from `q1-heldout-pin-3`, stated as coming from a
+     commit changed after the pin, with the change, and labelled post hoc. The write-up says
+     what the label covers here: the change was made after held-out data had been downloaded
+     and before any held-out value was read or the analysis run, and it only removes markets
+     whose trades Kalshi does not serve.
+
+   This replaces the wording of addendum (8), item 6, "with the new tag in place of the
+   second", which treated the third tag as the pin with no label.
+2. **A stop bound on the 404 count, set now.** Sixteen such markets are known. If more than
+   300 of the frame's 30,004 markets (1%) end the pull with an `api_404` reason, the
+   analysis is not run when the pull completes: the count and the tickers are reported, and
+   the project's owner decides whether Q1 is scored. At 300 or fewer the analysis runs once.
+   The count is read from the drop-reason column alone, before the analysis.
+3. **Which files are scored.** A 404 is not cached, so the resumed pull asks Kalshi again for
+   these markets, and so would any later replay; if Kalshi serves them later, a replay would
+   differ. The scored result is the one computed from the per-market files of the first pull
+   that completes under `q1-heldout-pin-3`. The tickers dropped are listed in a following
+   addendum.
+4. **Corrections to addendum (8).**
+   - Item 6 says the running download total is at most 362.9 MB. The run log's running upper
+     figure is 370.9 MB: the 354.9 MB attempt 2 logged, plus an allowance of 8 MB for
+     unlogged requests of each attempt that ended early, counted for attempts 2 and 3
+     (attempt 3 logged 0.0 MB). The resumed pull therefore has 229.1 MB before the approved
+     stop at 600 MB. The code's own stop is per process, so the stop across attempts is kept
+     by the script that starts the pull, outside the repository.
+   - The 36 hand requests of item 2 are not in that figure. Their response bodies total
+     3,688 bytes.
+   - Item 5's tests left two stated behaviours untested, which the verifier found: an error
+     with no HTTP response (a refused connection, a timeout) must stop the pull, and the new
+     count must not take in markets dropped for another reason. Tests for both are added with
+     this addendum. `scripts/q1_pull.py` and `scripts/q1_analyze.py` are unchanged since
+     `ed40644`.
+5. **The tag.** `q1-heldout-pin-3` goes on the commit that holds this addendum, after the
+   verifier has read it. Its commit is recorded in a following addendum.

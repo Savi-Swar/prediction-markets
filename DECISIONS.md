@@ -186,6 +186,14 @@ means a fixed number we chose.
   list, so they would wrongly count as markets without a trade); draw a replacement event
   (changes the frozen frame); stop and report Q1 as not runnable.
 - **Why:** the drop is blind to outcomes, keeps the frame, and is visible in the counts.
+- **How the result is labelled (default):** the pre-registration's section 2 says a fix after
+  the pin is reported beside the pinned result and labelled post hoc. The run from the second
+  pin is reported first, as not completed; the result from the third pin is reported beside it
+  with that label, and the write-up says the change came before any held-out value was read
+  (addendum 9). Alternative: report it without the label, which departs from the frozen text.
+- **Stop bound (default):** if more than 300 of the 30,004 frame markets (1%) end with a 404,
+  the analysis is not run and this decision comes back to the owner. Set before the pull
+  resumed, with 16 known.
 - Savi: ______
 
 ---
