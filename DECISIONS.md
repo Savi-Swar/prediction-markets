@@ -175,6 +175,19 @@ means a fixed number we chose.
   its points and say so.
 - Savi: ______
 
+### D-Q1-9 A listed market whose trades Kalshi does not serve (added 2026-12-25, mid-pull)
+
+- **Default:** a market for which Kalshi answers HTTP 404 on its candlesticks or trades is
+  dropped whole and counted (`dropped_api_404`); the claims are scored on the markets that
+  remain. Found when the held-out pull stopped at the 26,241st of 30,004 markets: all 16
+  markets of one event answer 404 on `/historical/trades`. Chosen before any held-out value
+  was read (prereg Q1 addendum 8).
+- **Alternatives:** read those markets from the live trades endpoint (it answers with an empty
+  list, so they would wrongly count as markets without a trade); draw a replacement event
+  (changes the frozen frame); stop and report Q1 as not runnable.
+- **Why:** the drop is blind to outcomes, keeps the frame, and is visible in the counts.
+- Savi: ______
+
 ---
 
 ## Q2: news absorption

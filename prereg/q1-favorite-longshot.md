@@ -374,3 +374,66 @@ by the Q1 pipeline, and no held-out result exists.
    response files is unchanged. The verifier found this.
 3. At the time of this addendum no held-out trade or candlestick has been downloaded by the Q1
    pipeline, and no held-out result exists.
+
+## Addendum 2026-12-25 (8): the held-out pull stopped on a 404; a drop rule; a third pin
+
+Written at about 01:50Z on 2026-12-25, with the held-out pull stopped part-way. The analysis
+has not run and no held-out return, price, spread or result has been read or printed: the
+per-market files the pull wrote are on disk and have not been opened, and its log lines carry
+only counts of markets, requests and megabytes.
+
+1. **Starts so far, all from a clean checkout of `q1-heldout-pin-2` (`640175d`), all the same
+   command (addendum 5).**
+   - Attempt 1 started at 22:52:59Z on 2026-12-24 and was stopped 27 seconds later by a
+     machine-wide lock another job on this computer holds while it takes timings (exit 75).
+     It made no request: no new cache file and no output folder.
+   - Attempt 2 was queued at 22:55:51Z and ended at 01:40:58Z on 2026-12-25 with exit 1. It
+     had written 52 chunks (26,000 of the 30,004 frame markets) and logged 354.9 MB
+     downloaded. It ended on an HTTP 404 from Kalshi's `/historical/trades` for the ticker
+     `KXMLBMENTION-25OCT25-BASE`, the 26,241st market in frame order. The other markets of
+     that 500-market chunk were also requested before the process ended: the cache gained
+     61,998 response files in all, against 61,340 network requests at the last log line.
+   - Attempt 3, the same command again, was queued at 01:41:52Z. It replayed the first
+     26,000 markets from the cache (0.0 MB downloaded) and ended at 01:45:32Z on the same
+     404 for the same request.
+2. **What the 404 is.** Checked by hand at about 01:46Z with 36 small requests, reading status
+   codes only (every body discarded, apart from the 52-byte error body of the first). All 16
+   markets of the event `KXMLBMENTION-25OCT25` answer 404 on `/historical/trades`, with or
+   without a time bound. For the same 16 tickers the live `/markets/trades` endpoint answers
+   200 with a 25-byte body, the size of an empty list. `/historical/markets/<ticker>` answers
+   200 for the first of them. So Kalshi lists these markets and does not serve their trades.
+   The client retries a 429 or a 5xx; a 404 it raised, which stopped the pull.
+3. **The rule, which the frozen text did not have.** A market for which Kalshi answers HTTP
+   404 on a candlestick or a trade request is dropped whole, with the reason
+   `api_404:candlesticks` or `api_404:trades`, and is counted in a new count,
+   `dropped_api_404`. It contributes no position to the primary analysis or to any variant,
+   and it is in no other drop count. Every other HTTP error stops the pull as before. This
+   is missing data, not a market without trades: the frame only holds markets with a volume
+   of at least 1,000 contracts. The count and the tickers are reported with the result, and
+   the claims are scored as they stand on the markets that remain (addendum 2, item 3). No
+   threshold on this count changes a verdict.
+4. **Why this rule.** It was chosen without any held-out value having been read. Two others
+   were considered. Reading these markets' trades from the live endpoint gives an empty list,
+   so the markets would still contribute nothing, and they would be counted as markets
+   without a snapshot, which they are not. Drawing a replacement event would change the
+   frozen frame.
+5. **The change** (commit `ed40644`). `scripts/q1_pull.py` catches the 404 around the
+   candle and trade requests of one market and requires the new tag;
+   `scripts/q1_analyze.py` gains the one count. Checks at that commit: the dev and paper
+   pulls, re-run from the cache, write the same 26 and 42 per-market files byte for byte; the
+   dev and paper analyses, re-run, give every number of the committed `dev.json` and
+   `paper.json`, with the new count at 0 (the committed files are left as they are). Tests
+   cover a 404 on either endpoint, six other status codes that must still stop the pull, a
+   market with no trades and no 404, and the count.
+6. **Third pin.** Both scripts are among the files the verifier read before the pins, so the
+   verifier reads this change and this addendum before a new tag. The held-out run continues
+   under a new tag, `q1-heldout-pin-3`; the pull refuses the held-out window unless the
+   checked-out commit carries it. The earlier tags stay on `0a2eba4` and `640175d` and
+   are not moved. The same command resumes from the same cache: responses already fetched are
+   replayed, the 52 chunks are written again by the new code, and the remaining markets are
+   fetched. Addendum (5)'s two commands and its once-only rule stand, with the new tag in
+   place of the second: the analysis runs once, after the pull completes. The approved stop
+   at 600 MB counts every attempt together; the running total is at most 362.9 MB.
+7. **What does not change.** Claims, bands, windows, exclusions, the frames and every scoring
+   rule are as pinned; the only code changes are those of item 5. The new tag's commit is
+   recorded in a following addendum.
