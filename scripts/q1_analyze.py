@@ -56,6 +56,7 @@ def counts(markets: pd.DataFrame, positions: pd.DataFrame) -> dict[str, Any]:
         "markets_in_frame_pulled": len(m),
         "dropped_not_settled_yes_no": int((m["drop_reason"] == "not_settled_yes_no").sum()),
         "dropped_fee_type": int(m["drop_reason"].str.startswith("fee_type").sum()),
+        "dropped_api_404": int(m["drop_reason"].str.startswith("api_404").sum()),
         "dropped_no_two_sided_candle": int((kept & settled.spread.isna()).sum()),
         "dropped_spread_over_20c": int((kept & (settled.spread > MAX_SPREAD + 1e-9)).sum()),
         "markets_with_no_snapshot": int((kept & (settled.n_snapshots == 0)).sum()),

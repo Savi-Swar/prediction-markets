@@ -7,7 +7,11 @@ Chunks are written as they finish, so an interrupted run keeps its work; every r
 cached, so a re-run replays finished markets without network traffic.
 
 The held-out window may only be pulled on the pinned commit (prereg §2 one-shot rule); the
-script refuses unless HEAD carries the tag q1-heldout-pin-2.
+script refuses unless HEAD carries the tag q1-heldout-pin-3.
+
+A market for which Kalshi answers HTTP 404 on its candlesticks or trades is dropped with the
+reason `api_404:<endpoint>` and counted (prereg Q1 addendum 8); any other HTTP error stops the
+pull.
 """
 
 from __future__ import annotations
@@ -20,6 +24,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
+import httpx
 import pandas as pd
 
 from prediction_markets import flb, q1
@@ -79,9 +84,17 @@ def one_market(
         )
         return body.get("candlesticks") or []
 
-    rec["spread"] = q1.spread_before_close(candles, open_, close)
-    paged = q1.PagedTrades(lambda ts, lim: k.trades_before(t, ts, limit=lim), close)
-    snaps = flb.snapshots(t, close, open_, paged)
+    try:
+        rec["spread"] = q1.spread_before_close(candles, open_, close)
+        paged = q1.PagedTrades(lambda ts, lim: k.trades_before(t, ts, limit=lim), close)
+        snaps = flb.snapshots(t, close, open_, paged)
+    except httpx.HTTPStatusError as e:
+        if e.response.status_code != 404:
+            raise
+        # Listed, but Kalshi does not serve its candles or trades: dropped and counted (addendum 8).
+        endpoint = "candlesticks" if e.request.url.path.endswith("/candlesticks") else "trades"
+        rec["drop_reason"] = f"api_404:{endpoint}"
+        return rec, []
     rec["trade_requests"] = paged.calls
     rec["n_snapshots"] = len(snaps)
     try:
@@ -99,8 +112,8 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--limit", type=int, default=0, help="first N markets only (dry run)")
     args = ap.parse_args()
-    if args.window == "heldout" and "q1-heldout-pin-2" not in head_tags():
-        raise SystemExit("held-out pull refused: HEAD is not tagged q1-heldout-pin-2 (prereg §2, addendum 6)")
+    if args.window == "heldout" and "q1-heldout-pin-3" not in head_tags():
+        raise SystemExit("held-out pull refused: HEAD is not tagged q1-heldout-pin-3 (prereg §2, addendum 8)")
 
     frame = json.loads(Path(f"results/q1/frame_{args.window}.json").read_text())
     tickers = [t for e in frame["events"] for t in e["tickers"]]
