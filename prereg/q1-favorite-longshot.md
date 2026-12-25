@@ -488,3 +488,32 @@ verifier read addendum (8) and asked for the items below.
      `ed40644`.
 5. **The tag.** `q1-heldout-pin-3` goes on the commit that holds this addendum, after the
    verifier has read it. Its commit is recorded in a following addendum.
+
+## Addendum 2026-12-25 (10): the third pin and the completed held-out run
+
+Written at about 02:49Z on 2026-12-25, after the held-out pull and the one analysis run
+completed. The result is in `results/q1/heldout.json` and has now been read.
+
+1. **The third pin.** The tag `q1-heldout-pin-3` is on commit
+   `6d0556bc190cb7aead9ec5bf5ea06ce04628d3f3`, pushed at 02:18Z on 2026-12-25 after the
+   verifier had read addenda (8) and (9), the change and the tests. That commit holds addenda
+   (1) to (9).
+2. **The pull.** Attempt 4, the same command, was queued at 02:18:51Z from a clean checkout of
+   the tag and ended at 02:44:32Z with exit 0: 30,004 of 30,004 frame markets, 48.8 MB
+   downloaded. No lock stop and no other error. With the 354.9 MB attempt 2 logged, the pull
+   downloaded 403.7 MB by its own progress lines; with the allowances of addendum (9), item
+   4, the upper figure is 419.7 MB, under the approved stop at 600 MB.
+3. **Markets dropped by the 404 rule: 16**, under the bound of 300 (addendum 9, item 2). The
+   count was read from the drop-reason column and written to the run log before the
+   analysis started. All 16 are the markets of the event `KXMLBMENTION-25OCT25`, each with
+   the reason `api_404:trades`; their tickers end in BASE, CHAL, DIVE, DOUB, ERRO, EXTR,
+   GRAN, INTE, JAPA, MVP, PITC, STEA, TRIP, WALK, WHAT and WILD. No market was dropped for a
+   404 on candlesticks.
+4. **The analysis** ran once: queued at 02:44:34Z, exit 0 at 02:48:47Z, 2,000 resamples. The
+   result file records commit `6d0556b`, a clean tree and the tag `q1-heldout-pin-3`; its
+   sha256 is `472a7194916394e48e48f8e3c4588d987bc54d4580de49a088c37c366ee64c65`. It is the
+   result of the first pull that completed under the third pin (addendum 9, item 3).
+5. **How it is reported** (addendum 9, item 1). First, the run from `q1-heldout-pin-2`: not
+   completed, no result. Beside it, this result, from a commit changed after the pin, labelled
+   post hoc. No claim was undetermined, so the reading of addendum (4) for an undetermined
+   claim was not needed.
