@@ -7,7 +7,8 @@ repos:
       - id: check-yaml
       - id: check-json
       - id: check-added-large-files
-        args: ["--maxkb=1000"]
+        # 3 MB: the Q1 held-out frame lists 30,004 tickers (2.1 MB). Raw data stays out via .gitignore.
+        args: ["--maxkb=3000"]
       - id: detect-private-key
   - repo: local
     hooks:

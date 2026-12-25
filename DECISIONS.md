@@ -59,6 +59,21 @@ means a fixed number we chose.
 - **Why:** per-market API pulls give exactly the trades the design needs at a small fraction
   of the bytes.
 - Savi: ______
+- **2026-12-24, download overrun and approval.** The Q1 universe probe
+  (`scripts/feasibility_kalshi.py`) ran past its own 900 MB stop. The stop sat in a loop that
+  one slow series blocked, and the run downloaded an estimated 2.5–3.8 GB of Kalshi
+  `/historical/markets` pages before it was stopped by hand; 2.36 GB of that was 10 combo
+  series (`KXMVE*`) whose markets the probe drops. The study total is therefore well above the
+  ~1 GB planned here. Control asked Savi: "Do you OK both: the Nasdaq day on the runners, and
+  up to 400 MB more of Kalshi listings?" Savi replied: "ya both downloads are good". The fixed
+  probe (cap enforced in the client before every fetch, combo series skipped) reruns with a
+  hard stop at 400 MB; anything more needs a new OK.
+- **2026-12-24, what that used, and the Q1 trade pulls.** The listing re-run downloaded
+  201.8 MB. The Q1 trade and candle pulls for the paper and dev windows then downloaded 67.3 MB
+  and 78.3 MB; they were not named in the OK above, and each is far under the 1 GB line.
+- **2026-12-24 (~21:10Z), held-out pull approved.** Asked through Control for about 390 MB of
+  trades and candles for the 30,004 held-out markets, with a hard stop at 600 MB. Savi
+  replied: "ya ok the kalshi download". The pull's stop is 600 MB, enforced before every fetch.
 
 ---
 
@@ -158,6 +173,27 @@ means a fixed number we chose.
   against the paper's numbers.
 - **Why:** the paper publishes point values but no CIs for the averages, so we test against
   its points and say so.
+- Savi: ______
+
+### D-Q1-9 A listed market whose trades Kalshi does not serve (added 2026-12-25, mid-pull)
+
+- **Default:** a market for which Kalshi answers HTTP 404 on its candlesticks or trades is
+  dropped whole and counted (`dropped_api_404`); the claims are scored on the markets that
+  remain. Found when the held-out pull stopped at the 26,241st of 30,004 markets: all 16
+  markets of one event answer 404 on `/historical/trades`. Chosen before any held-out value
+  was read (prereg Q1 addendum 8).
+- **Alternatives:** read those markets from the live trades endpoint (it answers with an empty
+  list, so they would wrongly count as markets without a trade); draw a replacement event
+  (changes the frozen frame); stop and report Q1 as not runnable.
+- **Why:** the drop is blind to outcomes, keeps the frame, and is visible in the counts.
+- **How the result is labelled (default):** the pre-registration's section 2 says a fix after
+  the pin is reported beside the pinned result and labelled post hoc. The run from the second
+  pin is reported first, as not completed; the result from the third pin is reported beside it
+  with that label, and the write-up says the change came before any held-out value was read
+  (addendum 9). Alternative: report it without the label, which departs from the frozen text.
+- **Stop bound (default):** if more than 300 of the 30,004 frame markets (1%) end with a 404,
+  the analysis is not run and this decision comes back to the owner. Set before the pull
+  resumed, with 16 known.
 - Savi: ______
 
 ---

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Any
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -226,3 +228,75 @@ def test_paged_trades_gives_same_snapshots_as_per_mark_calls() -> None:
         if page == 1000 and n_trades == 50:
             assert paged.calls == 1  # whole history in one page
     q1.PagedTrades.PAGE = 1000
+
+
+def test_final_spread_ignores_a_candle_that_ends_after_close() -> None:
+    """Prereg section 3: the last 60-minute candle with both sides *before* close_time."""
+    close = 100_000.0
+    cs = [
+        candle(close - 3600, "0.40", "0.45"),
+        candle(close + 1800, "0.10", "0.60"),  # its hour runs past the close: not counted
+    ]
+    assert q1.final_spread(cs, close) == pytest.approx(0.05)
+    assert q1.final_spread([candle(close + 1, "0.40", "0.45")], close) is None
+    # a candle ending exactly at close lies wholly before it and counts
+    assert q1.final_spread([candle(close, "0.40", "0.47")], close) == pytest.approx(0.07)
+
+
+def test_current_regime_keeps_a_zero_fee_multiplier() -> None:
+    assert q1.current_regime({"fee_type": "quadratic", "fee_multiplier": 0}) == q1.FeeRegime("quadratic", 0.0)
+    assert q1.current_regime({"fee_type": "quadratic", "fee_multiplier": 0.5}) == q1.FeeRegime(
+        "quadratic", 0.5
+    )
+    assert q1.current_regime({}) == q1.FeeRegime("quadratic", 1.0)
+    assert q1.current_regime({"fee_type": None, "fee_multiplier": None}) == q1.FeeRegime("quadratic", 1.0)
+
+
+def _spread_fetch(by_end: dict[float, tuple[str, str]], calls: list[tuple[float, float]]) -> Any:
+    """Candle source for spread_before_close: returns the candles ending in [start, end]."""
+
+    def fetch(start: float, end: float) -> list[dict[str, object]]:
+        calls.append((start, end))
+        return [candle(ts, b, a) for ts, (b, a) in by_end.items() if start <= ts <= end]
+
+    return fetch
+
+
+def test_spread_search_uses_the_last_ten_days_when_they_hold_a_quote() -> None:
+    close = 400 * q1.DAY
+    calls: list[tuple[float, float]] = []
+    fetch = _spread_fetch({close - 3600: ("0.40", "0.45"), close - 50 * q1.DAY: ("0.10", "0.90")}, calls)
+    assert q1.spread_before_close(fetch, 0.0, close) == pytest.approx(0.05)
+    assert calls == [(close - 10 * q1.DAY, close + 3600)]  # no older request
+
+
+def test_spread_search_goes_back_to_open_time_for_an_older_quote() -> None:
+    """Prereg section 3 sets no time limit: the last two-sided candle before close, however old."""
+    close = 400 * q1.DAY
+    calls: list[tuple[float, float]] = []
+    quotes = {
+        close - 3600: ("0.0000", "1.0000"),  # last ten days: reset quote, not two-sided
+        close - 250 * q1.DAY: ("0.30", "0.42"),  # in the second older block
+        close - 300 * q1.DAY: ("0.10", "0.90"),  # older still: not the last one
+    }
+    assert q1.spread_before_close(_spread_fetch(quotes, calls), 0.0, close) == pytest.approx(0.12)
+    assert calls == [
+        (close - 10 * q1.DAY, close + 3600),
+        (close - 200 * q1.DAY, close - 10 * q1.DAY),
+        (close - 390 * q1.DAY, close - 200 * q1.DAY),
+    ]
+
+
+def test_spread_search_stops_at_open_time_and_fails_with_no_quote() -> None:
+    close, open_ = 400 * q1.DAY, 150 * q1.DAY
+    calls: list[tuple[float, float]] = []
+    assert q1.spread_before_close(_spread_fetch({}, calls), open_, close) is None
+    assert calls == [
+        (close - 10 * q1.DAY, close + 3600),
+        (close - 200 * q1.DAY, close - 10 * q1.DAY),
+        (open_, close - 200 * q1.DAY),
+    ]
+    # a market open under ten days is covered by the first request alone
+    calls.clear()
+    assert q1.spread_before_close(_spread_fetch({}, calls), close - 3 * q1.DAY, close) is None
+    assert calls == [(close - 10 * q1.DAY, close + 3600)]

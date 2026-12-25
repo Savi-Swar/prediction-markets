@@ -7,7 +7,11 @@ Chunks are written as they finish, so an interrupted run keeps its work; every r
 cached, so a re-run replays finished markets without network traffic.
 
 The held-out window may only be pulled on the pinned commit (prereg §2 one-shot rule); the
-script refuses unless HEAD carries the tag q1-heldout-pin.
+script refuses unless HEAD carries the tag q1-heldout-pin-3.
+
+A market for which Kalshi answers HTTP 404 on its candlesticks or trades is dropped with the
+reason `api_404:<endpoint>` and counted (prereg Q1 addendum 8); any other HTTP error stops the
+pull.
 """
 
 from __future__ import annotations
@@ -20,13 +24,14 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
+import httpx
 import pandas as pd
 
 from prediction_markets import flb, q1
 from prediction_markets.http import CachedClient
-from prediction_markets.kalshi import BASE, Kalshi, parse_ts
+from prediction_markets.kalshi import BASE, Kalshi, parse_ts, path_ticker
 
-NET_CAP = 900e6
+NET_CAP = 600e6  # the held-out pull is estimated at about 390 MB (13 KB per market on dev)
 CHUNK = 500
 
 
@@ -35,13 +40,18 @@ def head_tags() -> list[str]:
     return r.stdout.split()
 
 
-def market_index(k: Kalshi, series: set[str]) -> dict[str, dict[str, Any]]:
-    """Full market objects for the frame's series (replayed from the listing cache)."""
+def market_index(k: Kalshi, series: set[str], wanted: set[str]) -> dict[str, dict[str, Any]]:
+    """Full market objects for the frame's tickers (replayed from the listing cache).
+
+    Only `wanted` tickers are kept: the frame's series list millions of other markets, and
+    holding them all took over 11 GB for the held-out frame.
+    """
     out: dict[str, dict[str, Any]] = {}
     for s in sorted(series):
         for m in k.iter_markets(historical=True, series_ticker=s):
-            m["series_ticker"] = s
-            out[m["ticker"]] = m
+            if m["ticker"] in wanted:
+                m["series_ticker"] = s
+                out[m["ticker"]] = m
     return out
 
 
@@ -66,16 +76,25 @@ def one_market(
     if m.get("result") not in ("yes", "no"):
         rec["drop_reason"] = "not_settled_yes_no"
         return rec, []
-    candles = (
-        k.c.get(
-            f"historical/markets/{t}/candlesticks",
-            {"start_ts": int(close - 10 * q1.DAY), "end_ts": int(close + 3600), "period_interval": 60},
-        ).get("candlesticks")
-        or []
-    )
-    rec["spread"] = q1.final_spread(candles, close)
-    paged = q1.PagedTrades(lambda ts, lim: k.trades_before(t, ts, limit=lim), close)
-    snaps = flb.snapshots(t, close, open_, paged)
+
+    def candles(start: float, end: float) -> list[dict[str, Any]]:
+        body = k.c.get(
+            f"historical/markets/{path_ticker(t)}/candlesticks",
+            {"start_ts": int(start), "end_ts": int(end), "period_interval": 60},
+        )
+        return body.get("candlesticks") or []
+
+    try:
+        rec["spread"] = q1.spread_before_close(candles, open_, close)
+        paged = q1.PagedTrades(lambda ts, lim: k.trades_before(t, ts, limit=lim), close)
+        snaps = flb.snapshots(t, close, open_, paged)
+    except httpx.HTTPStatusError as e:
+        if e.response.status_code != 404:
+            raise
+        # Listed, but Kalshi does not serve its candles or trades: dropped and counted (addendum 8).
+        endpoint = "candlesticks" if e.request.url.path.endswith("/candlesticks") else "trades"
+        rec["drop_reason"] = f"api_404:{endpoint}"
+        return rec, []
     rec["trade_requests"] = paged.calls
     rec["n_snapshots"] = len(snaps)
     try:
@@ -93,21 +112,19 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--limit", type=int, default=0, help="first N markets only (dry run)")
     args = ap.parse_args()
-    if args.window == "heldout" and "q1-heldout-pin" not in head_tags():
-        raise SystemExit("held-out pull refused: HEAD is not tagged q1-heldout-pin (prereg §2)")
+    if args.window == "heldout" and "q1-heldout-pin-3" not in head_tags():
+        raise SystemExit("held-out pull refused: HEAD is not tagged q1-heldout-pin-3 (prereg §2, addendum 8)")
 
     frame = json.loads(Path(f"results/q1/frame_{args.window}.json").read_text())
     tickers = [t for e in frame["events"] for t in e["tickers"]]
     if args.limit:
         tickers = tickers[: args.limit]
-    k = Kalshi(CachedClient(BASE, rate=args.rate))
+    # The client also enforces the cap before every fetch, in every worker thread.
+    k = Kalshi(CachedClient(BASE, rate=args.rate, max_network_bytes=NET_CAP))
     series_meta = {s["ticker"]: s for s in k.series_list()}
-    current = {
-        s: q1.FeeRegime(v.get("fee_type") or "quadratic", float(v.get("fee_multiplier") or 1))
-        for s, v in series_meta.items()
-    }
+    current = {s: q1.current_regime(v) for s, v in series_meta.items()}
     feebook = q1.FeeBook(k.fee_changes(), current, paper_model=args.window == "paper")
-    idx = market_index(k, {e["series_ticker"] for e in frame["events"]})
+    idx = market_index(k, {e["series_ticker"] for e in frame["events"]}, set(tickers))
     missing = [t for t in tickers if t not in idx]
     out = Path(f"data/q1/{args.window}")
     out.mkdir(parents=True, exist_ok=True)
@@ -136,7 +153,7 @@ def main() -> None:
                 flush=True,
             )
             if st.network_bytes > NET_CAP:
-                raise SystemExit("network download passed 900 MB: stop and ask before going further")
+                raise SystemExit("network download passed 600 MB: stop and ask before going further")
     (out / "pull_meta.json").write_text(
         json.dumps(
             {

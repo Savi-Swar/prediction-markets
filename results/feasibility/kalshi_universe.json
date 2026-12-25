@@ -1,0 +1,115 @@
+{
+  "generated_at": "2026-12-24T18:05:17Z",
+  "historical_cutoff": {
+    "market_positions_last_updated_ts": "2026-11-08T00:00:00Z",
+    "market_settled_ts": "2026-11-08T00:00:00Z",
+    "orders_updated_ts": "2026-12-10T00:00:00Z",
+    "trades_created_ts": "2026-11-08T00:00:00Z"
+  },
+  "n_series_all": 18345,
+  "series_by_frequency": {
+    "custom": 6889,
+    "weekly": 398,
+    "one_off": 7555,
+    "monthly": 687,
+    "daily": 486,
+    "annual": 1835,
+    "quarterly": 324,
+    "hourly": 117,
+    "fifteen_min": 54
+  },
+  "n_series_listed": 18156,
+  "n_combo_series_skipped": 18,
+  "n_markets_historical_non_combo": 3742997,
+  "market_type_counts": {
+    "binary": 3742997
+  },
+  "network_mb": 201.8,
+  "requests": 21085,
+  "elapsed_s": 5560.6,
+  "note": "structural fields only; no result or price field was read",
+  "windows": {
+    "paper_2021_to_2025-04": {
+      "closed_in_window": 155395,
+      "binary": 155395,
+      "open_ge_24h": 116442,
+      "and_volume_ge_1000": 39794,
+      "events": 11012,
+      "series": 1537,
+      "by_category": {
+        "Climate and Weather": 15039,
+        "Financials": 9793,
+        "Entertainment": 4133,
+        "Economics": 3230,
+        "Politics": 2808,
+        "Sports": 1747,
+        "Elections": 748,
+        "Mentions": 593,
+        "Health": 512,
+        "Commodities": 340,
+        "Science and Technology": 261,
+        "Crypto": 238,
+        "World": 203,
+        "Transportation": 126,
+        "Companies": 23
+      },
+      "total_volume_contracts_all_markets": 3061082385.0
+    },
+    "dev_2025-05_to_2025-08": {
+      "closed_in_window": 66691,
+      "binary": 66691,
+      "open_ge_24h": 55588,
+      "and_volume_ge_1000": 16070,
+      "events": 4490,
+      "series": 899,
+      "by_category": {
+        "Sports": 6705,
+        "Climate and Weather": 4346,
+        "Entertainment": 1756,
+        "Mentions": 1380,
+        "Politics": 618,
+        "Economics": 441,
+        "Elections": 329,
+        "Financials": 232,
+        "Science and Technology": 105,
+        "Crypto": 67,
+        "World": 58,
+        "Companies": 16,
+        "Social": 8,
+        "Transportation": 6,
+        "Health": 2,
+        "Commodities": 1
+      },
+      "total_volume_contracts_all_markets": 2709809665.0
+    },
+    "heldout_2025-09_to_2026-10": {
+      "closed_in_window": 3359524,
+      "binary": 3359524,
+      "open_ge_24h": 1705744,
+      "and_volume_ge_1000": 1002324,
+      "events": 242396,
+      "series": 7129,
+      "by_category": {
+        "Sports": 822868,
+        "Climate and Weather": 59585,
+        "Mentions": 40258,
+        "Entertainment": 25528,
+        "Commodities": 15226,
+        "Financials": 10225,
+        "Economics": 7857,
+        "Elections": 7179,
+        "Politics": 7150,
+        "Science and Technology": 4310,
+        "Crypto": 1881,
+        "Companies": 89,
+        "World": 84,
+        "Health": 40,
+        "Social": 39,
+        "Transportation": 3,
+        "Education": 1,
+        "Culture": 1
+      },
+      "total_volume_contracts_all_markets": 147990354420.22998
+    }
+  }
+}

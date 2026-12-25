@@ -18,13 +18,17 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 
 import httpx
 
 DEFAULT_CACHE = Path(os.environ.get("PM_CACHE_DIR", "data/cache"))
 USER_AGENT = "prediction-markets-research/0.1 (academic, read-only)"
 MAX_RETRIES = 20
+
+
+class DownloadCapExceeded(RuntimeError):
+    """Raised before a network fetch once the client has downloaded its byte cap."""
 
 
 @dataclass
@@ -92,7 +96,8 @@ def cache_key(url: str) -> str:
 
 
 def build_url(base: str, path: str, params: dict[str, Any] | None = None) -> str:
-    url = base.rstrip("/") + "/" + path.lstrip("/")
+    # Escape each path segment: Kalshi tickers can hold "%", ",", "&", "(" and ">".
+    url = base.rstrip("/") + "/" + quote(path.lstrip("/"), safe="/")
     if params:
         clean = {k: v for k, v in sorted(params.items()) if v is not None and v != ""}
         if clean:
@@ -109,8 +114,12 @@ class CachedClient:
         cache_dir: Path = DEFAULT_CACHE,
         offline: bool = False,
         timeout: float = 30.0,
+        max_network_bytes: float | None = None,
     ) -> None:
         self.base = base
+        # Checked before every network fetch, in whichever thread makes it, so a stalled
+        # caller cannot let other workers run past it (overshoot <= one page per worker).
+        self.max_network_bytes = max_network_bytes
         self.cache_dir = cache_dir
         self.offline = offline
         self.limiter = RateLimiter(rate)
@@ -135,9 +144,17 @@ class CachedClient:
             return payload["body"]
         if self.offline:
             raise FileNotFoundError(f"offline and not cached: {url}")
+        if self.max_network_bytes is not None:
+            with self.stats.lock:
+                done = self.stats.network_bytes
+            if done >= self.max_network_bytes:
+                raise DownloadCapExceeded(
+                    f"downloaded {done / 1e6:.1f} MB, cap {self.max_network_bytes / 1e6:.0f} MB: stop and ask"
+                )
         body, nbytes, retries = self._fetch(url)
         p.parent.mkdir(parents=True, exist_ok=True)
-        tmp = p.with_suffix(".tmp")
+        # One temp file per write: two threads fetching the same uncached URL must not share it.
+        tmp = p.with_name(f"{p.name}.{os.getpid()}.{threading.get_ident()}.tmp")
         with gzip.open(tmp, "wt") as f:
             json.dump({"url": url, "fetched_at": time.time(), "body": body}, f)
         tmp.replace(p)
