@@ -19,8 +19,8 @@ Weighted by dollars the gap is not distinguishable from zero (−1.49 points, CI
 average on the paper's own window (−4.00% against −9.64%), and the held-out run was completed
 from a commit changed after its pin, so it is labelled post hoc. **(2) News absorption.**
 The market for the next FOMC decision moves by a median 1.23 basis points of expected rate
-change at a CPI, jobs or FOMC release, against 0.09 at placebo times; half of the move is in
-within 2 minutes and 90% within 11. **(3) Cross-venue band.** Matched Kalshi and Polymarket
+change at a CPI, jobs or FOMC release, against 0.09 at placebo times; across releases the
+median time to half of the move is 2 minutes, and to 90% of it 11. **(3) Cross-venue band.** Matched Kalshi and Polymarket
 contracts sit a median 0.5c to 0.7c apart, and all 738 held-out pairs settled the same way.
 Game markets leave the measured cost band in 0.17% of matched minutes. FOMC buckets leave it
 in 20.2% (CI 8.2% to 33.5%) against a pre-registered 2%, almost all in near-certain buckets
@@ -110,8 +110,8 @@ The taker mean is −42.03% (95% CI −44.06 to −40.02) and the maker mean −
 | 90–99c | 9,164 | +0.55% | 22,339 | +1.35% |
 
 Takers buy the cheap side far more often than the dear side (22,339 positions at 1–10c against
-9,164 at 90–99c) and lose most of the stake there. Makers earn 1% to 13% everywhere except on
-the cheap side, where the 9,164 positions they hold lose 63.09%. Read against the frozen
+9,164 at 90–99c) and lose most of the stake there. Makers earn 1.35% to 13.07% everywhere
+except on the cheap side, where the 9,164 positions they hold lose 63.09%. Read against the frozen
 meanings: C1–C3 supported says the paper's pattern is present out of sample; C4 out says it is
 not smaller by the gap, which at 33.67 pp is above both the paper's 21.82 pp and this
 pipeline's 25.21 pp on the paper's window. The slope ψ moved the other way, to about half the
@@ -154,8 +154,9 @@ the C0 runs needs saying plainly: the spread filter first read only the last ten
 of candles, where the frozen text sets no limit. The fix came after two failed C0 runs, from
 writing tests against the text, and it moved both means toward the paper's. By the
 verifier's count it adds 229 dev and 494 paper-window markets, and 241 dev and 512
-paper-window spreads then come from a candle older than ten days (the oldest 212 and 369
-days). The development window, seen before the pin, gave a gap of 45.04 pp.
+paper-window spreads then come from a candle older than ten days (the oldest 211.6 and 369.2
+days). On the held-out window, again by the verifier's count, 347 spreads come from a candle
+older than ten days, the oldest 289.0 days. The development window, seen before the pin, gave a gap of 45.04 pp.
 
 **How the run went.** The first start, from the first pin, was stopped by hand after
 under five minutes while it built an index in memory, before any request; the index was fixed and the

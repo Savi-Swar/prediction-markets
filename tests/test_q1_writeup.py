@@ -138,3 +138,142 @@ def test_the_c0_and_trend_sentences_match_their_files() -> None:
     assert math.exp(vt["ln_volume_by_month"][-1] - vt["ln_volume_by_month"][0]) > 6  # "more than six times"
     sports = P["n_markets"] - RES["variants"]["exclude_sports"]["n_markets"]
     assert f"{sports:,}" in README and f"{sports:,}" in PAPER
+
+
+# ---------------------------------------------------------------- cells a reader takes away
+
+DIAG = json.loads((ROOT / "results/q1/paper_c0_diagnostics.json").read_text())
+DEV = json.loads((ROOT / "results/q1/dev.json").read_text())
+FRAME = json.loads((ROOT / "results/q1/frame_heldout.json").read_text())
+PREREG = (ROOT / "prereg/q1-favorite-longshot.md").read_text()
+
+
+def claim_rows(text: str, start: str, end: str) -> dict[str, list[str]]:
+    """Claim id -> cells of its table row, within one section of a document."""
+    section = text[text.index(start) : text.index(end)]
+    rows = [line for line in section.splitlines() if line.startswith("| C")]
+    return {r.split()[1]: [c.strip() for c in r.strip("|").split("|")] for r in rows}
+
+
+def expected_cells() -> dict[str, list[str]]:
+    """Per claim: the strings its result cell must carry, then its verdict."""
+    s, v = RES["scoring"], RES["variants"]
+    assert v  # the variants are pinned by the table test
+    holm = f"{s['holm']['C1']['p_holm']:.4f}"
+    psi = f"{s['C3']['psi']:.4f}"
+    return {
+        "C1": [num(s["C1"]["gap_pp"]), ci(P["gap_pp"]), holm, s["C1"]["verdict"]],
+        "C2": [
+            pct(s["C2"]["mean"]),
+            ci(P["taker_1_10c_mean"], 100),
+            f"{s['C2']['n_events']:,} events",
+            holm,
+            s["C2"]["verdict"],
+        ],
+        "C3": [psi, f"SE {P['mz']['se']['psi']:.4f}", holm, s["C3"]["verdict"]],
+        "C4": [s["C4"]["verdict"]],
+        "C5": [
+            num(s["C5"]["beta"]),
+            f"{num(s['C5']['ci95'][0])} to {num(s['C5']['ci95'][1])}",
+            f"{s['C5']['n_months']} months",
+            s["C5"]["verdict"],
+        ],
+    }
+
+
+@pytest.mark.parametrize(
+    "text,start,end",
+    [(README, "### Q1:", "## How to run"), (PAPER, "## 3. Q1", "## 4. Q2")],
+    ids=["README.md", "docs/paper.md"],
+)
+def test_each_claim_row_carries_its_numbers_and_its_verdict(text: str, start: str, end: str) -> None:
+    rows = claim_rows(text, start, end)
+    for claim, want in expected_cells().items():
+        cells = rows[claim]
+        assert cells[-1].strip("*") == want[-1], f"{claim} verdict cell"
+        for piece in want[:-1]:
+            assert piece in cells[-2], f"{claim} result cell lacks {piece}"
+    psi, gap = RES["scoring"]["C4"]["psi"], RES["scoring"]["C4"]["gap_pp"]
+    assert 0.005 <= psi <= 0.030 and gap > 20  # "ψ in; the gap above its band"
+    assert "above" in rows["C4"][-2] and " in" in rows["C4"][-2]
+
+
+def test_the_readme_c0_row_says_failed_with_the_paper_window_numbers() -> None:
+    row = claim_rows(README, "### Q1:", "## How to run")["C0"]
+    c0 = PAPER_WINDOW["scoring"]["C0"]
+    assert c0["pass"] is False and row[-1].strip("*") == "failed"
+    assert pct(c0["taker"]) in row[-2] and pct(c0["maker"]) in row[-2]
+    assert f"{DIAG['c0']['maker_off_pp']:.2f} pp off" in row[-2]
+    assert abs(DIAG["c0"]["maker_off_pp"]) > DIAG["c0"]["tolerance_pp"] > abs(DIAG["c0"]["taker_off_pp"])
+
+
+def test_the_abstract_is_the_result_files() -> None:
+    abstract = " ".join(PAPER[PAPER.index("## Abstract") : PAPER.index("## 1. Introduction")].split())
+    dw = RES["variants"]["dollar_weighted"]["gap_pp"]
+    for piece in (
+        f"{P['n_markets']:,} Kalshi markets",
+        f"takers lost {pct(-P['taker_mean']['point'])}",
+        f"makers {pct(-P['maker_mean']['point'])}",
+        f"{num(P['gap_pp']['point'])} percentage points (95% CI {ci(P['gap_pp'])})",
+        f"lost {pct(-P['taker_1_10c_mean']['point'])}",
+        f"({num(dw['point'])} points, CI {ci(dw)})",
+        f"({pct(PAPER_WINDOW['primary']['maker_mean']['point'])} against −9.64%)",
+        "labelled post hoc",
+    ):
+        assert piece in abstract, piece
+
+
+def test_other_figures_in_the_prose_are_the_result_files() -> None:
+    readme, paper = " ".join(README.split()), " ".join(PAPER.split())
+    rows = {(r["role"], r["bin"]): r for r in P["by_price_range"]}
+    maker_cheap = pct(-rows[("maker", 0)]["mean"])
+    maker_rest = [rows[("maker", i)]["mean"] for i in range(1, 10)]
+    span = f"{pct(min(maker_rest))} to {pct(max(maker_rest))}"
+    dw = RES["variants"]["dollar_weighted"]
+    gaps = [v["gap_pp"]["point"] for k, v in RES["variants"].items() if k != "dollar_weighted"]
+    sports = RES["variants"]["exclude_sports"]
+    n404 = RES["counts"]["dropped_api_404"]
+    n_frame = sum(len(e["tickers"]) for e in FRAME["events"])
+    assert n_frame == RES["counts"]["markets_in_frame_pulled"]
+    for text in (readme, paper):
+        assert f"{len(FRAME['events']):,}" in text
+        assert f"lose {maker_cheap}" in text
+        assert span.replace(" to ", " and ") in text or span in text
+        assert f"{rows[('taker', 0)]['n']:,}" in text
+    for piece in (
+        f"takers {pct(dw['taker_mean']['point'], True)}, makers {pct(dw['maker_mean']['point'], True)}",
+        f"gap {num(dw['gap_pp']['point'])} pp (95% CI {ci(dw['gap_pp'])})",
+        f"{rows[('taker', 0)]['n']:,} of the {P['n_positions'] // 2:,} taker positions",
+        f"between {num(min(gaps))} and {num(max(gaps))} pp",
+        f"{num(sports['gap_pp']['point'])} pp (95% CI {ci(sports['gap_pp'])}) on {sports['n_markets']:,} markets",
+        f"and {n404} that Kalshi lists",
+        f"all {n404} markets of one event",
+    ):
+        assert piece in readme, piece
+    day0 = RES["variants"]["day0_only"]["volume_trend"]["ci95"]
+    maker_19 = next(r for r in DIAG["by_price_range"] if r["role"] == "maker" and r["range"] == "1-10c")
+    for piece in (
+        f"p {P['gap_pp']['p_one_sided']:.4f}, Holm",
+        f"p {P['psi_p_one_sided']:.4f}, Holm",
+        f"{P['mz']['n_clusters']:,} clusters",
+        f"takers are at {pct(dw['taker_mean']['point'], True)} (95% CI {ci(dw['taker_mean'], 100)})",
+        f"makers at {pct(dw['maker_mean']['point'], True)} ({ci(dw['maker_mean'], 100)})",
+        f"({num(day0[0])} to {num(day0[1])})",
+        f"average {minus(f'{maker_19["mean"] * 100:.1f}')}% here",
+        f"about {round(DIAG['sample']['markets_analysed_scaled_to_window'], -1):,.0f} markets "
+        f"against {DIAG['sample']['bdw']['yes_contracts']:,}",
+        f"{DIAG['sample']['markets_analysed']:,} markets in {DIAG['sample']['events_analysed']:,} events",
+        f"{DIAG['c0']['maker_off_pp']:.2f} pp off",
+        f"gave a gap of {num(DEV['primary']['gap_pp']['point'])} pp",
+        f"{n404} of {n_frame:,} markets are removed",
+    ):
+        assert piece in paper, piece
+
+
+def test_run_facts_in_the_prose_are_the_preregistrations() -> None:
+    prereg, paper, readme = " ".join(PREREG.split()), " ".join(PAPER.split()), " ".join(README.split())
+    assert "26,000 of the 30,004 frame markets" in prereg
+    assert "26,000 of 30,004 markets" in readme and "26,000 of the 30,004 markets" in paper
+    assert "more than 300 of the frame's 30,004 markets" in prereg
+    assert "if more than 300 markets are dropped this way" in paper
+    assert "labelled post hoc" in prereg and "labelled post hoc" in paper and "labelled post hoc" in readme

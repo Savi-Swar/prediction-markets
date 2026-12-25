@@ -136,8 +136,8 @@ After fees, takers lost 42.03% per contract on average (95% CI −44.06 to −40
 21.82 pp. The gap did not shrink: it is 33.67 pp here, against 25.21 pp from this same
 pipeline on the paper's window. The price slope ψ is about half the paper's 0.034 (this
 pipeline gives 0.0277 on the paper's window). Takers lose in every price range below 90c;
-makers lose 63.09% on the contracts they hold at 1–10c and gain between 1% and 13% in every
-range above.
+makers lose 63.09% on the contracts they hold at 1–10c and gain between 1.35% and 13.07% in
+every range above.
 
 Read with care:
 
