@@ -119,7 +119,7 @@ paper's 0.034 (this pipeline: 0.0277 on the paper's window). C5's sign is negati
 interval spans zero: the monthly gap was 20.4 pp in September 2025, 50.9 pp in February 2026
 and 20.6 pp in October 2026, while monthly volume ended more than six times where it began.
 
-**Variants** (seven pre-registered, all reported, none scored; pipeline output).
+**Variants** (seven pre-registered, all reported, none scored).
 
 | Variant | Markets | Taker mean | Maker mean | Gap, pp (95% CI) | Taker 1–10c | ψ | β |
 |---|---|---|---|---|---|---|---|
@@ -132,7 +132,9 @@ and 20.6 pp in October 2026, while monthly volume ended more than six times wher
 | Dollar-weighted | 24,416 | +0.78% | −0.71% | −1.49 (−12.05 to 5.15) | −77.29% | 0.0164 | −0.24 |
 | No spread filter | 29,681 | −41.08% | −6.21% | 34.86 (31.93 to 37.69) | −87.34% | 0.0089 | −13.83 |
 
-The dollar-weighted row changes the reading most. Weighted by the money in each sampled
+In the sub-cent row the "1–10c" column is every taker position at 10c or below: it takes in
+the 101 positions priced under 1c that the variant keeps. The dollar-weighted row changes the
+reading most. Weighted by the money in each sampled
 trade, takers are at +0.78% (95% CI −4.08 to 8.39) and makers at −0.71% (−3.68 to 1.06): the
 per-contract losses come from cheap contracts that carry little money. The fee bounds move
 the maker mean by less than half a point. Excluding sports leaves the gap where it was on
@@ -174,8 +176,18 @@ in Q3's held-out sample, so their prices and results had been read by Q3's run b
 pin; they stay in the frame. Thirty-three frame markets belong to a series whose fee
 multiplier is 0.5 today. No claim was undetermined, so the rule that an undetermined claim
 enters the Holm step with p = 1 was not needed. Returns are per contract and per sampled
-trade; nothing here is a trading result. An independent recomputation of the held-out numbers
-by the verifier is not finished at the time of writing.
+trade; nothing here is a trading result. The final spread is read from the last candle ending
+at or before the close; on the other reading, which allows a candle ending up to an hour
+later, 25 markets' spreads differ and one market enters the sample while one leaves (the
+verifier's count).
+
+**Independent check.** A second implementation, written by the verifier and scored before it
+opened the result file, rebuilt the snapshots from the raw responses (no market differs in
+trade time, price, side or count), recomputed every fee (0 of 122,550 positions, counted before the
+spread filter, differ) and drew the three frames again (identical). Its point estimates, p-values, Holm values and
+verdicts equal the file's. Its bootstrap intervals, from its own seed, differ by resampling
+noise: the gap's is 30.86 to 36.56 against 30.81 to 36.63. Six of the seven variants match in
+every field; the sub-cent variant matches apart from the row described above.
 
 ## 4. Q2: how fast Fed-path prices absorb releases
 

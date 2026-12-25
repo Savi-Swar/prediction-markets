@@ -64,8 +64,8 @@ releases count, test statistics) are listed with alternatives in [`DECISIONS.md`
 ## Results
 
 Scored on the held-out window, each from one run on a pinned commit (Q2 and Q3 share pin
-`9f6a7c9`; Q1's is described in its section). For Q2 and Q3 an independent
-reimplementation by a second session reproduces every scored number and verdict.
+`9f6a7c9`; Q1's is described in its section). An independent reimplementation by a second
+session reproduces every scored number and verdict of all three.
 
 ### Q2: news absorption (scored; all four claims supported)
 
@@ -157,8 +157,10 @@ Read with care:
   (September 2025) to 50.9 pp (February 2026) and fell back to 20.6 pp (October 2026);
   monthly volume in October 2026 was more than six times September 2025's.
 - The other variants keep the gap between 33.30 and 48.84 pp; with sports excluded it is
-  33.96 pp (95% CI 27.33 to 40.52) on 4,487 markets. Variants are pipeline output.
-- An independent recomputation of this result by a second session is not finished.
+  33.96 pp (95% CI 27.33 to 40.52) on 4,487 markets.
+- A second, independent implementation, scored before its author opened this result,
+  reproduces every point estimate, p-value and verdict from the raw responses. Its confidence
+  intervals differ by resampling noise only (gap 30.86 to 36.56 against 30.81 to 36.63).
 
 ## How to run
 
