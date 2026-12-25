@@ -188,7 +188,8 @@ trade time, price, side or count), recomputed every fee (0 of 122,550 positions,
 spread filter, differ) and drew the three frames again (identical). Its point estimates, p-values, Holm values and
 verdicts equal the file's. Its bootstrap intervals, from its own seed, differ by resampling
 noise: the gap's is 30.86 to 36.56 against 30.81 to 36.63. Six of the seven variants match in
-every field; the sub-cent variant matches apart from the row described above.
+every point estimate and count (the variants' intervals were not recomputed); the sub-cent
+variant matches apart from the column described above.
 
 ## 4. Q2: how fast Fed-path prices absorb releases
 
