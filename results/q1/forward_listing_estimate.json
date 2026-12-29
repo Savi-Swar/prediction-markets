@@ -1,0 +1,30 @@
+{
+  "source_listing_markets": 3742997,
+  "source_listing_mb": 201.8,
+  "bytes_per_market": 53.91,
+  "month_counts": {
+    "2026-07": 299180,
+    "2026-08": 406011,
+    "2026-09": 516178,
+    "2026-10": 600509,
+    "2026-11-01..07": 161387
+  },
+  "extra_days": 7,
+  "projections": {
+    "none": {
+      "monthly_growth": 0.0,
+      "new_markets": 2111968,
+      "listing_mb": 315.7
+    },
+    "aug_oct_average": {
+      "monthly_growth": 0.21616040645057932,
+      "new_markets": 3569440,
+      "listing_mb": 394.2
+    },
+    "pessimistic_25pct": {
+      "monthly_growth": 0.25,
+      "new_markets": 3852339,
+      "listing_mb": 409.5
+    }
+  }
+}

@@ -65,7 +65,7 @@ def test_claims_restate_the_preregistered_design() -> None:
     assert CLAIMS["variants"] == Q1_CLAIMS["variants"]  # Q1's seven variants, unchanged
     assert CLAIMS["holm_family"] == ["F1", "F2", "F3"]
     assert [c["id"] for c in CLAIMS["claims"]] == ["F1", "F2", "F3", "F4", "F5"]
-    assert sum(CLAIMS["network_caps_mb"].values()) <= 600
+    assert CLAIMS["network_caps_mb"] == {"listing": 350, "pull": 250}  # frozen; superseded by addendum 1
     assert CLAIMS["stop_bound_markets_unserved"] == 100  # 1% of the target
     assert CLAIMS["seed"] != Q1_CLAIMS["seed"]
     assert CLAIMS["cache_dir"] == "data/cache_forward"
@@ -113,8 +113,32 @@ def test_require_run_refuses_a_closed_archive_and_passes_an_open_one() -> None:
     assert k.asked == 1
 
 
+def test_caps_follow_addendum_1_and_cover_the_listing_estimate() -> None:
+    assert q1f.NETWORK_CAPS_MB == {"listing": 650.0, "pull": 250.0}
+    text = (ROOT / "prereg/q1f-forward.md").read_text()
+    addendum = text[text.index("## Addendum 1") :]
+    assert "650 MB" in addendum and "900 MB" in addendum
+    est = json.loads((ROOT / "results/q1/forward_listing_estimate.json").read_text())
+    worst = max(v["listing_mb"] for v in est["projections"].values())
+    assert q1f.NETWORK_CAPS_MB["listing"] >= 1.5 * worst
+    # the pull estimate in section 2 (13.5 KB per market, 10,000 markets) with headroom
+    assert q1f.NETWORK_CAPS_MB["pull"] >= 1.5 * 135
+
+
+def test_listing_estimate_restates_its_inputs() -> None:
+    est = json.loads((ROOT / "results/q1/forward_listing_estimate.json").read_text())
+    uni = json.loads((ROOT / "results/feasibility/kalshi_universe.json").read_text())
+    assert est["source_listing_mb"] == uni["network_mb"]
+    assert est["projections"]["none"]["listing_mb"] < est["projections"]["pessimistic_25pct"]["listing_mb"]
+    assert est["extra_days"] == 7
+
+
+def test_listing_summary_counts_the_claims_window() -> None:
+    assert q1f.listing_windows(CLAIMS) == {"forward_2026-11_to_2027-01": ("2026-11-01", "2027-02-01")}
+
+
 def test_forward_client_uses_its_own_cache_and_each_steps_cap() -> None:
-    for step, mb in (("listing", 350), ("pull", 250)):
+    for step, mb in (("listing", 650), ("pull", 250)):
         c = q1f.client(8.0, step, CLAIMS)
         assert c.cache_dir == Path("data/cache_forward")
         assert c.max_network_bytes == mb * 1e6
@@ -191,6 +215,21 @@ def test_an_undetermined_test_enters_holm_with_p_one() -> None:
     assert s["F1"]["verdict"] == "supported" and s["F3"]["verdict"] == "supported"
     s = q1f.score_forward(*result(psi=float("nan")), CLAIMS)
     assert s["F3"]["verdict"] == "undetermined" and s["holm"]["F3"]["p"] == 1.0
+
+
+def test_a_gap_that_cannot_be_computed_leaves_f1_and_f4_undetermined() -> None:
+    nan = float("nan")
+    s = q1f.score_forward(*result(gap=(nan, nan, nan), p_gap=nan), CLAIMS)
+    assert s["F1"]["verdict"] == "undetermined" and s["F4"]["verdict"] == "undetermined"
+    assert s["holm"]["F1"]["p"] == 1.0
+    assert s["F2"]["verdict"] == "supported" and s["F3"]["verdict"] == "supported"
+
+
+def test_a_dollar_weighted_gap_that_cannot_be_computed_leaves_f5_undetermined() -> None:
+    assert verdicts(dw_gap=float("nan"))["F5"] == "undetermined"
+    primary, variants = result()
+    variants["dollar_weighted"]["gap_pp"]["point"] = None
+    assert q1f.score_forward(primary, variants, CLAIMS)["F5"]["verdict"] == "undetermined"
 
 
 def test_holm_decides_the_tests() -> None:

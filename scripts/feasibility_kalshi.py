@@ -84,8 +84,7 @@ def main() -> None:
         fclaims = q1f.load_claims()
         k = Kalshi(q1f.client(args.rate, "listing", fclaims))
         q1f.require_run(k, q1f.head_tags(), time.time(), fclaims)
-        lo_f, hi_f = fclaims["window_close_time_utc"]
-        windows = {"forward_2026-11_to_2027-01": (lo_f[:10], hi_f[:10])}
+        windows = q1f.listing_windows(fclaims)
         universe_path, out_path = q1f.UNIVERSE, q1f.LISTING_SUMMARY
     else:
         k = Kalshi(CachedClient(BASE, rate=args.rate, max_network_bytes=args.max_mb * 1e6))

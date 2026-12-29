@@ -202,15 +202,19 @@ means a fixed number we chose.
   pipeline, unchanged, on markets closing 2026-11-01 to 2027-01-31, pinned now with the tag
   `q1f-pin` and run once when Kalshi's archive covers the window (about late March 2027 at
   the current lag). Claims F1–F5; Holm over F1–F3; seed 20261229; a 10,000-market frame; its
-  own cache; at most 600 MB downloaded; a market Kalshi will not serve is dropped and counted,
-  and over 100 such markets the analysis does not run.
+  own cache; at most 600 MB downloaded (raised to 900 MB, see below); a market Kalshi will not
+  serve is dropped and counted, and over 100 such markets the analysis does not run.
 - **Alternatives:** run on 2027-02-01 with live-tier code for the part of the window not yet
   archived (that code could not be tried on real data without reading window markets); a
   longer window (a later answer); no forward run (Q1 stays post hoc only).
-- **Why:** Q1's held-out result is labelled post hoc; a run from a pin set before any of its
-  data exists, with every failure rule fixed in advance, gives a result without that label.
+- **Why:** Q1's held-out result is labelled post hoc; a run from a pin set before any of the
+  window's trades, candles or results are downloaded, with every failure rule fixed in
+  advance, gives a result without that label if the pinned run completes.
 - Savi: OK, 2026-12-29 ("are you waiting on things for me. i okay everything!", relayed by
   Control in answer to the question whether to add this forward replication)
+- **Cap:** cap raised to 900 MB by Control 2026-12-29 under Savi's 16:48Z OK, after Verifier 1
+  found the listing cap too small; projection 316–410 MB listing (listing 650 MB, pull 250 MB;
+  prereg Q1-F addendum 1).
 
 ---
 

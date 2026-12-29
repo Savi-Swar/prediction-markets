@@ -6,8 +6,9 @@ Savitur Swarup. Draft, December 2026. Code, data pipeline and pre-registrations:
 > **Status.** Methods restate the frozen pre-registrations. All three questions are scored.
 > Q2 and Q3 were each scored once from a pinned commit. Q1's result comes from a commit changed
 > after its pin and is labelled post hoc, as its pre-registration requires (section 3). A
-> forward replication of Q1 (`prereg/q1f-forward.md`), pinned before any of its data exists,
-> runs once when Kalshi's archive covers November 2026 to January 2027.
+> forward replication of Q1 (`prereg/q1f-forward.md`), pinned before any of its markets'
+> trades, candles or results were downloaded, runs once when Kalshi's archive covers November
+> 2026 to January 2027.
 
 ## Abstract
 

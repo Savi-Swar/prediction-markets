@@ -187,3 +187,39 @@ Q2 and Q3's held-out windows end on 2026-11-01, so no Q2 or Q3 run read a window
 - Returns are per contract and per sampled trade; nothing here is a trading result. Kalshi does
   not publish which account traded, so makers and takers are roles in a trade.
 - Bootstrap p-values cannot go below 1/2001.
+
+## Addendum 1 (2026-12-29, before the pin): the listing cap, the title, and the undetermined paths
+
+Written after review and before the tag `q1f-pin` was set; no market data was requested for it.
+
+1. **The run-day listing was underestimated.** Section 2 estimated about 250 MB for the
+   listing. The run-day listing re-lists every series, so it holds every market of the
+   2026-12-24 listing (3,742,997 markets, 201.8 MB) plus every market closing from 2026-11-08
+   to the archive cutoff on the run day, which the gate puts at 2027-02-15 or later. Kalshi's
+   monthly closes were climbing in that listing (July 2026 299,180; August 406,011; September
+   516,178; October 600,509; 161,387 in 2026-11-01 to 11-07). At 53.91 bytes per market and with
+   a week added for a run started after the gate opens, the listing comes to 315.7 MB if
+   monthly closes stay at October's count, 394.2 MB at the August–October growth rate (21.6%
+   a month), and 409.5 MB at 25% a month (`scripts/q1f_listing_estimate.py`, which reads only
+   the structural fields of the 2026-12-24 listing; result in
+   `results/q1/forward_listing_estimate.json`). The 350 MB cap sat inside that range.
+2. **New caps.** The listing cap is 650 MB (1.6 times the 25% case); the pull cap stays at
+   250 MB; the run downloads at most 900 MB in all. These replace the 350 MB listing cap and
+   the 600 MB total in section 2 and the `network_caps_mb` values in `prereg/q1f-claims.json`;
+   the code reads them from `NETWORK_CAPS_MB` in `src/prediction_markets/q1f.py`, and a test
+   ties that constant to this addendum and to the estimate. The raise was approved by Control on 2026-12-29, after Verifier 1 found the listing
+   cap too small, under the owner's OK of 2026-12-29 16:48Z ("i okay everything!"); the hard
+   stop at each cap and section 2's stop rule are unchanged, and the run's cache stays in
+   `data/cache_forward/`, which git ignores.
+3. **Why the listing is not cut short instead.** The archive endpoint ignores close-time
+   filters, and it does not list a series' markets in close-time order: in the 2026-12-24
+   listing, 3,890 of 8,519 series list some market after one that closes earlier, by up to 390
+   days. A listing that stopped paging at the window's start could miss window markets.
+4. **The title is inexact.** "Markets that have not yet closed" is wrong for part of the
+   window: its markets have been closing since 2026-11-01. What holds is section 9's account:
+   no trade, candle or settlement result of a window market had been downloaded by this
+   pipeline before the pin, and the listing objects seen before it are listed there.
+5. **Undetermined claims.** Section 6 already says a claim whose statistic cannot be computed
+   is undetermined and enters the Holm step with p = 1. Tests now cover that for F1 and F4 (a
+   gap that cannot be computed) and F5 (a dollar-weighted gap that cannot be computed), as they
+   did for F2 and F3. No rule changes.

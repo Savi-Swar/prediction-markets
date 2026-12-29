@@ -22,6 +22,10 @@ PREREG = [Path("prereg/q1f-forward.md"), CLAIMS_PATH]
 UNIVERSE = Path("data/universe_forward/kalshi_markets.parquet")
 LISTING_SUMMARY = Path("results/q1/forward_universe.json")
 WINDOW = "forward"
+# Download caps in MB, checked by the client before every request. They supersede the
+# claims file's network_caps_mb (listing 350, pull 250): prereg Q1-F addendum 1 raised the
+# listing cap after the run-day listing was re-estimated (results/q1/forward_listing_estimate.json).
+NETWORK_CAPS_MB = {"listing": 650.0, "pull": 250.0}
 
 
 def load_claims() -> dict[str, Any]:
@@ -35,8 +39,14 @@ def head_tags() -> list[str]:
 
 def client(rate: float, step: str, claims: dict[str, Any]) -> CachedClient:
     """The forward run's own cache, so no response cached before the run is replayed."""
-    cap = float(claims["network_caps_mb"][step]) * 1e6
+    cap = NETWORK_CAPS_MB[step] * 1e6
     return CachedClient(BASE, rate=rate, cache_dir=Path(claims["cache_dir"]), max_network_bytes=cap)
+
+
+def listing_windows(claims: dict[str, Any]) -> dict[str, tuple[str, str]]:
+    """The window counted in the run-day listing summary: the claims window, by date."""
+    lo, hi = claims["window_close_time_utc"]
+    return {"forward_2026-11_to_2027-01": (lo[:10], hi[:10])}
 
 
 def require_tag(tags: list[str], claims: dict[str, Any]) -> None:

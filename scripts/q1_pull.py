@@ -127,7 +127,7 @@ def main() -> None:
         fclaims = q1f.load_claims()
         k = Kalshi(q1f.client(args.rate, "pull", fclaims))
         q1f.require_run(k, head_tags(), time.time(), fclaims)
-        cap = float(fclaims["network_caps_mb"]["pull"]) * 1e6
+        cap = q1f.NETWORK_CAPS_MB["pull"] * 1e6
     else:
         k = Kalshi(CachedClient(BASE, rate=args.rate, max_network_bytes=NET_CAP))
         cap = NET_CAP
