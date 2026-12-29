@@ -232,3 +232,12 @@ Addendum 1 recorded the raise as approved by Control under the owner's general O
 900 MB?", the owner replied: "Yes, 900 MB". The caps are as addendum 1 states: listing 650 MB,
 pull 250 MB, 900 MB in all, each a hard stop checked by the client before every request. No
 code or rule changes with this addendum.
+
+## Addendum 3 (2026-12-29): the pin
+
+The verifier read the scorer, the run gate, the caps and this text at commit
+4335328ae0ef87f244d2051a935b6aa9af5581da and cleared it. That commit carries the annotated
+tag `q1f-pin`, pushed on 2026-12-29. The run uses a clean checkout of that tag, unchanged, as
+section 2 says; this addendum and anything committed after the tag are not part of the
+pinned pipeline. No market data for the window has been requested since the disclosures in
+section 9.
