@@ -1,0 +1,68 @@
+{
+  "question": "Q1-F forward replication of Q1 (favorite-longshot bias, makers vs takers, Kalshi)",
+  "prose": "prereg/q1f-forward.md",
+  "drafted_utc": "2026-12-29",
+  "window_close_time_utc": ["2026-11-01T00:00:00Z", "2027-02-01T00:00:00Z"],
+  "sample_target_markets": 10000,
+  "seed": 20261229,
+  "bootstrap": {
+    "resamples": 2000,
+    "cluster": "event",
+    "ci": "percentile 95%"
+  },
+  "run_gate": {
+    "not_before_utc": "2027-02-01T00:00:00Z",
+    "cutoff_market_settled_at_least_utc": "2027-02-15T00:00:00Z",
+    "cutoff_trades_created_at_least_utc": "2027-02-01T00:00:00Z"
+  },
+  "pin_tag": "q1f-pin",
+  "cache_dir": "data/cache_forward",
+  "network_caps_mb": { "listing": 350, "pull": 250 },
+  "stop_bound_markets_unserved": 100,
+  "min_events_f2": 30,
+  "holm_family": ["F1", "F2", "F3"],
+  "alpha_familywise": 0.05,
+  "claims": [
+    {
+      "id": "F1",
+      "kind": "test+band",
+      "statistic": "gap_pp = 100 * (mean(R_maker) - mean(R_taker))",
+      "h0": "gap_pp <= 0",
+      "band": "gap_pp >= 5 and ci_low > 0"
+    },
+    {
+      "id": "F2",
+      "kind": "test+band",
+      "statistic": "taker mean return, positions priced 1-10c",
+      "h0": "mean >= 0",
+      "band": "mean <= -0.40 and ci_high < -0.20 and n_events >= 30"
+    },
+    {
+      "id": "F3",
+      "kind": "test",
+      "statistic": "psi, Mincer-Zarnowitz slope of 100*(Y-P) on 100*P, Yes prices, CR1 by event",
+      "h0": "psi <= 0"
+    },
+    {
+      "id": "F4",
+      "kind": "band",
+      "statistic": "gap_pp, point estimate",
+      "band": "20 <= gap_pp <= 50"
+    },
+    {
+      "id": "F5",
+      "kind": "band",
+      "statistic": "gap_pp of the dollar-weighted variant, point estimate",
+      "band": "-10 <= gap_pp_dollar_weighted <= 10"
+    }
+  ],
+  "variants": [
+    "maker_fee_never",
+    "maker_fee_always_after_2025-04-30",
+    "subcent_kept",
+    "day0_only",
+    "exclude_sports",
+    "dollar_weighted",
+    "no_spread_filter"
+  ]
+}

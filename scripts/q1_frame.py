@@ -3,6 +3,8 @@
 Reads data/universe/kalshi_markets.parquet (structural fields only) and writes
 results/q1/frame_<window>.json with the sampled events in draw order and their tickers.
 Run once per window, and commit the frame before that window's trades are downloaded.
+The forward window (prereg Q1-F) reads its own claims and listing, and runs only on the
+commit tagged q1f-pin; its frame is committed with the forward result.
 """
 
 from __future__ import annotations
@@ -16,7 +18,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from prediction_markets import q1
+from prediction_markets import q1, q1f
 from prediction_markets.kalshi import parse_ts
 
 CLAIMS = json.loads(Path("prereg/q1-claims.json").read_text())
@@ -30,14 +32,21 @@ def git_commit() -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--window", choices=["paper", "dev", "heldout"], required=True)
-    ap.add_argument("--universe", default="data/universe/kalshi_markets.parquet")
+    ap.add_argument("--window", choices=["paper", "dev", "heldout", q1f.WINDOW], required=True)
+    ap.add_argument("--universe", default=None)
     args = ap.parse_args()
-    lo_s, hi_s = CLAIMS["windows_close_time_utc"][args.window]
-    target = CLAIMS["sample_targets_markets"][args.window]
-    uni = Path(args.universe)
+    if args.window == q1f.WINDOW:
+        fclaims = q1f.load_claims()
+        q1f.require_tag(q1f.head_tags(), fclaims)
+        lo_s, hi_s = fclaims["window_close_time_utc"]
+        target, seed = fclaims["sample_target_markets"], fclaims["seed"]
+        uni = Path(args.universe or q1f.UNIVERSE)
+    else:
+        lo_s, hi_s = CLAIMS["windows_close_time_utc"][args.window]
+        target, seed = CLAIMS["sample_targets_markets"][args.window], CLAIMS["seed"]
+        uni = Path(args.universe or "data/universe/kalshi_markets.parquet")
     df = pd.read_parquet(uni)
-    frame = q1.draw_frame(df, parse_ts(lo_s), parse_ts(hi_s), target, seed=CLAIMS["seed"])
+    frame = q1.draw_frame(df, parse_ts(lo_s), parse_ts(hi_s), target, seed=seed)
     events = (
         frame.groupby(["event_rank", "event_ticker"], sort=True)
         .agg(series_ticker=("series_ticker", "first"), tickers=("ticker", list))
@@ -47,7 +56,7 @@ def main() -> None:
         "window": args.window,
         "close_time_utc": [lo_s, hi_s],
         "target_markets": target,
-        "seed": CLAIMS["seed"],
+        "seed": seed,
         "n_events": len(events),
         "n_markets": int(frame.shape[0]),
         "n_events_qualifying_in_window": int(

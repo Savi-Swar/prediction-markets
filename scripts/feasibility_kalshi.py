@@ -8,6 +8,10 @@ settlement values are dropped before anything is written or counted.
 Writes:
   data/universe/kalshi_markets.parquet   (gitignored; structural fields only)
   results/feasibility/kalshi_universe.json
+
+With --forward (prereg Q1-F) it lists again for the forward window, into its own cache,
+data/universe_forward/ and results/q1/forward_universe.json, and only on the commit tagged
+q1f-pin once the run gate is open.
 """
 
 from __future__ import annotations
@@ -21,6 +25,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from prediction_markets import q1f
 from prediction_markets.http import CachedClient
 from prediction_markets.kalshi import BASE, Kalshi, parse_ts
 
@@ -70,9 +75,20 @@ def main() -> None:
     ap.add_argument(
         "--max-mb", type=float, default=400.0, help="network download cap, checked before every fetch"
     )
+    ap.add_argument("--forward", action="store_true", help="prereg Q1-F listing (own cache and outputs)")
     args = ap.parse_args()
 
-    k = Kalshi(CachedClient(BASE, rate=args.rate, max_network_bytes=args.max_mb * 1e6))
+    windows = WINDOWS
+    universe_path, out_path = Path("data/universe/kalshi_markets.parquet"), Path(args.out)
+    if args.forward:
+        fclaims = q1f.load_claims()
+        k = Kalshi(q1f.client(args.rate, "listing", fclaims))
+        q1f.require_run(k, q1f.head_tags(), time.time(), fclaims)
+        lo_f, hi_f = fclaims["window_close_time_utc"]
+        windows = {"forward_2026-11_to_2027-01": (lo_f[:10], hi_f[:10])}
+        universe_path, out_path = q1f.UNIVERSE, q1f.LISTING_SUMMARY
+    else:
+        k = Kalshi(CachedClient(BASE, rate=args.rate, max_network_bytes=args.max_mb * 1e6))
     cutoff = k.cutoff()
     series = k.series_list()
     smeta = pd.DataFrame(
@@ -114,8 +130,8 @@ def main() -> None:
     df["close_ts"] = df.close_time.map(parse_ts)
     df["hours_open"] = (df.close_ts - df.open_ts) / 3600
     df["volume"] = df.volume_fp.astype(float)
-    Path("data/universe").mkdir(parents=True, exist_ok=True)
-    df.to_parquet("data/universe/kalshi_markets.parquet")
+    universe_path.parent.mkdir(parents=True, exist_ok=True)
+    df.to_parquet(universe_path)
 
     out: dict[str, object] = {
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -133,7 +149,7 @@ def main() -> None:
         "windows": {},
     }
     del cutoff
-    for name, (a, b) in WINDOWS.items():
+    for name, (a, b) in windows.items():
         lo, hi = parse_ts(a + "T00:00:00Z"), parse_ts(b + "T00:00:00Z")
         w = df[(df.close_ts >= lo) & (df.close_ts < hi)]
         binary = w[w.market_type == "binary"]
@@ -149,8 +165,8 @@ def main() -> None:
             "by_category": dict(Counter(vol.category.fillna("none")).most_common()),
             "total_volume_contracts_all_markets": float(w.volume.sum()),
         }
-    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.out).write_text(json.dumps(out, indent=2) + "\n")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(out, indent=2) + "\n")
     print(json.dumps(out, indent=2))
 
 
