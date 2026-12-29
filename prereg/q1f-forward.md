@@ -223,3 +223,12 @@ Written after review and before the tag `q1f-pin` was set; no market data was re
    is undetermined and enters the Holm step with p = 1. Tests now cover that for F1 and F4 (a
    gap that cannot be computed) and F5 (a dollar-weighted gap that cannot be computed), as they
    did for F2 and F3. No rule changes.
+
+## Addendum 2 (2026-12-29, before the pin): the owner's approval of the 900 MB cap
+
+Addendum 1 recorded the raise as approved by Control under the owner's general OK of
+2026-12-29 16:48Z, which came before the cap question existed. Asked through Control at
+17:29Z, "OK to raise the prediction-market forward test's Kalshi download limit from 600 MB to
+900 MB?", the owner replied: "Yes, 900 MB". The caps are as addendum 1 states: listing 650 MB,
+pull 250 MB, 900 MB in all, each a hard stop checked by the client before every request. No
+code or rule changes with this addendum.

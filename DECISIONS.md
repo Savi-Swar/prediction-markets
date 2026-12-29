@@ -215,6 +215,9 @@ means a fixed number we chose.
 - **Cap:** cap raised to 900 MB by Control 2026-12-29 under Savi's 16:48Z OK, after Verifier 1
   found the listing cap too small; projection 316–410 MB listing (listing 650 MB, pull 250 MB;
   prereg Q1-F addendum 1).
+- **Cap, owner's words:** asked through Control on 2026-12-29 at 17:29Z ("OK to raise the
+  prediction-market forward test's Kalshi download limit from 600 MB to 900 MB?"), Savi
+  replied: "Yes, 900 MB" (relayed by Control; prereg Q1-F addendum 2).
 
 ---
 
