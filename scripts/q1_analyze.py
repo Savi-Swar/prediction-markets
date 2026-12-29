@@ -1,7 +1,8 @@
 """Q1 analysis: primary statistics, the seven pre-registered variants, and claim scoring.
 
 Reads data/q1/<window>/{markets,positions}-*.parquet and the universe listing; writes
-results/q1/<window>.json with the git commit, the prereg hashes and timestamps.
+results/q1/<window>.json with the git commit, the prereg hashes and timestamps. The forward
+window (prereg Q1-F) is scored by q1f.score_forward, after its stop bound is checked.
 """
 
 from __future__ import annotations
@@ -17,7 +18,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from prediction_markets import q1, stats
+from prediction_markets import q1, q1f, stats
 
 CLAIMS_PATH = Path("prereg/q1-claims.json")
 PREREG = [Path("prereg/q1-favorite-longshot.md"), CLAIMS_PATH]
@@ -134,16 +135,27 @@ def score(window: str, primary: dict[str, Any], trend: dict[str, Any] | None) ->
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--window", choices=["paper", "dev", "heldout"], required=True)
+    ap.add_argument("--window", choices=["paper", "dev", "heldout", q1f.WINDOW], required=True)
     ap.add_argument("--resamples", type=int, default=2000)
-    ap.add_argument("--universe", default="data/universe/kalshi_markets.parquet")
+    ap.add_argument("--universe", default=None)
     args = ap.parse_args()
     t0 = time.time()
-    claims = json.loads(CLAIMS_PATH.read_text())
+    forward = args.window == q1f.WINDOW
+    if forward:
+        claims = q1f.load_claims()
+        q1f.require_tag(q1f.head_tags(), claims)
+    else:
+        claims = json.loads(CLAIMS_PATH.read_text())
+    universe = Path(args.universe or (q1f.UNIVERSE if forward else "data/universe/kalshi_markets.parquet"))
+    prereg = q1f.PREREG if forward else PREREG
     markets, positions = load(args.window)
+    n_unserved = None
+    if forward:  # before any statistic is computed (prereg Q1-F, stop bound)
+        meta = json.loads(Path(f"data/q1/{args.window}/pull_meta.json").read_text())
+        n_unserved = q1f.check_stop_bound(counts(markets, positions), meta["not_in_listing"], claims)
     vol: dict[str, float] | None = None
     if args.window in ("dev", "heldout"):
-        uni = pd.read_parquet(args.universe, columns=["close_ts", "volume"])
+        uni = pd.read_parquet(universe, columns=["close_ts", "volume"])
         vol = uni.groupby(q1.month_key(uni.close_ts.to_numpy())).volume.sum().to_dict()
 
     def run(df: pd.DataFrame, fee: str = "fee", weights: str | None = None) -> dict[str, Any]:
@@ -174,16 +186,20 @@ def main() -> None:
         "git_commit": git("rev-parse", "HEAD"),
         "git_dirty": bool(git("status", "--porcelain", "--untracked-files=no", "--", ".", ":!results")),
         "git_tags_at_head": git("tag", "--points-at", "HEAD").split(),
-        "prereg_sha256": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in PREREG},
+        "prereg_sha256": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in prereg},
         "resamples": args.resamples,
-        "universe_sha256": hashlib.sha256(Path(args.universe).read_bytes()).hexdigest(),
+        "universe_sha256": hashlib.sha256(universe.read_bytes()).hexdigest(),
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "elapsed_s": round(time.time() - t0, 1),
         "counts": counts(markets, positions),
         "primary": primary,
         "variants": variants,
-        "scoring": score(args.window, primary, trend),
+        "scoring": q1f.score_forward(primary, variants, claims)
+        if forward
+        else score(args.window, primary, trend),
     }
+    if forward:
+        out["unserved_markets"] = n_unserved
     p = Path(f"results/q1/{args.window}.json")
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(out, indent=1) + "\n")

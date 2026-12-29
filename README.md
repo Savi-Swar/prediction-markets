@@ -162,6 +162,18 @@ Read with care:
   reproduces every point estimate, p-value and verdict from the raw responses. Its confidence
   intervals differ by resampling noise only (gap 30.86 to 36.56 against 30.81 to 36.63).
 
+### Q1-F: forward replication of Q1 (pre-registered 2026-12-29; not yet run)
+
+Q1's pipeline, unchanged, on markets closing 2026-11-01 to 2027-01-31, pinned with the tag
+`q1f-pin` before any of their trades, candles or results were downloaded, and run once when
+Kalshi's archive covers the window (about late March 2027 at the archive's current lag).
+Five claims (F1–F3 restate C1–C3; F4 puts the gap in 20–50 pp; F5 keeps the dollar-weighted
+gap within ±10 pp), a 10,000-market frame, its own cache, at most 900 MB downloaded (prereg
+addenda 1 and 2), and a stop bound of 100 markets the API will not serve. If the pinned run
+completes under its one-shot rule, its result carries no post hoc label.
+[`prereg/q1f-forward.md`](prereg/q1f-forward.md),
+[`prereg/q1f-claims.json`](prereg/q1f-claims.json).
+
 ## How to run
 
 ```bash

@@ -86,7 +86,7 @@ means a fixed number we chose.
   charged makers the taker fee.
 - **Why:** the 2026 version is the latest and corrects the maker-fee treatment (Kalshi charged
   makers nothing before April 2025). See `docs/paper-check.md`.
-- Savi: ______
+- Savi: OK, 2026-12-29 ("are you waiting on things for me. i okay everything!", relayed by Control)
 
 ### D-Q1-2 Market filters
 
@@ -98,7 +98,7 @@ means a fixed number we chose.
 - **Why:** these are the paper's filters. Kalshi reports volume in contracts that each pay $1,
   so we read "$1,000" as 1,000 contracts. Settled markets show a reset 0/1 quote, so the final
   spread has to come from the candlestick history. Combos did not exist in the paper's sample.
-- Savi: ______
+- Savi: OK, 2026-12-29 ("are you waiting on things for me. i okay everything!", relayed by Control)
 
 ### D-Q1-3 Sampling inside each window
 
@@ -111,7 +111,7 @@ means a fixed number we chose.
   month.
 - **Why:** sampling whole events keeps the within-event dependence that the clustering models;
   30,000 markets is the same order as the paper's 46,282 and fits the rate limit.
-- Savi: ______
+- Savi: OK, 2026-12-29 ("are you waiting on things for me. i okay everything!", relayed by Control)
 
 ### D-Q1-4 Snapshot rule
 
@@ -122,7 +122,7 @@ means a fixed number we chose.
 - **Alternatives:** allow gaps (take the last trade before the mark whenever it happened);
   include block trades; final trade only.
 - **Why:** matches the paper's footnote 3 and the run-of-days shape of its Table 1.
-- Savi: ______
+- Savi: OK, 2026-12-29 ("are you waiting on things for me. i okay everything!", relayed by Control)
 
 ### D-Q1-5 Price grid
 
@@ -131,7 +131,7 @@ means a fixed number we chose.
 - **Alternatives:** keep sub-cent prices in the 1–10c range.
 - **Why:** a 0.1c contract that wins returns +99,900%, which would let a handful of trades
   dominate a mean the paper could not have contained.
-- Savi: ______
+- Savi: OK, 2026-12-29 ("are you waiting on things for me. i okay everything!", relayed by Control)
 
 ### D-Q1-6 Fee model
 
@@ -147,7 +147,7 @@ means a fixed number we chose.
 - **Alternatives:** assume maker fees everywhere after April 2025; ignore maker fees.
 - **Why:** fees are the cost the question is about, so they come from the venue where the venue
   publishes them, and the unknown part is bounded instead of guessed.
-- Savi: ______
+- Savi: OK, 2026-12-29 ("are you waiting on things for me. i okay everything!", relayed by Control)
 
 ### D-Q1-7 Test statistics
 
@@ -160,7 +160,7 @@ means a fixed number we chose.
 - **Alternatives:** logit calibration slope; Brier score decomposition; dollar-weighted returns.
 - **Why:** (1)–(3) are the paper's own statistics, so the comparison is like for like; (4) is
   the cheapest direct test of "did it shrink as volume grew".
-- Savi: ______
+- Savi: OK, 2026-12-29 ("are you waiting on things for me. i okay everything!", relayed by Control)
 
 ### D-Q1-8 What counts as replicated, shrunk, failed
 
@@ -173,7 +173,7 @@ means a fixed number we chose.
   against the paper's numbers.
 - **Why:** the paper publishes point values but no CIs for the averages, so we test against
   its points and say so.
-- Savi: ______
+- Savi: OK, 2026-12-29 ("are you waiting on things for me. i okay everything!", relayed by Control)
 
 ### D-Q1-9 A listed market whose trades Kalshi does not serve (added 2026-12-25, mid-pull)
 
@@ -194,7 +194,30 @@ means a fixed number we chose.
 - **Stop bound (default):** if more than 300 of the 30,004 frame markets (1%) end with a 404,
   the analysis is not run and this decision comes back to the owner. Set before the pull
   resumed, with 16 known.
-- Savi: ______
+- Savi: OK, 2026-12-29 ("are you waiting on things for me. i okay everything!", relayed by Control)
+
+### D-Q1-10 A forward replication of Q1 (added 2026-12-29)
+
+- **Default:** pre-register Q1-F (`prereg/q1f-forward.md`, `prereg/q1f-claims.json`): Q1's
+  pipeline, unchanged, on markets closing 2026-11-01 to 2027-01-31, pinned now with the tag
+  `q1f-pin` and run once when Kalshi's archive covers the window (about late March 2027 at
+  the current lag). Claims F1–F5; Holm over F1–F3; seed 20261229; a 10,000-market frame; its
+  own cache; at most 600 MB downloaded (raised to 900 MB, see below); a market Kalshi will not
+  serve is dropped and counted, and over 100 such markets the analysis does not run.
+- **Alternatives:** run on 2027-02-01 with live-tier code for the part of the window not yet
+  archived (that code could not be tried on real data without reading window markets); a
+  longer window (a later answer); no forward run (Q1 stays post hoc only).
+- **Why:** Q1's held-out result is labelled post hoc; a run from a pin set before any of the
+  window's trades, candles or results are downloaded, with every failure rule fixed in
+  advance, gives a result without that label if the pinned run completes.
+- Savi: OK, 2026-12-29 ("are you waiting on things for me. i okay everything!", relayed by
+  Control in answer to the question whether to add this forward replication)
+- **Cap:** cap raised to 900 MB by Control 2026-12-29 under Savi's 16:48Z OK, after Verifier 1
+  found the listing cap too small; projection 316–410 MB listing (listing 650 MB, pull 250 MB;
+  prereg Q1-F addendum 1).
+- **Cap, owner's words:** asked through Control on 2026-12-29 at 17:29Z ("OK to raise the
+  prediction-market forward test's Kalshi download limit from 600 MB to 900 MB?"), Savi
+  replied: "Yes, 900 MB" (relayed by Control; prereg Q1-F addendum 2).
 
 ---
 

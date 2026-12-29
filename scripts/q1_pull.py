@@ -7,7 +7,8 @@ Chunks are written as they finish, so an interrupted run keeps its work; every r
 cached, so a re-run replays finished markets without network traffic.
 
 The held-out window may only be pulled on the pinned commit (prereg §2 one-shot rule); the
-script refuses unless HEAD carries the tag q1-heldout-pin-3.
+script refuses unless HEAD carries the tag q1-heldout-pin-3. The forward window (prereg
+Q1-F) refuses unless HEAD carries q1f-pin and the run gate is open, and uses its own cache.
 
 A market for which Kalshi answers HTTP 404 on its candlesticks or trades is dropped with the
 reason `api_404:<endpoint>` and counted (prereg Q1 addendum 8); any other HTTP error stops the
@@ -27,7 +28,7 @@ from typing import Any
 import httpx
 import pandas as pd
 
-from prediction_markets import flb, q1
+from prediction_markets import flb, q1, q1f
 from prediction_markets.http import CachedClient
 from prediction_markets.kalshi import BASE, Kalshi, parse_ts, path_ticker
 
@@ -107,20 +108,29 @@ def one_market(
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--window", choices=["paper", "dev", "heldout"], required=True)
+    ap.add_argument("--window", choices=["paper", "dev", "heldout", q1f.WINDOW], required=True)
     ap.add_argument("--rate", type=float, default=3.5)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--limit", type=int, default=0, help="first N markets only (dry run)")
     args = ap.parse_args()
     if args.window == "heldout" and "q1-heldout-pin-3" not in head_tags():
         raise SystemExit("held-out pull refused: HEAD is not tagged q1-heldout-pin-3 (prereg §2, addendum 8)")
+    if args.window == q1f.WINDOW:  # before the frame is read or any client is built
+        q1f.require_tag(head_tags(), q1f.load_claims())
 
     frame = json.loads(Path(f"results/q1/frame_{args.window}.json").read_text())
     tickers = [t for e in frame["events"] for t in e["tickers"]]
     if args.limit:
         tickers = tickers[: args.limit]
     # The client also enforces the cap before every fetch, in every worker thread.
-    k = Kalshi(CachedClient(BASE, rate=args.rate, max_network_bytes=NET_CAP))
+    if args.window == q1f.WINDOW:
+        fclaims = q1f.load_claims()
+        k = Kalshi(q1f.client(args.rate, "pull", fclaims))
+        q1f.require_run(k, head_tags(), time.time(), fclaims)
+        cap = q1f.NETWORK_CAPS_MB["pull"] * 1e6
+    else:
+        k = Kalshi(CachedClient(BASE, rate=args.rate, max_network_bytes=NET_CAP))
+        cap = NET_CAP
     series_meta = {s["ticker"]: s for s in k.series_list()}
     current = {s: q1.current_regime(v) for s, v in series_meta.items()}
     feebook = q1.FeeBook(k.fee_changes(), current, paper_model=args.window == "paper")
@@ -152,8 +162,10 @@ def main() -> None:
                 f"{st.network_bytes / 1e6:.1f} MB net, {st.retries} retries, {time.time() - t0:.0f}s",
                 flush=True,
             )
-            if st.network_bytes > NET_CAP:
-                raise SystemExit("network download passed 600 MB: stop and ask before going further")
+            if st.network_bytes > cap:
+                raise SystemExit(
+                    f"network download passed {cap / 1e6:.0f} MB: stop and ask before going further"
+                )
     (out / "pull_meta.json").write_text(
         json.dumps(
             {
