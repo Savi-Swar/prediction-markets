@@ -1,8 +1,9 @@
-"""Every Q2 and Q3 figure in README.md and docs/paper.md is the one in its results file.
+"""Every Q2 and Q3 result figure in README.md and docs/paper.md is the one in its results file.
 
-Each expected string is built from results/q2/heldout.json, results/q3/heldout.json or
-results/q3/heldout_extra.json and must appear verbatim in the document named. A change to a
-results file, or a hand edit to a figure, fails here."""
+Each expected string is built from a committed results file (the held-out results, the Q3
+dev result, the Q2 granularity probe) and must appear verbatim in the document named. A
+change to a results file, or a hand edit to a figure, fails here. Claim thresholds, pin
+commits and addendum numbers are prose, not results, and are not pinned."""
 
 from __future__ import annotations
 
@@ -18,6 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 Q2 = json.loads((ROOT / "results/q2/heldout.json").read_text())
 Q3 = json.loads((ROOT / "results/q3/heldout.json").read_text())
 EX = json.loads((ROOT / "results/q3/heldout_extra.json").read_text())
+Q3_DEV = json.loads((ROOT / "results/q3/dev.json").read_text())
+GRAN = json.loads((ROOT / "results/feasibility/q2_granularity.json").read_text())
 DOCS = {"README": (ROOT / "README.md").read_text(), "paper": (ROOT / "docs/paper.md").read_text()}
 FAMILIES = ("fomc", "nba", "nfl")
 
@@ -81,6 +84,11 @@ def test_q2_derived_counts_are_consistent() -> None:
     assert all(Q2["scoring"][k]["verdict"] == "supported" for k in ("C1", "C2", "C3", "C4"))
     assert PM["n_moving_both"] == Q2["scoring"]["min_n"]  # "at the minimum count of five"
     assert all(VAR[v]["mann_whitney_p_one_sided"] < 1e-6 for v in VAR if v != "placebo_median_per_release")
+    assert set(DROP_KINDS) == {"CPI", "EMPSIT"}  # "CPI or jobs reports (none are FOMC days)"
+
+
+FIRST_TRADE = GRAN["busiest_market_first_trade_after_release_s"]
+NO_TRADE_FIRST_MIN = GRAN["n_releases"] - GRAN["releases_with_trade_in_first_60s"]
 
 
 Q2_CLAIMS: list[tuple[str, str]] = [
@@ -118,7 +126,16 @@ Q2_CLAIMS: list[tuple[str, str]] = [
         "README",
         f"CPI barely moves the\nnext-meeting market ({g(KIND['CPI']['median_abs_move_release'], 2)} bp)",
     ),
+    (
+        "README",
+        f"median release saw its first trade {FIRST_TRADE['median']:.0f} s later (90th percentile {FIRST_TRADE['p90']:.0f} s), and {NO_TRADE_FIRST_MIN} of {GRAN['n_releases']}\n   releases had no trade in the first minute",
+    ),
     # paper section 4
+    (
+        "paper",
+        f"(median first trade {FIRST_TRADE['median']:.0f} s after a release; {NO_TRADE_FIRST_MIN} of {GRAN['n_releases']} releases had no trade in the first\nminute)",
+    ),
+    ("paper", f"All {len(DROPPED)} dropped releases are\nCPI or jobs reports (none are FOMC days)"),
     (
         "paper",
         f"{PRI['n_releases_measured']} of {len(RELEASES)} releases were measured; the other {len(DROPPED)} ({DROP_KINDS['CPI']} CPI, {DROP_KINDS['EMPSIT']}\njobs)",
@@ -255,6 +272,14 @@ Q3_CLAIMS: list[tuple[str, str]] = [
     ),
     ("README", f"rule-of-three bound (3 of {Q3['mismatch']['fomc']['pairs']} FOMC pairs, {c(RHO3['fomc'])})"),
     # paper section 5
+    (
+        "paper",
+        f"({Q3_DEV['primary']['fomc']['n_events'] + P3['fomc']['n_events']} meetings), and NBA and NFL game winners matched by league, date and teams ({P3['nba']['n_events']} NBA and {P3['nfl']['n_events']}\nNFL held-out games, seeded)",
+    ),
+    (
+        "paper",
+        f"The dev window showed the same pattern ({p(Q3_DEV['primary']['fomc']['violation_share']['point'])}) before\nthe pin",
+    ),
     (
         "paper",
         f"{N_PAIRS['fomc']} FOMC bucket pairs over {P3['fomc']['n_events']} meetings and {N_PAIRS['nba']} NBA and {N_PAIRS['nfl']} NFL pairs over\n{P3['nba']['n_events']} and {P3['nfl']['n_events']} games gave {P3['fomc']['n_minutes']:,}, {P3['nba']['n_minutes']:,} and {P3['nfl']['n_minutes']:,} matched minutes",
