@@ -24,7 +24,7 @@ means a fixed number we chose.
 - **Why:** a temporal split matches the question ("after their sample ends"), the dev window
   absorbs pipeline bugs without touching the held-out data, and the held-out ends before
   Kalshi's archive cutoff (2026-11-05) so all of it comes from one data tier.
-- Savi: ______
+- Savi: OK, 2026-12-29 ("are you waiting on things for me. i okay everything!", relayed by Control)
 
 ### D-X-2 Inference unit and error bars
 
@@ -36,7 +36,7 @@ means a fixed number we chose.
   bootstrap by week.
 - **Why:** outcomes within an event are mechanically correlated (one bracket wins, the rest
   lose), which is the dependence that matters most.
-- Savi: ______
+- Savi: OK, 2026-12-29 ("are you waiting on things for me. i okay everything!", relayed by Control)
 
 ### D-X-3 Multiple comparisons
 
@@ -46,7 +46,7 @@ means a fixed number we chose.
 - **Alternatives:** Bonferroni; Benjamini–Hochberg FDR; no correction with a variant count.
 - **Why:** Holm is uniformly more powerful than Bonferroni with the same guarantee, and the
   number of claims per question is small (four to six).
-- Savi: ______
+- Savi: OK, 2026-12-29 ("are you waiting on things for me. i okay everything!", relayed by Control)
 
 ### D-X-4 Data sources and size
 
@@ -58,7 +58,7 @@ means a fixed number we chose.
   account for a higher rate limit (needs Savi's OK).
 - **Why:** per-market API pulls give exactly the trades the design needs at a small fraction
   of the bytes.
-- Savi: ______
+- Savi: OK, 2026-12-29 ("are you waiting on things for me. i okay everything!", relayed by Control)
 - **2026-12-24, download overrun and approval.** The Q1 universe probe
   (`scripts/feasibility_kalshi.py`) ran past its own 900 MB stop. The stop sat in a loop that
   one slow series blocked, and the run downloaded an estimated 2.5–3.8 GB of Kalshi
@@ -209,7 +209,7 @@ means a fixed number we chose.
   conference (2:30 ET) as a separate event.
 - **Why:** these three have Kalshi and Polymarket contracts priced on them and fixed,
   pre-announced release times.
-- Savi: ______
+- Savi: OK, 2026-12-29 ("are you waiting on things for me. i okay everything!", relayed by Control)
 
 ### D-Q2-2 Which markets measure absorption
 
@@ -221,7 +221,7 @@ means a fixed number we chose.
 - **Alternatives:** annual rate-cut-count markets; the following month's CPI markets.
 - **Why:** the next-meeting decision is the most traded contract whose value moves with all
   three releases.
-- Savi: ______
+- Savi: OK, 2026-12-29 ("are you waiting on things for me. i okay everything!", relayed by Control)
 
 ### D-Q2-3 Absorption metric (revised 2026-12-24 after the granularity probe)
 
@@ -245,7 +245,7 @@ means a fixed number we chose.
 - **Why:** quotes move without trades, so candle bid/ask see absorption that the trade tape
   misses; the implied expectation folds the five buckets into one number in basis points and
   needs no choice of bucket; first-passage times are model-free.
-- Savi: ______
+- Savi: OK, 2026-12-29 ("are you waiting on things for me. i okay everything!", relayed by Control)
 
 ---
 
@@ -259,7 +259,7 @@ means a fixed number we chose.
 - **Alternatives:** elections (few in the window), crypto price thresholds (the venues settle
   on different reference prices), monthly CPI brackets.
 - **Why:** the most-traded families on both venues where the underlying fact is the same.
-- Savi: ______
+- Savi: OK, 2026-12-29 ("are you waiting on things for me. i okay everything!", relayed by Control)
 
 ### D-Q3-2 Matching rules
 
@@ -271,7 +271,7 @@ means a fixed number we chose.
   postponement, cancellation or tie handling are tagged.
 - **Alternatives:** fuzzy text matching on titles; manual matching.
 - **Why:** explicit keys make the match reproducible and auditable.
-- Savi: ______
+- Savi: OK, 2026-12-29 ("are you waiting on things for me. i okay everything!", relayed by Control)
 
 ### D-Q3-3 Cost model
 
@@ -285,7 +285,7 @@ means a fixed number we chose.
 - **Alternatives:** maker-side execution on one leg (no fee, fill risk); a flat 5% annual cost
   of capital; ignore resolution risk.
 - **Why:** every term is either published by the venue or measured from the sample.
-- Savi: ______
+- Savi: OK, 2026-12-29 ("are you waiting on things for me. i okay everything!", relayed by Control)
 
 ### D-Q3-4 Prices compared
 
@@ -296,7 +296,7 @@ means a fixed number we chose.
 - **Alternatives:** last-trade prices on both venues; forward-recorded order books on both
   venues for a few weeks (executable on both sides, but small and only from January 2027).
 - **Why:** this is the most executable comparison available historically on both venues.
-- Savi: ______
+- Savi: OK, 2026-12-29 ("are you waiting on things for me. i okay everything!", relayed by Control)
 
 ### D-Q3-5 Sampling
 
@@ -307,4 +307,4 @@ means a fixed number we chose.
   150–250 MB for games plus under 300 MB for FOMC (shared with Q2).
 - **Alternatives:** all games (several GB of Polymarket trades).
 - **Why:** download limit; games are many and similar, so a random sample bounds the error.
-- Savi: ______
+- Savi: OK, 2026-12-29 ("are you waiting on things for me. i okay everything!", relayed by Control)
