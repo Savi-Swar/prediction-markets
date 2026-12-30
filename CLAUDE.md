@@ -24,6 +24,7 @@ maker/taker, news absorption, cross-venue no-arbitrage band). Paper analysis onl
 - `stats.py`: event-clustered bootstrap, CR1 clustered OLS (Mincer-Zarnowitz), Holm.
 - `q1f.py`, `q1x.py`, `q3f.py`: the forward-window runs (gates, pins, caps, stop bounds, scorers). Q1-F runs from `q1f-pin`; Q1-X (`q1x-pin`) only reads Q1-F's position files, after its result; Q3-F (`q3f-pin`) has its own cache `data/cache_q3f/` and a 300 MB ledger in `data/q3f/`.
 - `scripts/`: one script per pull or analysis; each writes `results/<q>/*.json` with the git commit and timestamps.
+- `recorder.py` + `scripts/record_books.py` + `.github/workflows/record-books.yml`: scheduled recorder of public Kalshi order books (markets closing on or after 2027-02-01 only, and no request before that date; `--selftest` uploads a made-up file without asking Kalshi); each hourly file is encrypted to `data_static/recorder_public_key.txt` and attached to a draft release per ISO week, `book-recordings-YYYY-Www`. Limits live in `data_static/recorder.json`.
 
 ## Rules that are not visible in the code
 
@@ -31,6 +32,7 @@ maker/taker, news absorption, cross-venue no-arbitrage band). Paper analysis onl
 - **Held-out runs wait for the verifier to read the pinned scorer**, not only for the pin. Run from a clean checkout of the pin tag.
 - **No scored analysis before the prediction commit is pushed and cleared by the verifier** (session "Agent product", Verifier 1). The held-out window is read once, on a pinned pipeline commit.
 - Feasibility scripts must not read outcome or price fields (`result`, `last_price_dollars`, ...).
+- **Recorded order books stay unread** until the maker strategy, its bands and its scorer are frozen in `prereg/`, the verifier has read the scorer, and the pin tag is set. Never decrypt a `.pmrec` file before that, and never put the private key (kept outside git on the owner's machine) in any repo. The recorder must never ask for a market closing before 2027-02-01, and must make no request of any kind before that date (a market listed to close later can close early, into the window): Q1-F and Q3-F promise nothing is requested for their window before their runs.
 - Raw data never goes in git. Downloads over ~1 GB need Savi's OK first (the HTTP client tracks bytes; probes stop at 900 MB).
 - No accounts, keys or spending. If an endpoint starts needing auth, stop and tell Control.
 - Kalshi `series_ticker` and `mve_filter` are mutually exclusive on `/historical/markets`; drop combos by `mve_collection_ticker`.
