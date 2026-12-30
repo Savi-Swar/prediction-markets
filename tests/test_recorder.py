@@ -121,7 +121,12 @@ def test_the_committed_config_is_the_shake_down_setup() -> None:
     assert CFG.sample_fraction == 0.1 and CFG.cadence_s == 1800 and CFG.batch == 40
     assert CFG.max_markets == 200  # raised only once the traffic is cleared with the owner
     assert (CFG.lead_min_s, CFG.lead_max_s) == (12 * 3600, 11 * 86400)
-    assert CFG.month_store_cap_bytes == 1_500_000_000 < 2_000_000_000
+    # stored: one release a week, so a 31-day month holds at most 31/7 weekly caps
+    assert CFG.week_store_cap_bytes == 330_000_000
+    assert CFG.week_store_cap_bytes * 31 / 7 < 1_500_000_000 < 2_000_000_000
+    assert CFG.week_asset_cap == 900 < 1000  # GitHub's limit of files per release
+    # traffic: six jobs a day, each stopped at its cap
+    assert CFG.job_net_cap_bytes == 16_000_000 and 6 * 31 * CFG.job_net_cap_bytes < 3_000_000_000
 
 
 def test_the_window_named_by_the_floor_is_the_forward_runs_window() -> None:
@@ -150,9 +155,12 @@ def test_the_workflow_runs_on_a_schedule_with_only_the_repo_token() -> None:
     assert 'cron: "7 */4 * * *"' in wf and "workflow_dispatch" in wf
     assert "contents: write" in wf and "secrets." not in wf
     assert "scripts/record_books.py" in wf and "--upload" in wf
-    minutes = 250
-    assert f"'{minutes}'" in wf and minutes * 60 > 4 * 3600  # jobs overlap, so no gap between them
-    assert "timeout-minutes: 280" in wf and minutes < 280
+    minutes = 280  # 40 minutes past the next start, so a late start leaves no gap
+    assert f"'{minutes}'" in wf and minutes * 60 >= 4 * 3600 + 40 * 60
+    assert "timeout-minutes: 300" in wf and minutes < 300
+    # files per week: an hourly file for each clock hour a job touches, plus its status file
+    per_job = -(-(minutes + 60) // 60) + 1
+    assert per_job * 6 * 7 < CFG.week_asset_cap
 
 
 # ---------------------------------------------------------------- the sample
@@ -227,6 +235,18 @@ def test_the_shake_down_set_only_fills_the_room_the_window_set_leaves() -> None:
     assert len({m["ticker"] for m in sel}) == 6
     full = recorder.discover(Api(ms), now, replace(CFG, shakedown_markets=3))
     assert full is not None and [m["set"] for m in full] == ["window"] * 4
+
+
+def test_a_row_outside_the_asked_range_is_never_selected() -> None:
+    now = FEB10
+    ins = sampled(3)
+    ms = [market(f"{ins[0]}-A", now + 2 * DAY)]
+    ms += [market(f"{ins[1]}-A", now + 3600)]  # inside the last 12 hours
+    ms += [market(f"{ins[2]}-A", now + 30 * DAY)]  # far beyond 11 days
+    api = Api(ms)
+    api.ignore_filter = True  # the server sends rows the request did not ask for
+    sel = recorder.discover(api, now, replace(CFG, shakedown_markets=0))
+    assert sel is not None and [m["ticker"] for m in sel] == [f"{ins[0]}-A"]
 
 
 def test_listings_are_paged_and_a_failed_page_gives_no_selection() -> None:
@@ -453,7 +473,11 @@ def rec(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> ModuleType:
         rc, out = 0, ""
         if args[:2] == ("release", "view"):
             rc = 0 if state["release"] else 1
-            out = json.dumps({"assets": [{"size": n} for n in state["assets"]]})
+            out = json.dumps({"databaseId": 4242})
+        elif args[0] == "api":
+            assert args[1] == "repos/{owner}/{repo}/releases/4242/assets" and "--paginate" in args
+            rc = 1 if state["fail"] == "list" else 0
+            out = "".join(f"{n}\n" for n in state["assets"])
         elif args[:2] == ("release", "create"):
             state["release"] = True
         elif args[:2] == ("release", "upload"):
@@ -467,29 +491,38 @@ def rec(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> ModuleType:
     return mod
 
 
-def test_a_file_goes_to_its_months_draft_release(rec: ModuleType, tmp_path: Path) -> None:
+def test_a_file_goes_to_its_weeks_draft_release(rec: ModuleType, tmp_path: Path) -> None:
     f = tmp_path / "books-x.pmrec"
     f.write_bytes(b"x" * 100)
-    ts = parse_ts("2027-02-28T23:59:00Z")
-    assert rec.release_tag(ts) == "book-recordings-2027-02"
-    assert rec.upload(f, ts, 1000) == ""
+    ts = parse_ts("2027-02-28T23:59:00Z")  # a Sunday: the last minute of ISO week 8
+    assert rec.release_tag(ts) == "book-recordings-2027-W08"
+    assert rec.release_tag(ts + 60) == "book-recordings-2027-W09"
+    assert rec.release_tag(parse_ts("2027-01-01T12:00:00Z")) == "book-recordings-2026-W53"
+    assert rec.upload(f, ts, 1000, 10) == ""
     create = next(c for c in rec.calls if c[:2] == ("release", "create"))
-    assert create[2] == "book-recordings-2027-02" and "--draft" in create
-    assert rec.calls[-1] == ("release", "upload", "book-recordings-2027-02", str(f))
-    assert rec.upload(f, ts, 1000) == ""  # the release exists now: no second create
+    assert create[2] == "book-recordings-2027-W08" and "--draft" in create
+    assert rec.calls[-1] == ("release", "upload", "book-recordings-2027-W08", str(f))
+    assert rec.upload(f, ts, 1000, 10) == ""  # the release exists now: no second create
     assert sum(c[:2] == ("release", "create") for c in rec.calls) == 1
+    assert rec.stored("book-recordings-2027-W08") == (200, 2)
 
 
-def test_nothing_is_uploaded_past_the_months_cap_and_a_failure_is_reported(
+def test_nothing_is_uploaded_past_the_weeks_caps_and_a_failure_is_reported(
     rec: ModuleType, tmp_path: Path
 ) -> None:
     f = tmp_path / "books-x.pmrec"
     f.write_bytes(b"x" * 100)
-    rec.state.update(release=True, assets=[950])
-    assert rec.upload(f, FEB10, 1000).startswith("month cap")
-    assert not any(c[:2] == ("release", "upload") for c in rec.calls)
+    rec.state.update(release=True, assets=[900])
+    assert rec.upload(f, FEB10, 1000, 10) == ""  # exactly at the byte cap is allowed
+    rec.state.update(assets=[901])
+    assert rec.upload(f, FEB10, 1000, 10).startswith("week cap: 901 bytes")
+    rec.state.update(assets=[1] * 10)
+    assert rec.upload(f, FEB10, 1000, 10).startswith("week cap: 10 files")
+    rec.state.update(assets=[1] * 9, fail="list")
+    assert rec.upload(f, FEB10, 1000, 10).startswith("listing failed")  # unknown size: no upload
+    assert sum(c[:2] == ("release", "upload") for c in rec.calls) == 1
     rec.state.update(assets=[0], fail="upload")
-    assert rec.upload(f, FEB10, 1000).startswith("upload failed")
+    assert rec.upload(f, FEB10, 1000, 10).startswith("upload failed")
 
 
 def run_main(rec: ModuleType, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, api: Api, keys: Any) -> int:

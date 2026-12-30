@@ -23,7 +23,7 @@ maker/taker, news absorption, cross-venue no-arbitrage band). Paper analysis onl
 - `flb.py`: BDW snapshot sampling, taker/maker positions, eq. 2 returns, Table 2 price bins.
 - `stats.py`: event-clustered bootstrap, CR1 clustered OLS (Mincer-Zarnowitz), Holm.
 - `scripts/`: one script per pull or analysis; each writes `results/<q>/*.json` with the git commit and timestamps.
-- `recorder.py` + `scripts/record_books.py` + `.github/workflows/record-books.yml`: scheduled recorder of public Kalshi order books (markets closing on or after 2027-02-01 only); each hourly file is encrypted to `data_static/recorder_public_key.txt` and attached to a draft release `book-recordings-YYYY-MM`. Limits live in `data_static/recorder.json`.
+- `recorder.py` + `scripts/record_books.py` + `.github/workflows/record-books.yml`: scheduled recorder of public Kalshi order books (markets closing on or after 2027-02-01 only); each hourly file is encrypted to `data_static/recorder_public_key.txt` and attached to a draft release per ISO week, `book-recordings-YYYY-Www`. Limits live in `data_static/recorder.json`.
 
 ## Rules that are not visible in the code
 

@@ -78,7 +78,8 @@ class Config:
     shakedown_pages: int
     shakedown_span_s: int
     job_net_cap_bytes: int
-    month_store_cap_bytes: int
+    week_store_cap_bytes: int
+    week_asset_cap: int
 
 
 def load_config(path: Path = CONFIG_PATH) -> Config:

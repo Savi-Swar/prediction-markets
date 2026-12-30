@@ -19,7 +19,7 @@ permissions:
 jobs:
   record:
     runs-on: ubuntu-latest
-    timeout-minutes: 280
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
@@ -30,7 +30,7 @@ jobs:
       - name: Record
         env:
           GH_TOKEN: ${{ github.token }}
-          MINUTES: ${{ github.event_name == 'schedule' && '250' || inputs.minutes }}
+          MINUTES: ${{ github.event_name == 'schedule' && '280' || inputs.minutes }}
         run: uv run --no-dev python -u scripts/record_books.py --minutes "$MINUTES" --upload --run-tag "${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
       - name: Keep the encrypted files if an upload failed
         if: failure()

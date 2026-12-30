@@ -11,6 +11,7 @@
   "shakedown_markets": 200,
   "shakedown_pages": 3,
   "shakedown_span_s": 2592000,
-  "job_net_cap_bytes": 400000000,
-  "month_store_cap_bytes": 1500000000
+  "job_net_cap_bytes": 16000000,
+  "week_store_cap_bytes": 330000000,
+  "week_asset_cap": 900
 }
