@@ -16,8 +16,9 @@ held-out value (the verifier two), in Q3 none had been seen. Q1's addenda 6 to 1
 stopped part-way on a data error, two re-pins and the completed run.
 Q2 and Q3 were each scored once on their held-out windows from pin `9f6a7c9`. As their
 addenda require, the verifier then recomputed every scored number and verdict from the cached
-responses with its own code and found them equal; that code is not in this repository, and the
-check is described in [`docs/paper.md`](docs/paper.md). Q1's held-out pull
+responses with its own code and found them equal. That code and its output are committed
+([`verify/`](verify/), [`results/verify/`](results/verify/)), and a test holds the output to
+the results files. Q1's held-out pull
 stopped under its pin on markets Kalshi lists but does not serve, and was completed from a
 commit changed after the pin; by the pre-registration's own rule that result is reported
 beside the uncompleted pinned run and labelled post hoc.
@@ -75,9 +76,13 @@ releases count, test statistics) are listed with alternatives in [`DECISIONS.md`
 
 Scored on the held-out window, each analysed once on a pinned commit (Q2 and Q3 share pin
 `9f6a7c9`; Q1's is described in its section); the pulls were interrupted and resumed, or
-completed in attempts, as each section says. The verifier's own implementation, which is not in
-this repository, reproduces every scored number and verdict of all three (described in
-[`docs/paper.md`](docs/paper.md)).
+completed in attempts, as each section says. A second implementation, written by the verifier
+from the frozen text and importing nothing from this package, reproduces every scored number and
+verdict of all three from the raw responses ([`verify/`](verify/); its output is in
+[`results/verify/`](results/verify/), and `tests/test_independent_check.py` holds that output to
+the results files). It did not recompute the bootstrap intervals of Q2 and Q3 or any variant's
+interval. Rerunning it needs the raw cache, which is not committed, so CI checks the recorded
+output, not a fresh run.
 
 **How figures are rounded.** Every figure is rounded against the claim it supports: an
 effect toward the weaker claim, an interval's ends outward, and p-values, standard errors,
@@ -179,8 +184,8 @@ Read with care:
   monthly volume in October 2026 was more than six times September 2025's.
 - The other variants keep the gap between 33.30 and 48.84 pp; with sports excluded it is
   33.95 pp (95% CI 27.33 to 40.53) on 4,487 markets.
-- The verifier's own implementation, written before it opened this result and not in this
-  repository, matches the primary result's point estimates, p-values, Holm values and
+- The second implementation ([`verify/`](verify/)), written before the verifier opened this
+  result, matches the primary result's point estimates, p-values, Holm values and
   verdicts from the raw responses; its intervals differ by resampling noise (gap 30.86 to
   36.56 against 30.80 to 36.63). Six of the seven variants match in every point estimate and
   count, the sub-cent variant in all but one column, and the variants' intervals were not
@@ -222,6 +227,13 @@ A market Kalshi answers 404 for is not cached, so a replay of the Q1 pull asks f
 Raw API responses are cached under `data/` (gitignored); derived summaries go to `results/`
 as JSON. Every script reads from that cache first, so a re-run replays the same bytes.
 
+The independent recompute reruns from the same cache and the pulled Q1 files:
+
+```bash
+uv run python scripts/independent_check.py --cache data/cache --data data   # writes results/verify/
+PM_CACHE=data/cache PM_DATA=data uv run pytest tests/test_independent_check.py
+```
+
 ## Data
 
 - Kalshi public trade API: market list, series fee regimes and fee-change history, and every
@@ -252,7 +264,8 @@ as JSON. Every script reads from that cache first, so a re-run replays the same 
 - Q3 has no depth or queue position: an edge is a price gap at the touch, not a fill.
 - Bootstrap p-values cannot go below 1/2001, and both of Q1's bootstrap tests sit on that floor.
 - One person wrote the pipelines; the check is a second, independent implementation by the
-  verifier, not a second team, and its code is not in this repository.
+  verifier (in [`verify/`](verify/)), not a second team. It reads the same cached responses,
+  so it cannot catch an error in what the venues served.
 
 ## License
 

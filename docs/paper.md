@@ -185,8 +185,8 @@ at or before the close; on the other reading, which allows a candle ending up to
 later, 25 markets' spreads differ and one market enters the sample while one leaves (the
 verifier's count).
 
-**Independent check.** A second implementation, written by the verifier and scored before it
-opened the result file, rebuilt the snapshots from the raw responses (no market differs in
+**Independent check.** A second implementation (`verify/`, output in `results/verify/`),
+written by the verifier and scored before it opened the result file, rebuilt the snapshots from the raw responses (no market differs in
 trade time, price, side or count), recomputed every fee (0 of 122,550 positions, counted before the
 spread filter, differ) and drew the three frames again (identical). Its point estimates, p-values, Holm values and
 verdicts equal the file's. Its bootstrap intervals, from its own seed, differ by resampling
@@ -222,7 +222,8 @@ the median τ50 was 2 minutes (95% CI 1–9) and the median τ90 11 minutes (95%
 Kalshi's speed: across the 5 releases that moved on both venues the median τ50 difference was
 0 minutes (95% CI −5 to 3; C4 supported at the minimum count of five). Every scored
 number and verdict was reproduced by an independent implementation the verifier wrote from
-the frozen text, as Q2 addendum 4 requires; its code is not in this repository.
+the frozen text, as Q2 addendum 4 requires; its code and output are in `verify/` and
+`results/verify/`.
 
 Variants (pipeline output, not independently recomputed; five were pre-registered and all are
 reported): with a 2 bp moving threshold, τ50 1 and τ90 4 minutes over 7 releases; from the
@@ -313,7 +314,7 @@ fourth claim rests on 5. Q3 prices no depth and no queue position, and its one f
 turns on how a resolution risk with zero observed events is priced. All three held-out runs
 were interrupted and resumed from the same cache; each is recorded in a dated addendum. The
 pipelines have one author; the check on them is one independent reimplementation, by the
-verifier, whose code is not in this repository. Figures are rounded against the claim they
+verifier (`verify/`), which reads the same cached responses. Figures are rounded against the claim they
 support: effects toward the weaker claim, interval ends outward, p-values, standard errors,
 shares of misses and costs up.
 
@@ -321,4 +322,5 @@ shares of misses and costs up.
 
 `make check`, then the scripts listed in the README in order. Every result JSON records the
 git commit, whether the tree was dirty, the tags at HEAD and the sha256 of each
-pre-registration file it was scored against.
+pre-registration file it was scored against. `scripts/independent_check.py` reruns the second
+implementation in `verify/` on the same cache and writes its output to `results/verify/`.

@@ -1,0 +1,49 @@
+{
+ "cache_views": {
+  "q1": {
+   "cutoff_utc": "2026-12-25T02:48:45Z",
+   "files": 143746
+  },
+  "q2": {
+   "cutoff_utc": "2026-12-24T08:32:09Z",
+   "files": 23028
+  },
+  "q3": {
+   "cutoff_utc": "2026-12-24T08:55:15Z",
+   "files": 26041
+  }
+ },
+ "dtb3_sha256": "f7152541c16f76ff208c74ab162e93c6492c698dba2582a4aa54433df23b2fb5",
+ "generated_utc": "2026-12-30T03:04:04Z",
+ "inputs": {
+  "results/q1/frame_heldout.json": "9bce77eb085aaa425beb4b5dc00f838ca5b48ad2af57efa1b311fd03ef371835",
+  "results/q1/heldout.json": "472a7194916394e48e48f8e3c4588d987bc54d4580de49a088c37c366ee64c65",
+  "results/q2/heldout.json": "fa2ba54366718db4e519487ddd45c587b7686a12fd646671d2ef5124102cf775",
+  "results/q3/heldout.json": "71fff97724a06ce6853960d9d29df0d719477887c52570584d9621824fdb372f",
+  "results/q3/heldout_extra.json": "49debba10fac4c25170fe6738652aa9cd2582ee0f585d058df24865ad677b0b7"
+ },
+ "resamples": 2000,
+ "returncodes": {
+  "q1_fees": 0,
+  "q1_frames_and_estimates": 0,
+  "q1_rebuild": 0,
+  "q1_score": 0,
+  "q1_variant_beta": 0,
+  "q1_variants": 0,
+  "q2_recompute": 0,
+  "q3_recompute": 0,
+  "q3_violations": 0
+ },
+ "scripts": {
+  "q1_fees.py": "ec0ae13074cb118b80e59b3d875a260551bc92b3618abd347ab17bbd4da0cb3e",
+  "q1_frames_and_estimates.py": "df4e404537a3a029afd2eb9e5e5c498419f3b85fb3434ef60869df213d3d2f3e",
+  "q1_rebuild.py": "49c59deae8b9b5f7270067ead26aeab6c6987f7aa74ef7f2b034e9ab1233f8fb",
+  "q1_score.py": "dc4c6102d81e732144a06a8a9502b9363cee8b6bcc6e557ca11371251aad6339",
+  "q1_variant_beta.py": "9052c8d13c7219d0169c5e6d44f652e741c61b202d76c70a25187d19b449f356",
+  "q1_variants.py": "60458690ce2133e43c82ff1ff9744d55d1d6ea0887b8141b6fead63e4d01e95d",
+  "q2_recompute.py": "438f7465e3f7201a99b52d56051d9e02429b4803f1a363a0bae3d6efb1cf8211",
+  "q3_recompute.py": "fe1e78e101857b963a9a2d873d11c51db04cd205fc85286e2350237f773b5e41",
+  "q3_violations.py": "9408d751a5d4210d7c1289ba6d114b06d3f5318883e9b71096586070e2ec86e8"
+ },
+ "seed": 7
+}

@@ -1,0 +1,34 @@
+universe rows 3742997 | types ['binary'] | statuses ['finalized'] | hourly/15-min rows 0 | KXMVE series rows 0
+tickers containing 'MVE': 408 in series ['KXARGPREMDIVGAME', 'KXATPCHALLENGERDOUBLES', 'KXATPCHALLENGERMATCH', 'KXBBSERIEAGAME', 'KXBBSERIEASPREAD', 'KXBBSERIEATOTAL', 'KXCAPRIMARY', 'KXCS2GAME']
+frame paper: mine 2726 events 10016 markets, qualifying events 11012 | committed 2726 / 10016 / 11012 | identical True | event keys ['event_ticker', 'rank', 'series_ticker', 'tickers'] | top keys ['close_time_utc', 'generated_utc', 'git_commit', 'n_events', 'n_events_qualifying_in_window', 'n_markets', 'seed', 'target_markets', 'universe_rows', 'universe_sha256', 'window']
+frame dev: mine 1637 events 6002 markets, qualifying events 4490 | committed 1637 / 6002 / 4490 | identical True | event keys ['event_ticker', 'rank', 'series_ticker', 'tickers'] | top keys ['close_time_utc', 'generated_utc', 'git_commit', 'n_events', 'n_events_qualifying_in_window', 'n_markets', 'seed', 'target_markets', 'universe_rows', 'universe_sha256', 'window']
+frame heldout: mine 7454 events 30004 markets, qualifying events 242396 | committed 7454 / 30004 / 242396 | identical True | event keys ['event_ticker', 'rank', 'series_ticker', 'tickers'] | top keys ['close_time_utc', 'generated_utc', 'git_commit', 'n_events', 'n_events_qualifying_in_window', 'n_markets', 'seed', 'target_markets', 'universe_rows', 'universe_sha256', 'window']
+markets pulled 30004 | unique 30004 | all in frame True | frame covered True
+drop reasons {'': 29727, 'not_settled_yes_no': 261, 'api_404:trades': 16} | results {'no': 18314, 'yes': 11429, 'scalar': 261}
+no two-sided candle 446 | spread over 20c 4822 | kept markets 24459 | kept with no snapshot 0
+positions 122550 | takers 61275 makers 61275 | won == (outcome == result): True | price is the side's: True | max day 10 | snapshots after close 0
+snapshots 61275 | every one has a taker and a maker on opposite sides, prices summing to 1: True
+taker fee / quadratic-x1 fee: values [0.5, 0.502857, 0.50289, 0.502924, 0.502994, 0.50303] | maker (always variant) ratio values [0.5, 0.511628, 0.512195, 0.512821, 0.513514, 0.514286] | makers charged in primary 12422 of 61275 | never-variant charges 0
+SAME n_positions: mine 103942 | file 103942
+SAME n_markets: mine 24416 | file 24416
+SAME n_events: mine 6555 | file 6555
+DIFF off_grid: mine 173 | file 178
+SAME taker_mean: mine -0.42031873542439746 | file -0.42031873542439746
+SAME maker_mean: mine -0.08362011277829093 | file -0.08362011277829093
+SAME gap_pp: mine 33.66986226461065 | file 33.66986226461065
+SAME taker_1_10c_mean: mine -0.8823751409350986 | file -0.8823751409350986
+SAME n_events_taker_1_10c: mine 5692 | file 5692
+SAME mz_alpha: mine -1.8235707107734964 | file -1.8235707107734964
+SAME mz_psi: mine 0.016375398480463658 | file 0.016375398480463658
+SAME mz_se_alpha: mine 0.28478626360846115 | file 0.28478626360846576
+SAME mz_se_psi: mine 0.004818853978758465 | file 0.004818853978758522
+SAME mz_n: mine 51971 | file 51971
+SAME mz_clusters: mine 6555 | file 6555
+SAME psi_p: mine 0.00034118228283651716 | file 0.00034118228283656806
+SAME months: mine ['2025-09', '2025-10', '2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10'] | file ['2025-09', '2025-10', '2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10']
+SAME beta: mine -0.24104705764563986 | file -0.24104705764570408
+C0 by my numbers: |taker + 0.3146| = 0.1057 | |maker + 0.0964| = 0.0128 | pass False | file scoring {'holm': {'C3': {'p': 0.00034118228283656806, 'p_holm': 0.001023546848509704, 'reject': True}, 'C1': {'p': 0.0004997501249375312, 'p_holm': 0.001023546848509704, 'reject': True}, 'C2': {'p': 0.0004997501249375312, 'p_holm': 0.001023546848509704, 'reject': True}}, 'C1': {'verdict': 'supported', 'band': True, 'test_rejects_h0': True, 'gap_pp': 33.66986226461065, 'ci95': [30.806684869904746, 36.627492108599924]}, 'C2': {'verdict': 'supported', 'band': True, 'test_rejects_h0': True, 'mean': -0.8823751409350986, 'ci95': [-0.9176488053477744, -0.8459636151416948], 'n_events': 5692}, 'C3': {'verdict': 'supported', 'test_rejects_h0': True, 'psi': 0.016375398480463658}, 'C4': {'verdict': 'out', 'psi': 0.016375398480463658, 'gap_pp': 33.66986226461065}, 'C5': {'verdict': 'in', 'beta': -0.24104705764570408, 'ci95': [-7.429046945156348, 6.280506503941937], 'n_months': 14}, 'minimums': {'C2_events': 30, 'C5_months': 6}}
+counts file: {'markets_in_frame_pulled': 30004, 'dropped_not_settled_yes_no': 261, 'dropped_fee_type': 0, 'dropped_api_404': 16, 'dropped_no_two_sided_candle': 446, 'dropped_spread_over_20c': 4822, 'markets_with_no_snapshot': 0, 'snapshots_off_grid': 178} | mine: not settled 261 no candle 446 wide 4822 no snapshot 0
+trend monthly gaps mine [np.float64(20.43), np.float64(29.42), np.float64(43.88), np.float64(43.33), np.float64(33.59), np.float64(50.87), np.float64(44.64), np.float64(47.58), np.float64(49.49), np.float64(35.21), np.float64(33.95), np.float64(28.18), np.float64(26.08), np.float64(20.64)] | ln volume [21.71, 22.09, 22.4, 22.48, 22.79, 22.82, 23.0, 23.0, 23.13, 23.51, 23.73, 23.37, 23.44, 23.61]
+my bootstrap CI: taker [-0.4399, -0.3993] file [-0.4406, -0.4002] | gap [30.86, 36.56] file [30.81, 36.63] | 1-10c [-0.9162, -0.8459] file [-0.9176, -0.846]
+my p: gap 0.0004997501249375312 file 0.0004997501249375312 | 1-10c 0.0004997501249375312 file 0.0004997501249375312

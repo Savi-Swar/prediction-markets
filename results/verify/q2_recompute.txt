@@ -1,0 +1,14 @@
+releases in window 36 | missing Kalshi market lists 0 | Polymarket leg: releases 15 skipped (no unique event) 0 trade chains not reaching the start 1
+  n_releases_measured: 25 || pipeline 25 -> SAME
+  n_placebos_measured: 118 || pipeline 118 -> SAME
+  n_moving: 15 || pipeline 15 -> SAME
+  median_abs_move_release: 1.2276730185581375 || pipeline 1.2276730185581375 -> SAME
+  median_abs_move_placebo: 0.09320181648576176 || pipeline 0.09320181648576176 -> SAME
+  mann_whitney_p_one_sided: 4.2481008846616946e-08 || pipeline 4.2481008846616946e-08 -> SAME
+  mann_whitney_p_placebo_median_per_release: 1.0147385015011661e-05 || pipeline 1.0147385015011661e-05 -> SAME
+  median_tau50: 2.0 || pipeline 2.0 -> SAME
+  median_tau90: 11.0 || pipeline 11.0 -> SAME
+  polymarket leg: moving on both 5, median tau50 difference 0.0 (drop-before-sum order: 5, 0.0) || pipeline in leg 15 moving both 5 median 0.0 -> SAME
+verdicts by the frozen rules (my recompute): {'C1': 'supported', 'C2': 'supported', 'C3': 'supported', 'C4': 'supported'} | C1 parts: test True ratio True
+pipeline scoring: {'C1': 'supported', 'C2': 'supported', 'C3': 'supported', 'C4': 'supported'}
+per-release M compared with the pipeline: 36 releases, 0 different
