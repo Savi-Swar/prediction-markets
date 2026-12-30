@@ -206,17 +206,6 @@ completes under its one-shot rule, its result carries no post hoc label.
 [`prereg/q1f-forward.md`](prereg/q1f-forward.md),
 [`prereg/q1f-claims.json`](prereg/q1f-claims.json).
 
-### Order-book recorder (running; nothing read)
-
-A scheduled job records public Kalshi order books every 30 minutes for a fixed hash sample of
-events, for a market-making question that is not pre-registered yet. It asks only for markets
-closing on or after 2027-02-01, so it never touches the forward windows above. Each hourly file
-is encrypted on the runner to a public key in this repo and kept outside git; the private key
-is offline, and no file is decrypted before that question's rule, bands and scorer are frozen
-and pinned. Until 2027-01-22 it runs on a small shake-down set that will not be scored.
-[`src/prediction_markets/recorder.py`](src/prediction_markets/recorder.py),
-[`data_static/recorder.json`](data_static/recorder.json).
-
 ## How to run
 
 ```bash
@@ -255,6 +244,17 @@ PM_CACHE=data/cache PM_DATA=data uv run pytest tests/test_independent_check.py
 - Release calendar ([`data_static/release_calendar.csv`](data_static/release_calendar.csv))
   from the Bureau of Labor Statistics and the Federal Reserve, with the 2025 shutdown delays.
 - 3-month Treasury bill rate (FRED DTB3) for the cost of capital in Q3.
+
+## Order-book recorder (running; nothing read)
+
+A scheduled job records public Kalshi order books every 30 minutes for a fixed hash sample of
+events, for a market-making question that is not pre-registered yet. It asks only for markets
+closing on or after 2027-02-01, so it never touches the forward windows. Each hourly file
+is encrypted on the runner to a public key in this repo and kept outside git; the private key
+is offline, and no file is decrypted before that question's rule, bands and scorer are frozen
+and pinned. Until 2027-01-22 it runs on a small shake-down set that will not be scored.
+[`src/prediction_markets/recorder.py`](src/prediction_markets/recorder.py),
+[`data_static/recorder.json`](data_static/recorder.json).
 
 ## Limits
 
