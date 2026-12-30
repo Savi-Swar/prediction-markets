@@ -2,7 +2,8 @@ name: record-books
 
 # Records public Kalshi order books for the maker-strategy study. Each hour's file is
 # encrypted on the runner and attached to a draft release, outside git. See
-# src/prediction_markets/recorder.py for the rules (no market closing before 2027-02-01).
+# src/prediction_markets/recorder.py for the rules (no market closing before 2027-02-01, and
+# no request at all before that date: until then a scheduled run exits at once).
 
 on:
   schedule:
@@ -12,13 +13,10 @@ on:
       minutes:
         description: "How long to record"
         default: "20"
-  # A one-minute run from a runner, without uploading, whenever the recorder itself changes.
-  pull_request:
-    paths:
-      - src/prediction_markets/recorder.py
-      - scripts/record_books.py
-      - data_static/recorder.json
-      - .github/workflows/record-books.yml
+      selftest:
+        description: "Upload one made-up sealed file instead (asks Kalshi for nothing)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -37,11 +35,11 @@ jobs:
       - name: Record
         env:
           GH_TOKEN: ${{ github.token }}
-          MINUTES: ${{ github.event_name == 'schedule' && '280' || github.event_name == 'pull_request' && '1' || inputs.minutes }}
-          UPLOAD: ${{ github.event_name != 'pull_request' && '--upload' || '' }}
-        run: uv run --no-dev python -u scripts/record_books.py --minutes "$MINUTES" $UPLOAD --run-tag "${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          MINUTES: ${{ github.event_name == 'schedule' && '280' || inputs.minutes }}
+          SELFTEST: ${{ inputs.selftest && '--selftest' || '' }}
+        run: uv run --no-dev python -u scripts/record_books.py --minutes "$MINUTES" $SELFTEST --upload --run-tag "${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
       - name: Keep the encrypted files if an upload failed
-        if: failure() && github.event_name != 'pull_request'
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: recorder-${{ github.run_id }}-${{ github.run_attempt }}

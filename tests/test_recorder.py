@@ -5,9 +5,9 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import struct
 import subprocess
 import sys
-import time
 from dataclasses import replace
 from pathlib import Path
 from types import ModuleType, SimpleNamespace
@@ -16,8 +16,8 @@ from typing import Any
 import httpx
 import pytest
 from cryptography.exceptions import InvalidTag
-from cryptography.hazmat.primitives import serialization
-from cryptography.hazmat.primitives.asymmetric import rsa
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import padding, rsa
 
 from prediction_markets import recorder
 from prediction_markets.kalshi import iso, parse_ts
@@ -121,7 +121,7 @@ def sampled(n: int, fraction: float = CFG.sample_fraction, inside: bool = True) 
 # ---------------------------------------------------------------- the committed setup
 
 
-def test_the_committed_config_is_the_shake_down_setup() -> None:
+def test_the_committed_config_keeps_the_agreed_limits() -> None:
     assert recorder.FLOOR_CLOSE_UTC == "2027-02-01T00:00:00Z"
     assert CFG.sample_fraction == 0.1 and CFG.cadence_s == 1800 and CFG.batch == 40
     assert CFG.max_markets == 200  # raised only once the traffic is cleared with the owner
@@ -162,10 +162,11 @@ def test_the_workflow_runs_on_a_schedule_with_only_the_repo_token() -> None:
     assert "scripts/record_books.py" in wf and "--upload" in wf
     minutes = 280  # 40 minutes past the next start, so a late start leaves no gap
     assert f"'{minutes}'" in wf and minutes * 60 >= 4 * 3600 + 40 * 60
-    # a pull request that changes the recorder runs it for one minute and uploads nothing
-    assert "github.event_name == 'pull_request' && '1'" in wf
-    assert "UPLOAD: ${{ github.event_name != 'pull_request' && '--upload' || '' }}" in wf
-    assert '--minutes "$MINUTES" $UPLOAD --run-tag' in wf
+    # no pull-request trigger: nothing but the schedule and a manual start may ask Kalshi
+    assert "pull_request" not in wf and "push:" not in wf
+    assert "MINUTES: ${{ github.event_name == 'schedule' && '280' || inputs.minutes }}" in wf
+    assert "SELFTEST: ${{ inputs.selftest && '--selftest' || '' }}" in wf
+    assert '--minutes "$MINUTES" $SELFTEST --upload --run-tag' in wf
     assert "timeout-minutes: 300" in wf and minutes < 300
     # files per week: an hourly file for each clock hour a job touches, plus its status file
     per_job = -(-(minutes + 60) // 60) + 1
@@ -188,18 +189,20 @@ def test_event_hash_is_fixed_by_the_ticker_and_spreads_evenly() -> None:
 
 def test_no_listing_request_reaches_below_the_floor() -> None:
     api = Api([market(f"{ev}-A", FLOOR + 5 * DAY) for ev in sampled(5)])
-    for now in (JAN5, FLOOR - 11 * DAY - 1, FLOOR - 5 * DAY, FLOOR - 3600, FEB10):
+    for now in (FLOOR, FLOOR + 3600, FEB10):
         pick(api, now, CFG)
     assert api.listings() and all(p["min_close_ts"][0] >= FLOOR for p in api.listings())
     assert all(p["mve_filter"] == ["exclude"] and "status" not in p for p in api.listings())
 
 
-def test_before_the_window_opens_only_the_shake_down_listing_is_asked() -> None:
+def test_nothing_is_listed_before_the_start() -> None:
+    # a market listed to close after the floor can close early, into the forward window
     api = Api([market(f"{ev}-A", FLOOR + 5 * DAY) for ev in sampled(3)])
-    sel = pick(api, JAN5, CFG)
-    assert len(api.listings()) == 1
-    assert api.listings()[0]["max_close_ts"] == [int(FLOOR + CFG.shakedown_span_s)]
-    assert sel is not None and {m["set"] for m in sel} == {"shakedown"} and len(sel) == 3
+    for now in (JAN5, FLOOR - 11 * DAY, FLOOR - 1):
+        with pytest.raises(recorder.FloorViolation, match="before the start"):
+            pick(api, now, CFG)
+    assert api.calls == []
+    assert pick(api, FLOOR, CFG) is not None and len(api.listings()) == 1
 
 
 def test_a_listing_asked_from_below_the_floor_is_refused() -> None:
@@ -212,8 +215,29 @@ def test_a_listing_asked_from_below_the_floor_is_refused() -> None:
 def test_a_row_below_the_floor_stops_discovery() -> None:
     api = Api([market("KXA-1", FLOOR + DAY), market("KXB-1", FLOOR - 60)])
     api.ignore_filter = True
-    with pytest.raises(recorder.FloorViolation):
-        pick(api, JAN5, CFG)
+    with pytest.raises(recorder.FloorViolation, match="closes before the floor"):
+        pick(api, FEB10, CFG)
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"event_ticker": "KXB", "close_time": "2027-02-12T00:00:00Z"},  # no ticker
+        {"ticker": "KXB-1", "close_time": "2027-02-12T00:00:00Z"},  # no event
+        {"ticker": "KXB-1", "event_ticker": "KXB"},  # no close time
+        {"ticker": "KXB-1", "event_ticker": "KXB", "close_time": "soon"},
+        {"ticker": None, "event_ticker": "KXB", "close_time": "2027-02-12T00:00:00Z"},
+        "not a row",
+    ],
+)
+def test_a_listing_with_a_row_that_cannot_be_checked_is_not_used(bad: Any) -> None:
+    ev = sampled(1)[0]
+    good = market(f"{ev}-A", FEB10 + 2 * DAY)
+    assert pick(lambda path, params: {"markets": [good], "cursor": ""}, FEB10, CFG) is not None
+    assert pick(lambda path, params: {"markets": [good, bad], "cursor": ""}, FEB10, CFG) is None
+    below = market("KXOLD-1", FLOOR - 60)
+    with pytest.raises(recorder.FloorViolation):  # a row below the floor still stops the job
+        pick(lambda path, params: {"markets": [bad, below], "cursor": ""}, FEB10, CFG)
 
 
 def test_the_window_set_is_sampled_active_markets_in_the_lead_range_lowest_hash_first() -> None:
@@ -224,7 +248,7 @@ def test_the_window_set_is_sampled_active_markets_in_the_lead_range_lowest_hash_
     ms += [market(f"{ins[1]}-C", now + 3600)]  # closes inside the last 12 hours
     ms += [market(f"{ins[2]}-D", now + 12 * DAY)]  # more than 11 days out
     ms += [market(f"{ins[3]}-E", now + 2 * DAY, mve_collection_ticker="KXMVE")]
-    cfg = replace(CFG, shakedown_markets=0)
+    cfg = CFG
     sel = pick(Api(ms), now, cfg)
     assert sel is not None
     assert [m["ticker"] for m in sel] == [f"{ev}-A" for ev in sorted(ins, key=recorder.event_hash)]
@@ -239,7 +263,7 @@ def test_over_the_limit_whole_events_are_left_out_and_the_cut_is_reported() -> N
     evs = sorted(sampled(4), key=recorder.event_hash)
     ms = [market(f"{ev}-{x}", now + 2 * DAY) for ev in evs for x in "ABC"]  # 12 markets, 4 events
     ms += [market(f"{ev}-A", now + 2 * DAY) for ev in sampled(5, inside=False)]
-    cfg = replace(CFG, shakedown_markets=0)
+    cfg = CFG
     full = recorder.discover(Api(ms), now, cfg)
     assert full is not None and len(full.markets) == 12 and full.cut is None
     assert (full.listed, full.sampled) == (17, 12)
@@ -253,25 +277,6 @@ def test_over_the_limit_whole_events_are_left_out_and_the_cut_is_reported() -> N
     assert all(recorder.event_hash(m["event_ticker"]) < exact.cut for m in exact.markets)
 
 
-def test_the_shake_down_set_only_fills_the_room_the_window_set_leaves() -> None:
-    now = FLOOR - 2 * DAY  # window: markets closing from the floor to nine days after it
-    ins = sampled(4)
-    ms = [market(f"{ev}-A", FLOOR + DAY) for ev in ins]
-    ms += [market(f"KXFAR-{i}-A", FLOOR + 20 * DAY) for i in range(10)]
-    sel = pick(Api(ms), now, replace(CFG, shakedown_markets=6))
-    assert sel is not None and [m["set"] for m in sel] == ["window"] * 4 + ["shakedown"] * 2
-    assert len({m["ticker"] for m in sel}) == 6
-    full = pick(Api(ms), now, replace(CFG, shakedown_markets=3))
-    assert full is not None and [m["set"] for m in full] == ["window"] * 4
-
-
-def test_the_shake_down_set_takes_active_markets_only() -> None:
-    ms = [market(f"KXFAR-{i}-A", FLOOR + 5 * DAY, "active" if i % 2 else "closed") for i in range(6)]
-    sel = pick(Api(ms), JAN5, CFG)
-    assert sel is not None and sorted(m["ticker"] for m in sel) == ["KXFAR-1-A", "KXFAR-3-A", "KXFAR-5-A"]
-    assert {m["status"] for m in sel} == {"active"}
-
-
 def test_a_row_outside_the_asked_range_is_never_selected() -> None:
     now = FEB10
     ins = sampled(3)
@@ -280,7 +285,7 @@ def test_a_row_outside_the_asked_range_is_never_selected() -> None:
     ms += [market(f"{ins[2]}-A", now + 30 * DAY)]  # far beyond 11 days
     api = Api(ms)
     api.ignore_filter = True  # the server sends rows the request did not ask for
-    sel = pick(api, now, replace(CFG, shakedown_markets=0))
+    sel = pick(api, now, CFG)
     assert sel is not None and [m["ticker"] for m in sel] == [f"{ins[0]}-A"]
 
 
@@ -288,10 +293,10 @@ def test_listings_are_paged_and_a_failed_page_gives_no_selection() -> None:
     now = FEB10
     ms = [market(f"{ev}-A", now + 2 * DAY) for ev in sampled(7)]
     api = Api(ms, page=3)
-    sel = pick(api, now, replace(CFG, shakedown_markets=0))
+    sel = pick(api, now, CFG)
     assert sel is not None and len(sel) == 7 and len(api.listings()) == 3
     api.fail_listing = True
-    assert pick(api, now, replace(CFG, shakedown_markets=0)) is None
+    assert pick(api, now, CFG) is None
 
 
 # ---------------------------------------------------------------- one cycle
@@ -313,12 +318,12 @@ def selection(n: int, close: float = FLOOR + DAY) -> list[dict[str, Any]]:
 def test_a_cycle_asks_for_the_selected_markets_in_batches_and_keeps_each_book_as_served() -> None:
     api = Api([])
     sel = selection(95)
-    books, failed = recorder.poll_books(api, sel, CFG, lambda: 1234.5)
+    books, failed = recorder.poll_books(api, sel, CFG, lambda: FEB10 + 0.5)
     assert [len(p["tickers"]) for _, p in api.calls] == [40, 40, 15]
     assert api.asked() == [m["ticker"] for m in sel] and failed == []
     assert books[0] == {
         "k": "book",
-        "t": 1234.5,
+        "t": FEB10 + 0.5,
         "ticker": "KXS-0-A",
         "set": "window",
         "yes": [["0.0700", "13.00"]],
@@ -328,27 +333,47 @@ def test_a_cycle_asks_for_the_selected_markets_in_batches_and_keeps_each_book_as
 
 def test_each_book_carries_the_set_of_its_market() -> None:
     sel = selection(3)
-    sel[1]["set"] = "shakedown"
-    books, _ = recorder.poll_books(Api([]), sel, CFG, time.time)
+    sel[1]["set"] = "other"
+    books, _ = recorder.poll_books(Api([]), sel, CFG, lambda: FEB10)
     assert [(b["ticker"], b["set"]) for b in books] == [
         ("KXS-0-A", "window"),
-        ("KXS-1-A", "shakedown"),
+        ("KXS-1-A", "other"),
         ("KXS-2-A", "window"),
     ]
+
+
+def test_a_cycle_before_the_start_asks_for_nothing() -> None:
+    api = Api([])
+    for now in (JAN5, FLOOR - 0.001):
+        with pytest.raises(recorder.FloorViolation, match="before the start"):
+            recorder.poll_books(api, selection(3), CFG, lambda now=now: now)
+    assert api.calls == []
+    books, _ = recorder.poll_books(api, selection(3), CFG, lambda: FLOOR)
+    assert len(books) == 3
 
 
 def test_a_cycle_never_asks_for_a_market_below_the_floor_and_lists_what_failed() -> None:
     api = Api([])
     sel = selection(2) + selection(1, close=FLOOR - 1)[:1]
     sel[2]["ticker"] = "KXOLD-1-A"
-    books, _ = recorder.poll_books(api, sel, CFG, time.time)
+    books, _ = recorder.poll_books(api, sel, CFG, lambda: FEB10)
     assert "KXOLD-1-A" not in api.asked() and len(books) == 2
     api.fail_books = True
-    books, failed = recorder.poll_books(api, selection(3), CFG, time.time)
+    books, failed = recorder.poll_books(api, selection(3), CFG, lambda: FEB10)
     assert books == [] and failed == ["KXS-0-A", "KXS-1-A", "KXS-2-A"]
 
 
 # ---------------------------------------------------------------- the file
+
+
+def file_parts(blob: bytes, private_key_pem: bytes) -> tuple[bytes, bytes]:
+    """The AES key (unwrapped with the private key) and the nonce of one sealed file."""
+    off = len(recorder.MAGIC)
+    (n,) = struct.unpack(">H", blob[off : off + 2])
+    priv = serialization.load_pem_private_key(private_key_pem, password=None)
+    assert isinstance(priv, rsa.RSAPrivateKey)
+    oaep = padding.OAEP(mgf=padding.MGF1(algorithm=hashes.SHA256()), algorithm=hashes.SHA256(), label=None)
+    return priv.decrypt(blob[off + 2 : off + 2 + n], oaep), blob[off + 2 + n : off + 2 + n + 12]
 
 
 def test_a_sealed_file_round_trips_only_with_the_private_key(keys: tuple[bytes, bytes]) -> None:
@@ -359,6 +384,9 @@ def test_a_sealed_file_round_trips_only_with_the_private_key(keys: tuple[bytes, 
     assert b"KXSECRET" not in blob and b"0.0700" not in blob
     assert recorder.unseal(blob, priv) == recs
     assert recorder.seal(recs, pub) != blob  # a fresh key and nonce each time
+    parts = [file_parts(recorder.seal(recs, pub), priv) for _ in range(3)]
+    assert all(len(key) == 32 and len(nonce) == 12 for key, nonce in parts)  # AES-256, 96-bit nonce
+    assert len({key for key, _ in parts}) == 3 and len({nonce for _, nonce in parts}) == 3
     other = rsa.generate_private_key(public_exponent=65537, key_size=2048).private_bytes(
         serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()
     )
@@ -399,11 +427,11 @@ def record(
 def test_a_job_polls_on_the_shared_clock_and_writes_an_hourly_file(keys: tuple[bytes, bytes]) -> None:
     start = FEB10 + 420  # seven minutes past the hour
     ms = [market(f"{ev}-A", start + 2 * DAY) for ev in sampled(3)]
-    s, files = record(Api(ms), keys, start, 2 * 3600 + 600, replace(CFG, shakedown_markets=0))
+    s, files = record(Api(ms), keys, start, 2 * 3600 + 600)
     cycles = [r for recs in files.values() for r in recs if r["k"] == "cycle"]
     assert [c["t0"] for c in cycles] == [start, *[FEB10 + 1800 * i for i in range(1, 5)]]
     assert s.cycles == 5 and s.cycles_with_a_book == 5 and s.books == 15 and s.exit_code() == 0
-    assert s.selected_window == 3 and s.selected_shakedown == 0
+    assert s.selected_window == 3 and s.stopped == ""
     assert len(files) == 3 and list(files) == [c["name"] for c in s.chunks]
     assert all(n.startswith("books-2027021") and n.endswith(".pmrec") and "-t1-" in n for n in files)
     for recs in files.values():  # every file names the markets its books belong to
@@ -417,7 +445,7 @@ def test_a_job_polls_on_the_shared_clock_and_writes_an_hourly_file(keys: tuple[b
 def test_a_cut_is_written_into_every_file_and_counted(keys: tuple[bytes, bytes]) -> None:
     evs = sorted(sampled(3), key=recorder.event_hash)
     ms = [market(f"{ev}-{x}", FEB10 + 2 * DAY) for ev in evs for x in "AB"]
-    cfg = replace(CFG, shakedown_markets=0, max_markets=4)
+    cfg = replace(CFG, max_markets=4)
     s, files = record(Api(ms), keys, FEB10, 2 * 3600 + 600, cfg)
     assert len(files) == 3 and s.discoveries_cut == 1 and s.selected_window == 4 and s.sampled_last == 6
     for recs in files.values():
@@ -428,14 +456,14 @@ def test_a_cut_is_written_into_every_file_and_counted(keys: tuple[bytes, bytes])
 def test_markets_are_listed_again_every_six_hours(keys: tuple[bytes, bytes]) -> None:
     ms = [market(f"{ev}-A", FEB10 + 3 * DAY) for ev in sampled(2)]
     api = Api(ms)
-    s, _ = record(api, keys, FEB10, 13 * 3600, replace(CFG, shakedown_markets=0))
+    s, _ = record(api, keys, FEB10, 13 * 3600)
     assert s.discoveries == 3 and len(api.listings()) == 3
 
 
 def test_a_job_that_gets_no_book_fails_and_writes_no_book(keys: tuple[bytes, bytes]) -> None:
     api = Api([market(f"{ev}-A", FEB10 + 2 * DAY) for ev in sampled(2)])
     api.fail_books = True
-    s, files = record(api, keys, FEB10, 3700, replace(CFG, shakedown_markets=0))
+    s, files = record(api, keys, FEB10, 3700)
     assert s.cycles == 3 and s.cycles_with_a_book == 0 and s.failed_books == 6 and s.exit_code() == 2
     assert all(r["k"] != "book" for recs in files.values() for r in recs)
 
@@ -452,9 +480,42 @@ def test_a_failed_listing_keeps_the_job_alive_with_nothing_selected(keys: tuple[
 def test_a_row_below_the_floor_stops_the_job_before_any_book_is_asked_for(keys: tuple[bytes, bytes]) -> None:
     api = Api([market("KXA-1", FLOOR + DAY), market("KXB-1", FLOOR - 60)])
     api.ignore_filter = True
-    s, files = record(api, keys, JAN5, 7200)
+    s, files = record(api, keys, FEB10, 7200)
     assert s.stopped == "floor_violation" and s.exit_code() == 3
     assert api.asked() == [] and files == {}
+
+
+def test_a_job_that_ends_before_the_start_asks_for_nothing(keys: tuple[bytes, bytes]) -> None:
+    for start, seconds in ((JAN5, 7200.0), (FLOOR - 7200, 7200.0), (FLOOR - 280 * 60 - 1, 280 * 60.0)):
+        api = Api([market(f"{ev}-A", FLOOR + 5 * DAY) for ev in sampled(3)])
+        s, files = record(api, keys, start, seconds)
+        assert s.stopped == "before_start" and s.exit_code() == 0  # not a failed job: nothing was due
+        assert api.calls == [] and files == {} and s.cycles == 0 and s.discoveries == 0
+
+
+def test_a_job_that_spans_the_start_waits_for_it(keys: tuple[bytes, bytes]) -> None:
+    api = Api([market(f"{ev}-A", FLOOR + 2 * DAY) for ev in sampled(3)])
+    clock, files, asked_at = Clock(FLOOR - 3600), {}, []
+
+    def get(path: str, params: Any) -> Any:
+        asked_at.append(clock.t)
+        return api(path, params)
+
+    s = recorder.run(
+        CFG, get, keys[1], lambda name, blob, ts: files.update({name: recorder.unseal(blob, keys[0])}),
+        seconds=2 * 3600 + 600, run_tag="t", now=clock.now, sleep=clock.sleep,
+    )  # fmt: skip
+    assert asked_at and min(asked_at) >= FLOOR  # the first request of any kind is at the start
+    cycles = [r for recs in files.values() for r in recs if r["k"] == "cycle"]
+    assert [c["t0"] for c in cycles] == [FLOOR, FLOOR + 1800, FLOOR + 3600]
+    assert s.stopped == "" and s.books == 9 and s.exit_code() == 0
+    assert all(n.startswith("books-20270201T0") for n in files) and len(files) == 2
+
+
+def test_a_listing_that_cannot_be_checked_counts_as_a_failed_listing(keys: tuple[bytes, bytes]) -> None:
+    api = Api([market("KXA-1", FEB10 + DAY), {**market("KXB-1", FEB10 + DAY), "event_ticker": None}])
+    s, _ = record(api, keys, FEB10, 3700)
+    assert s.discoveries_failed == 1 and s.books == 0 and api.asked() == [] and s.exit_code() == 2
 
 
 def test_the_byte_cap_ends_the_job_and_keeps_what_it_has(keys: tuple[bytes, bytes]) -> None:
@@ -471,7 +532,7 @@ def test_the_byte_cap_ends_the_job_and_keeps_what_it_has(keys: tuple[bytes, byte
 
     clock, files = Clock(FEB10), {}
     s = recorder.run(
-        replace(CFG, shakedown_markets=0), get, keys[1], lambda name, blob, ts: files.update({name: blob}),
+        CFG, get, keys[1], lambda name, blob, ts: files.update({name: blob}),
         seconds=4 * 3600, run_tag="t", now=clock.now, sleep=clock.sleep,
     )  # fmt: skip
     assert s.stopped == "net_cap" and s.cycles == 2 and len(files) == 1 and s.exit_code() == 0
@@ -538,7 +599,12 @@ def rec(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> ModuleType:
             rc = 1 if state["fail"] == "list" else 0
             out = "".join(f"{n}\n" for n in state["assets"])
         elif args[:2] == ("release", "create"):
-            state["release"] = True
+            if state["fail"] == "create":
+                rc = 1
+            elif state["fail"] == "create_race":  # another job made the release a moment earlier
+                rc, state["release"] = 1, True
+            else:
+                state["release"] = True
         elif args[:2] == ("release", "upload"):
             rc = 1 if state["fail"] == "upload" else 0
             if rc == 0:
@@ -566,6 +632,17 @@ def test_a_file_goes_to_its_weeks_draft_release(rec: ModuleType, tmp_path: Path)
     assert rec.stored("book-recordings-2027-W08") == (200, 2)
 
 
+def test_two_jobs_making_the_same_weeks_release_both_upload(rec: ModuleType, tmp_path: Path) -> None:
+    f = tmp_path / "books-x.pmrec"
+    f.write_bytes(b"x" * 100)
+    rec.state.update(fail="create_race")
+    assert rec.upload(f, FEB10, 1000, 10) == ""  # the create failed, the release is there: go on
+    assert rec.calls[-1][:2] == ("release", "upload") and rec.state["assets"] == [100]
+    rec.state.update(release=False, fail="create")
+    assert rec.upload(f, FEB10, 1000, 10).startswith("create failed")
+    assert sum(c[:2] == ("release", "upload") for c in rec.calls) == 1
+
+
 def test_nothing_is_uploaded_past_the_weeks_caps_and_a_failure_is_reported(
     rec: ModuleType, tmp_path: Path
 ) -> None:
@@ -584,7 +661,19 @@ def test_nothing_is_uploaded_past_the_weeks_caps_and_a_failure_is_reported(
     assert rec.upload(f, FEB10, 1000, 10).startswith("upload failed")
 
 
-def run_main(rec: ModuleType, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, api: Api, keys: Any) -> int:
+def run_main(
+    rec: ModuleType,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    api: Api,
+    keys: Any,
+    *,
+    start: float = FEB10,
+    argv: tuple[str, ...] = ("--minutes", "0.01", "--upload"),
+) -> int:
+    clock = Clock(start)
+    monkeypatch.setattr(rec, "now", clock.now)
+    monkeypatch.setattr(rec, "sleep", clock.sleep)
     (tmp_path / "data_static").mkdir(exist_ok=True)
     (tmp_path / "data_static/recorder.json").write_text((ROOT / recorder.CONFIG_PATH).read_text())
     (tmp_path / "data_static/recorder_public_key.txt").write_bytes(keys[1])
@@ -592,22 +681,35 @@ def run_main(rec: ModuleType, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, a
     monkeypatch.setattr(
         rec.recorder, "Http", lambda **kw: SimpleNamespace(get=api, requests=0, net_bytes=0, failures={})
     )
-    monkeypatch.setattr(
-        sys, "argv", ["record_books.py", "--minutes", "0.01", "--upload", "--run-tag", "77-1"]
-    )
+    monkeypatch.setattr(sys, "argv", ["record_books.py", *argv, "--run-tag", "77-1"])
     return int(rec.main())
+
+
+def at_feb10(n: int) -> Api:
+    return Api([market(f"{ev}-A", FEB10 + 2 * DAY) for ev in sampled(n)])
 
 
 def test_the_script_writes_encrypted_files_and_a_status_of_counts_only(
     rec: ModuleType, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, keys: tuple[bytes, bytes]
 ) -> None:
-    api = Api([market(f"{ev}-A", FLOOR + 5 * DAY) for ev in sampled(3)])
+    api = at_feb10(3)
     assert run_main(rec, monkeypatch, tmp_path, api, keys) == 0
     out = tmp_path / "data/recorder"
     books = list(out.glob("books-*-77-1-000.pmrec"))
     status = json.loads(next(out.glob("status-77-1-*.json")).read_text())
     assert len(books) == 1 and len(recorder.unseal(books[0].read_bytes(), keys[0])) == 5
-    assert status["summary"]["books"] == 3 and status["summary"]["selected_shakedown"] == 3
+    assert status["summary"]["books"] == 3 and status["summary"]["selected_window"] == 3
+    # the status is a fixed set of counts: a new key has to be added here, in the open
+    assert set(status) == {"run_tag", "floor_close_utc", "config", "summary", "http", "not_uploaded"}
+    assert set(status["summary"]) == {
+        "started", "ended", "cycles", "cycles_with_a_book", "books", "failed_books", "discoveries",
+        "discoveries_failed", "selected_window", "discoveries_cut", "listed_last", "sampled_last",
+        "chunks", "stopped",
+    }  # fmt: skip
+    assert all(type(v) in (int, float, str) for k, v in status["summary"].items() if k != "chunks")
+    assert [set(c) for c in status["summary"]["chunks"]] == [{"name", "bytes", "sha256", "records"}]
+    assert set(status["http"]) == {"requests", "network_bytes", "failures"}
+    assert set(status["config"]) == set(json.loads((ROOT / recorder.CONFIG_PATH).read_text()))
     assert status["floor_close_utc"] == "2027-02-01T00:00:00Z" and status["not_uploaded"] == {}
     text = json.dumps(status)
     assert "0.0700" not in text and "13.00" not in text and "KXEV" not in text  # no book content, no tickers
@@ -619,7 +721,7 @@ def test_the_script_exits_4_when_a_file_could_not_be_uploaded(
     rec: ModuleType, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, keys: tuple[bytes, bytes]
 ) -> None:
     rec.state.update(release=True, fail="upload")
-    api = Api([market(f"{ev}-A", FLOOR + 5 * DAY) for ev in sampled(2)])
+    api = at_feb10(2)
     assert run_main(rec, monkeypatch, tmp_path, api, keys) == 4
     assert len(list((tmp_path / "data/recorder").glob("books-*.pmrec"))) == 1  # still on disk
 
@@ -627,9 +729,39 @@ def test_the_script_exits_4_when_a_file_could_not_be_uploaded(
 def test_the_script_exits_2_when_no_book_came_back(
     rec: ModuleType, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, keys: tuple[bytes, bytes]
 ) -> None:
-    api = Api([market(f"{ev}-A", FLOOR + 5 * DAY) for ev in sampled(2)])
+    api = at_feb10(2)
     api.fail_books = True
     assert run_main(rec, monkeypatch, tmp_path, api, keys) == 2
+
+
+def test_the_script_before_the_start_asks_for_nothing_and_uploads_nothing(
+    rec: ModuleType, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, keys: tuple[bytes, bytes]
+) -> None:
+    api = Api([market(f"{ev}-A", FLOOR + 5 * DAY) for ev in sampled(3)])
+    argv = ("--minutes", "280", "--upload")
+    assert run_main(rec, monkeypatch, tmp_path, api, keys, start=FLOOR - 280 * 60, argv=argv) == 0
+    assert api.calls == [] and rec.calls == []  # not Kalshi, not GitHub
+    assert list((tmp_path / "data/recorder").iterdir()) == []
+
+
+def test_the_self_test_uploads_a_made_up_file_and_asks_kalshi_for_nothing(
+    rec: ModuleType, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, keys: tuple[bytes, bytes]
+) -> None:
+    api = at_feb10(3)
+    argv = ("--minutes", "280", "--selftest", "--upload")
+    assert run_main(rec, monkeypatch, tmp_path, api, keys, start=JAN5, argv=argv) == 0
+    assert api.calls == []
+    f = tmp_path / "data/recorder/selftest-77-1.pmrec"
+    assert recorder.unseal(f.read_bytes(), keys[0]) == [{"k": "selftest", "t": JAN5}]
+    assert rec.calls[-1] == (
+        "release",
+        "upload",
+        "book-recordings-selftest",
+        "data/recorder/selftest-77-1.pmrec",
+    )
+    assert not list((tmp_path / "data/recorder").glob("books-*"))  # nothing the scorer would read
+    rec.state.update(fail="upload")
+    assert run_main(rec, monkeypatch, tmp_path, api, keys, start=JAN5, argv=argv) == 4
 
 
 # ---------------------------------------------------------------- the key maker

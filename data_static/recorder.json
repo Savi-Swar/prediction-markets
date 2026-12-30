@@ -8,9 +8,6 @@
   "rate_per_s": 2.0,
   "discovery_every_s": 21600,
   "chunk_s": 3600,
-  "shakedown_markets": 200,
-  "shakedown_pages": 3,
-  "shakedown_span_s": 2592000,
   "job_net_cap_bytes": 16000000,
   "week_store_cap_bytes": 330000000,
   "week_asset_cap": 900

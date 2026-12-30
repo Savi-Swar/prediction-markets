@@ -75,6 +75,26 @@ means a fixed number we chose.
   trades and candles for the 30,004 held-out markets, with a hard stop at 600 MB. Savi
   replied: "ya ok the kalshi download". The pull's stop is 600 MB, enforced before every fetch.
 
+### D-REC-1 The order-book recorder asks for nothing before 2027-02-01 (added 2026-12-30)
+
+- **Default:** `src/prediction_markets/recorder.py` makes no request of any kind before
+  2027-02-01T00:00Z. A job that ends before then exits at once; one that spans it waits. There
+  is no shake-down set and no recorder run on pull requests.
+- **Alternatives:** (a) record from 2027-01-22 only markets that cannot close early: on
+  2026-12-30 none of 24,000 listed markets closing from February on had `can_close_early`
+  false, so there is nothing to record. (b) Record from 2027-01-22 as first built, and scope
+  Q1-F's and Q3-F's "nothing is requested for the window" by a dated addendum: this changes a
+  pinned promise after the fact.
+- **Why:** a market listed to close in February can close early in January, and the forward
+  windows are defined by the close time the archive shows on the run day. Asking for nothing
+  before the windows end is the only rule that keeps the pushed sentence true. From
+  2027-02-01 on no market can close before that date.
+- **Cost:** the maker study loses the books of 2027-01-22 to 01-31 (the first days of lead
+  time for markets closing in early February), and the recorder cannot be exercised on real
+  books before it starts. `--selftest` exercises the key, the token and the uploader instead.
+- Found by the verifier reading pull request 9. The choice between the default and (b) is
+  mine, made without asking the owner; (b) stays open to the owner until 2027-01-22.
+
 ---
 
 ## Q1: favorite-longshot bias, makers vs takers (Kalshi)

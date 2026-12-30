@@ -282,14 +282,19 @@ PM_CACHE=data/cache PM_DATA=data uv run pytest tests/test_independent_check.py
   from the Bureau of Labor Statistics and the Federal Reserve, with the 2025 shutdown delays.
 - 3-month Treasury bill rate (FRED DTB3) for the cost of capital in Q3.
 
-## Order-book recorder (running; nothing read)
+## Order-book recorder (starts 2027-02-01; nothing read)
 
 A scheduled job records public Kalshi order books every 30 minutes for a fixed hash sample of
 events, for a market-making question that is not pre-registered yet. It asks only for markets
-closing on or after 2027-02-01, so it never touches the forward windows. Each hourly file
-is encrypted on the runner to a public key in this repo and kept outside git; the private key
-is offline, and no file is decrypted before that question's rule, bands and scorer are frozen
-and pinned. Until 2027-01-22 it runs on a small shake-down set that will not be scored.
+closing on or after 2027-02-01, and it asks for nothing at all before that date: until then
+each scheduled run exits at once. The reason is that a market listed to close in February can
+close early in January, which would put it inside the forward windows after its book had been
+requested (on 2026-12-30 every one of 24,000 listed markets closing from February on could
+close early). From 2027-02-01 on no market can close before that date. Each hourly file is
+encrypted on the runner to a public key in this repo and kept outside git; the private key is
+offline, and no file is decrypted before that question's rule, bands and scorer are frozen and
+pinned. Tests of the recorder on 2026-12-30, before this rule, did ask for such books; the
+forward pre-registrations record them in dated addenda.
 [`src/prediction_markets/recorder.py`](src/prediction_markets/recorder.py),
 [`data_static/recorder.json`](data_static/recorder.json).
 

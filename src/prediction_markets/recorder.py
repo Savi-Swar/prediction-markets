@@ -12,15 +12,17 @@ Rules that hold whatever the config says:
   window before their runs. Every listing request carries `min_close_ts >= floor`, every row
   that comes back is checked, and a row below the floor stops the job before any book is asked
   for (`FloorViolation`).
+- **Start.** No request of any kind is made before `FLOOR_CLOSE_UTC` either. A market listed
+  to close after the floor can close early (on 2026-12-30 every one of 24,000 listed markets
+  had `can_close_early` true), and one that closed early in January would then be inside the
+  forward window after its book had been asked for. From the floor on no market can close
+  before it. A job that ends before the floor exits at once; one that spans it waits for it.
 - **Sample.** An event is in the sample if `event_hash(event_ticker) < sample_fraction`. The
   hash is of the ticker alone, so the sample does not depend on prices, volume or time.
 - **Window set.** Sampled, active, non-combo markets closing from `lead_min_s` to `lead_max_s`
   ahead. If there are more than `max_markets`, whole events are left out from the highest hash
   down, and the hash of the first event left out (the cut) is written with the selection, so a
   later analysis can keep to the events no selection ever cut.
-- **Shake-down set.** While the window set is smaller than `shakedown_markets`, the lowest-hash
-  markets closing in the `shakedown_span_s` after the floor fill it up. They exist to exercise
-  the recorder and to measure sizes, and are marked `"set": "shakedown"` in every record.
 - **No reading.** Nothing here computes a statistic from a book. The process keeps counts
   (requests, books, bytes, failures) and nothing else outside the encrypted file.
 """
@@ -58,7 +60,8 @@ Get = Callable[[str, Params], Any]
 
 
 class FloorViolation(RuntimeError):
-    """A listing returned a market closing before the floor: stop before asking for any book."""
+    """A listing returned a market closing before the floor, or a request was about to go out
+    before the start: stop before asking for any book."""
 
 
 class NetCapReached(RuntimeError):
@@ -76,9 +79,6 @@ class Config:
     rate_per_s: float
     discovery_every_s: int
     chunk_s: int
-    shakedown_markets: int
-    shakedown_pages: int
-    shakedown_span_s: int
     job_net_cap_bytes: int
     week_store_cap_bytes: int
     week_asset_cap: int
@@ -153,7 +153,8 @@ class Http:
 
 
 def list_markets(get: Get, lo: float, hi: float, max_pages: int = MAX_PAGES) -> list[dict[str, Any]] | None:
-    """Non-combo markets closing in [lo, hi], structural fields only. None if a page failed.
+    """Non-combo markets closing in [lo, hi], structural fields only. None if a page failed
+    or held a row without a ticker, an event or a readable close time.
 
     Raises FloorViolation, before returning anything, if any row closes before the floor.
     """
@@ -175,17 +176,29 @@ def list_markets(get: Get, lo: float, hi: float, max_pages: int = MAX_PAGES) -> 
         if body is None:
             return None
         rows = body.get("markets", [])
-        closes = [parse_ts(m["close_time"]) for m in rows]
-        if any(c < floor for c in closes):
-            raise FloorViolation("a listed market closes before the floor: the close-time filter failed")
-        for m, c in zip(rows, closes, strict=True):
-            if lo <= c <= hi and not m.get("mve_collection_ticker"):
-                out[m["ticker"]] = {
+        page: list[dict[str, Any]] = []
+        malformed = False
+        for m in rows:
+            try:
+                row = {
                     "ticker": m["ticker"],
                     "event_ticker": m["event_ticker"],
-                    "close_ts": c,
+                    "close_ts": parse_ts(m["close_time"]),
                     "status": m.get("status", ""),
                 }
+                combo = bool(m.get("mve_collection_ticker"))
+            except (KeyError, TypeError, ValueError, AttributeError):
+                malformed = True
+                continue
+            if not (isinstance(row["ticker"], str) and isinstance(row["event_ticker"], str)):
+                malformed = True
+            elif row["close_ts"] < floor:
+                raise FloorViolation("a listed market closes before the floor: the close-time filter failed")
+            elif not combo:
+                page.append(row)
+        if malformed:  # a row that cannot be checked against the floor: use nothing from this listing
+            return None
+        out.update({m["ticker"]: m for m in page if lo <= m["close_ts"] <= hi})
         cursor = body.get("cursor") or ""
         if not cursor or not rows:
             break
@@ -208,8 +221,10 @@ class Selection:
 
 
 def discover(get: Get, now: float, cfg: Config) -> Selection | None:
-    """The markets to poll until the next discovery, each tagged window or shakedown."""
+    """The markets to poll until the next discovery (the window set)."""
     floor = floor_ts()
+    if now < floor:
+        raise FloorViolation("a listing was about to be asked for before the start")
     lo, hi = max(now + cfg.lead_min_s, floor), now + cfg.lead_max_s
     window: list[dict[str, Any]] = []
     cut: float | None = None
@@ -225,16 +240,7 @@ def discover(get: Get, now: float, cfg: Config) -> Selection | None:
         if len(window) > cfg.max_markets:  # leave out whole events, highest hash first
             cut = event_hash(window[cfg.max_markets]["event_ticker"])
             window = [m for m in window if event_hash(m["event_ticker"]) < cut]
-    sel = [{**m, "set": "window"} for m in window]
-    room = min(cfg.shakedown_markets, cfg.max_markets) - len(sel)
-    if room > 0:
-        listed = list_markets(get, floor, floor + cfg.shakedown_span_s, max_pages=cfg.shakedown_pages)
-        if listed is None:
-            return Selection(sel, cut, n_listed, n_sampled) if sel else None
-        have = {m["ticker"] for m in sel}
-        extra = _ordered(m for m in listed if m["status"] == "active" and m["ticker"] not in have)
-        sel += [{**m, "set": "shakedown"} for m in extra[:room]]
-    return Selection(sel, cut, n_listed, n_sampled)
+    return Selection([{**m, "set": "window"} for m in window], cut, n_listed, n_sampled)
 
 
 def poll_books(
@@ -248,6 +254,8 @@ def poll_books(
     tickers = list(sets)
     for i in range(0, len(tickers), cfg.batch):
         part = tickers[i : i + cfg.batch]
+        if now() < floor:
+            raise FloorViolation("a book was about to be asked for before the start")
         body = get("/markets/orderbooks", [("tickers", t) for t in part])
         t = now()
         got = {ob.get("ticker"): ob for ob in (body or {}).get("orderbooks", [])}
@@ -325,7 +333,6 @@ class Summary:
     discoveries: int = 0
     discoveries_failed: int = 0
     selected_window: int = 0
-    selected_shakedown: int = 0
     discoveries_cut: int = 0
     listed_last: int = 0
     sampled_last: int = 0
@@ -335,6 +342,8 @@ class Summary:
     def exit_code(self) -> int:
         if self.stopped == "floor_violation":
             return 3
+        if self.stopped == "before_start":
+            return 0
         if self.cycles_with_a_book == 0:
             return 2
         return 0
@@ -358,10 +367,16 @@ def run(
     """Record for `seconds`, polling on multiples of `cadence_s` so overlapping jobs agree."""
     s = Summary(started=now())
     end = s.started + seconds
+    floor = floor_ts()
+    if end <= floor:  # the whole job is before the start: no request of any kind
+        s.stopped, s.ended = "before_start", now()
+        return s
+    if s.started < floor:  # the job that spans the start waits for it
+        sleep(floor - s.started)
     selection: list[dict[str, Any]] = []
     head: dict[str, Any] = Selection([]).head()
     records: list[dict[str, Any]] = []
-    chunk_start, seq, next_discovery = s.started, 0, 0.0
+    chunk_start, seq, next_discovery = now(), 0, 0.0
 
     def flush() -> None:
         nonlocal records, chunk_start, seq  # selection and head are read, not rebound
@@ -392,8 +407,7 @@ def run(
                     s.discoveries_failed += 1
                 else:
                     selection, head = found.markets, found.head()
-                    s.selected_window = sum(m["set"] == "window" for m in selection)
-                    s.selected_shakedown = len(selection) - s.selected_window
+                    s.selected_window = len(selection)
                     s.discoveries_cut += found.cut is not None
                     s.listed_last, s.sampled_last = found.listed, found.sampled
                     records.append({"k": "sel", "t": round(t, 3), **head, "markets": selection})
