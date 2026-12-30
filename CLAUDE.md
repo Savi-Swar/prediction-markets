@@ -22,6 +22,7 @@ maker/taker, news absorption, cross-venue no-arbitrage band). Paper analysis onl
 - `fees.py`: Kalshi quadratic fees (taker 0.07, maker 0.0175, x fee_multiplier, BDW's 100-contract cent round-up) and Polymarket `feeRate * p * (1-p)`.
 - `flb.py`: BDW snapshot sampling, taker/maker positions, eq. 2 returns, Table 2 price bins.
 - `stats.py`: event-clustered bootstrap, CR1 clustered OLS (Mincer-Zarnowitz), Holm.
+- `q1f.py`, `q1x.py`, `q3f.py`: the forward-window runs (gates, pins, caps, stop bounds, scorers). Q1-F runs from `q1f-pin`; Q1-X (`q1x-pin`) only reads Q1-F's position files, after its result; Q3-F (`q3f-pin`) has its own cache `data/cache_q3f/` and a 300 MB ledger in `data/q3f/`.
 - `scripts/`: one script per pull or analysis; each writes `results/<q>/*.json` with the git commit and timestamps.
 
 ## Rules that are not visible in the code

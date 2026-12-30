@@ -1,5 +1,8 @@
 """Q3 frames (prereg §2): FOMC bucket pairs and the seeded NBA/NFL game samples.
 
+`--window forward` draws Q3-F's game samples (prereg/q3f-forward.md): games only, its own
+seed, cache and download cap, and only from a commit tagged `q3f-pin` once the gate is open.
+
 Structural fields only: tickers, slugs, titles, outcome names, start/close times, fee flags,
 condition ids. No price and no outcome field is read. Writes results/q3/frame_<window>.json,
 which is committed before that window's trades are downloaded.
@@ -19,7 +22,7 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 
-from prediction_markets import calendar, q2
+from prediction_markets import calendar, q2, q3f
 from prediction_markets.http import CachedClient
 from prediction_markets.kalshi import BASE, Kalshi, iso, parse_ts
 from prediction_markets.polymarket import DATA, FED_TITLE, GAMMA, Polymarket, parse_pm_ts
@@ -155,7 +158,14 @@ def fed_pairs(k: Kalshi, pm: Polymarket, lo: float, hi: float) -> list[dict[str,
 
 
 def game_sample(
-    k: Kalshi, pm: Polymarket, series: str, league: str, lo: float, hi: float, target: int
+    k: Kalshi,
+    pm: Polymarket,
+    series: str,
+    league: str,
+    lo: float,
+    hi: float,
+    target: int,
+    seed: int | None = None,
 ) -> dict[str, Any]:
     nick, pm_codes = team_table()
     events: dict[str, list[dict[str, Any]]] = {}
@@ -163,7 +173,8 @@ def game_sample(
         if lo <= parse_ts(mk["close_time"]) < hi:
             events.setdefault(mk["event_ticker"], []).append(mk)
     games = np.array(sorted(e for e, ms in events.items() if len(ms) == 2))
-    order = np.random.default_rng(CLAIMS["seed"]).permutation(len(games)) if len(games) else []
+    rng = np.random.default_rng(CLAIMS["seed"] if seed is None else seed)
+    order = rng.permutation(len(games)) if len(games) else []
     picked, skipped = [], []
     for i in order:
         if len(picked) >= target:
@@ -253,11 +264,49 @@ def game_sample(
     }
 
 
+def forward(rate: float) -> None:
+    """Q3-F's frame: written on the run day from listings alone, committed with the result."""
+    claims = q3f.load_claims()
+    tags = q3f.head_tags()
+    q3f.require_tag(tags, claims)
+    stats = q3f.open_ledger()
+    try:
+        k, pm = q3f.clients(stats, claims, rate)
+        q3f.require_run(k, tags, time.time(), claims)
+        stats.start()
+        lo_s, hi_s = claims["window_event_date_utc"]
+        lo, hi = parse_ts(lo_s), parse_ts(hi_s)
+        out: dict[str, Any] = {
+            "window": q3f.WINDOW,
+            "event_date_utc": [lo_s, hi_s],
+            "seed": claims["seed"],
+            "git_commit": subprocess.run(
+                ["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True
+            ).stdout.strip(),
+            "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "fomc": [],  # not measured in Q3-F
+        }
+        for lg in q3f.LEAGUES:
+            fam = claims["families"][lg]
+            out[lg] = game_sample(k, pm, fam["kalshi_series"], lg, lo, hi, fam["games"], claims["seed"])
+        out["network_mb_so_far"] = stats.network_bytes / 1e6
+    finally:
+        stats.close()
+    q3f.FRAME.parent.mkdir(parents=True, exist_ok=True)
+    q3f.FRAME.write_text(json.dumps(out, indent=1) + "\n")
+    keys = ("kalshi_games_in_window", "n_picked", "n_skipped_before_target")
+    summary = {lg: {kk: out[lg][kk] for kk in keys} for lg in q3f.LEAGUES}
+    print(json.dumps({**summary, "network_mb_so_far": out["network_mb_so_far"]}, indent=1))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--window", choices=["dev", "heldout"], required=True)
+    ap.add_argument("--window", choices=["dev", "heldout", q3f.WINDOW], required=True)
     ap.add_argument("--rate", type=float, default=1.0)
     args = ap.parse_args()
+    if args.window == q3f.WINDOW:
+        forward(args.rate)
+        return
     lo_s, hi_s = CLAIMS["windows_event_date_utc"][args.window]
     lo, hi = parse_ts(lo_s), parse_ts(hi_s)
     k = Kalshi(CachedClient(BASE, rate=args.rate))
