@@ -103,6 +103,11 @@ class Api:
         return [t for path, p in self.calls if path == "/markets/orderbooks" for t in p["tickers"]]
 
 
+def pick(api: Any, now: float, cfg: recorder.Config) -> list[dict[str, Any]] | None:
+    found = recorder.discover(api, now, cfg)
+    return None if found is None else found.markets
+
+
 def sampled(n: int, fraction: float = CFG.sample_fraction, inside: bool = True) -> list[str]:
     out, i = [], 0
     while len(out) < n:
@@ -157,6 +162,10 @@ def test_the_workflow_runs_on_a_schedule_with_only_the_repo_token() -> None:
     assert "scripts/record_books.py" in wf and "--upload" in wf
     minutes = 280  # 40 minutes past the next start, so a late start leaves no gap
     assert f"'{minutes}'" in wf and minutes * 60 >= 4 * 3600 + 40 * 60
+    # a pull request that changes the recorder runs it for one minute and uploads nothing
+    assert "github.event_name == 'pull_request' && '1'" in wf
+    assert "UPLOAD: ${{ github.event_name != 'pull_request' && '--upload' || '' }}" in wf
+    assert '--minutes "$MINUTES" $UPLOAD --run-tag' in wf
     assert "timeout-minutes: 300" in wf and minutes < 300
     # files per week: an hourly file for each clock hour a job touches, plus its status file
     per_job = -(-(minutes + 60) // 60) + 1
@@ -180,14 +189,14 @@ def test_event_hash_is_fixed_by_the_ticker_and_spreads_evenly() -> None:
 def test_no_listing_request_reaches_below_the_floor() -> None:
     api = Api([market(f"{ev}-A", FLOOR + 5 * DAY) for ev in sampled(5)])
     for now in (JAN5, FLOOR - 11 * DAY - 1, FLOOR - 5 * DAY, FLOOR - 3600, FEB10):
-        recorder.discover(api, now, CFG)
+        pick(api, now, CFG)
     assert api.listings() and all(p["min_close_ts"][0] >= FLOOR for p in api.listings())
     assert all(p["mve_filter"] == ["exclude"] and "status" not in p for p in api.listings())
 
 
 def test_before_the_window_opens_only_the_shake_down_listing_is_asked() -> None:
     api = Api([market(f"{ev}-A", FLOOR + 5 * DAY) for ev in sampled(3)])
-    sel = recorder.discover(api, JAN5, CFG)
+    sel = pick(api, JAN5, CFG)
     assert len(api.listings()) == 1
     assert api.listings()[0]["max_close_ts"] == [int(FLOOR + CFG.shakedown_span_s)]
     assert sel is not None and {m["set"] for m in sel} == {"shakedown"} and len(sel) == 3
@@ -204,7 +213,7 @@ def test_a_row_below_the_floor_stops_discovery() -> None:
     api = Api([market("KXA-1", FLOOR + DAY), market("KXB-1", FLOOR - 60)])
     api.ignore_filter = True
     with pytest.raises(recorder.FloorViolation):
-        recorder.discover(api, JAN5, CFG)
+        pick(api, JAN5, CFG)
 
 
 def test_the_window_set_is_sampled_active_markets_in_the_lead_range_lowest_hash_first() -> None:
@@ -216,13 +225,32 @@ def test_the_window_set_is_sampled_active_markets_in_the_lead_range_lowest_hash_
     ms += [market(f"{ins[2]}-D", now + 12 * DAY)]  # more than 11 days out
     ms += [market(f"{ins[3]}-E", now + 2 * DAY, mve_collection_ticker="KXMVE")]
     cfg = replace(CFG, shakedown_markets=0)
-    sel = recorder.discover(Api(ms), now, cfg)
+    sel = pick(Api(ms), now, cfg)
     assert sel is not None
     assert [m["ticker"] for m in sel] == [f"{ev}-A" for ev in sorted(ins, key=recorder.event_hash)]
     assert {m["set"] for m in sel} == {"window"}
     assert set(sel[0]) == {"ticker", "event_ticker", "close_ts", "status", "set"}  # no price field kept
-    capped = recorder.discover(Api(ms), now, replace(cfg, max_markets=2))
+    capped = pick(Api(ms), now, replace(cfg, max_markets=2))
     assert capped is not None and [m["ticker"] for m in capped] == [m["ticker"] for m in sel[:2]]
+
+
+def test_over_the_limit_whole_events_are_left_out_and_the_cut_is_reported() -> None:
+    now = FEB10
+    evs = sorted(sampled(4), key=recorder.event_hash)
+    ms = [market(f"{ev}-{x}", now + 2 * DAY) for ev in evs for x in "ABC"]  # 12 markets, 4 events
+    ms += [market(f"{ev}-A", now + 2 * DAY) for ev in sampled(5, inside=False)]
+    cfg = replace(CFG, shakedown_markets=0)
+    full = recorder.discover(Api(ms), now, cfg)
+    assert full is not None and len(full.markets) == 12 and full.cut is None
+    assert (full.listed, full.sampled) == (17, 12)
+    cutting = recorder.discover(Api(ms), now, replace(cfg, max_markets=7))
+    assert cutting is not None
+    # seven fit two events and one market of the third: the third is left out whole
+    assert [m["event_ticker"] for m in cutting.markets] == [evs[0]] * 3 + [evs[1]] * 3
+    assert cutting.cut == recorder.event_hash(evs[2]) and cutting.sampled == 12
+    exact = recorder.discover(Api(ms), now, replace(cfg, max_markets=9))
+    assert exact is not None and len(exact.markets) == 9 and exact.cut == recorder.event_hash(evs[3])
+    assert all(recorder.event_hash(m["event_ticker"]) < exact.cut for m in exact.markets)
 
 
 def test_the_shake_down_set_only_fills_the_room_the_window_set_leaves() -> None:
@@ -230,10 +258,10 @@ def test_the_shake_down_set_only_fills_the_room_the_window_set_leaves() -> None:
     ins = sampled(4)
     ms = [market(f"{ev}-A", FLOOR + DAY) for ev in ins]
     ms += [market(f"KXFAR-{i}-A", FLOOR + 20 * DAY) for i in range(10)]
-    sel = recorder.discover(Api(ms), now, replace(CFG, shakedown_markets=6))
+    sel = pick(Api(ms), now, replace(CFG, shakedown_markets=6))
     assert sel is not None and [m["set"] for m in sel] == ["window"] * 4 + ["shakedown"] * 2
     assert len({m["ticker"] for m in sel}) == 6
-    full = recorder.discover(Api(ms), now, replace(CFG, shakedown_markets=3))
+    full = pick(Api(ms), now, replace(CFG, shakedown_markets=3))
     assert full is not None and [m["set"] for m in full] == ["window"] * 4
 
 
@@ -245,7 +273,7 @@ def test_a_row_outside_the_asked_range_is_never_selected() -> None:
     ms += [market(f"{ins[2]}-A", now + 30 * DAY)]  # far beyond 11 days
     api = Api(ms)
     api.ignore_filter = True  # the server sends rows the request did not ask for
-    sel = recorder.discover(api, now, replace(CFG, shakedown_markets=0))
+    sel = pick(api, now, replace(CFG, shakedown_markets=0))
     assert sel is not None and [m["ticker"] for m in sel] == [f"{ins[0]}-A"]
 
 
@@ -253,10 +281,10 @@ def test_listings_are_paged_and_a_failed_page_gives_no_selection() -> None:
     now = FEB10
     ms = [market(f"{ev}-A", now + 2 * DAY) for ev in sampled(7)]
     api = Api(ms, page=3)
-    sel = recorder.discover(api, now, replace(CFG, shakedown_markets=0))
+    sel = pick(api, now, replace(CFG, shakedown_markets=0))
     assert sel is not None and len(sel) == 7 and len(api.listings()) == 3
     api.fail_listing = True
-    assert recorder.discover(api, now, replace(CFG, shakedown_markets=0)) is None
+    assert pick(api, now, replace(CFG, shakedown_markets=0)) is None
 
 
 # ---------------------------------------------------------------- one cycle
@@ -362,8 +390,21 @@ def test_a_job_polls_on_the_shared_clock_and_writes_an_hourly_file(keys: tuple[b
     assert all(n.startswith("books-2027021") and n.endswith(".pmrec") and "-t1-" in n for n in files)
     for recs in files.values():  # every file names the markets its books belong to
         assert recs[0]["k"] == "sel" and len(recs[0]["markets"]) == 3
+        assert (recs[0]["cut"], recs[0]["listed"], recs[0]["sampled"]) == (None, 3, 3)
         assert {r["k"] for r in recs} == {"sel", "book", "cycle"}
+    assert (s.discoveries_cut, s.listed_last, s.sampled_last) == (0, 3, 3)
     assert sum(c["records"] for c in s.chunks) == sum(len(r) for r in files.values())
+
+
+def test_a_cut_is_written_into_every_file_and_counted(keys: tuple[bytes, bytes]) -> None:
+    evs = sorted(sampled(3), key=recorder.event_hash)
+    ms = [market(f"{ev}-{x}", FEB10 + 2 * DAY) for ev in evs for x in "AB"]
+    cfg = replace(CFG, shakedown_markets=0, max_markets=4)
+    s, files = record(Api(ms), keys, FEB10, 2 * 3600 + 600, cfg)
+    assert len(files) == 3 and s.discoveries_cut == 1 and s.selected_window == 4 and s.sampled_last == 6
+    for recs in files.values():
+        assert recs[0]["k"] == "sel" and recs[0]["cut"] == recorder.event_hash(evs[2])
+        assert {m["event_ticker"] for m in recs[0]["markets"]} == set(evs[:2])
 
 
 def test_markets_are_listed_again_every_six_hours(keys: tuple[bytes, bytes]) -> None:

@@ -15,7 +15,9 @@ Rules that hold whatever the config says:
 - **Sample.** An event is in the sample if `event_hash(event_ticker) < sample_fraction`. The
   hash is of the ticker alone, so the sample does not depend on prices, volume or time.
 - **Window set.** Sampled, active, non-combo markets closing from `lead_min_s` to `lead_max_s`
-  ahead, lowest event hash first, at most `max_markets`.
+  ahead. If there are more than `max_markets`, whole events are left out from the highest hash
+  down, and the hash of the first event left out (the cut) is written with the selection, so a
+  later analysis can keep to the events no selection ever cut.
 - **Shake-down set.** While the window set is smaller than `shakedown_markets`, the lowest-hash
   markets closing in the `shakedown_span_s` after the floor fill it up. They exist to exercise
   the recorder and to measure sizes, and are marked `"set": "shakedown"` in every record.
@@ -194,28 +196,45 @@ def _ordered(rows: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
     return sorted(rows, key=lambda m: (event_hash(m["event_ticker"]), m["ticker"]))
 
 
-def discover(get: Get, now: float, cfg: Config) -> list[dict[str, Any]] | None:
+@dataclass(frozen=True)
+class Selection:
+    markets: list[dict[str, Any]]
+    cut: float | None = None  # hash of the first sampled event left out by max_markets, if any
+    listed: int = 0  # non-combo markets listed in the lead range (a count; no price is kept)
+    sampled: int = 0  # of those, the active markets of sampled events, before any cut
+
+    def head(self) -> dict[str, Any]:
+        return {"cut": self.cut, "listed": self.listed, "sampled": self.sampled}
+
+
+def discover(get: Get, now: float, cfg: Config) -> Selection | None:
     """The markets to poll until the next discovery, each tagged window or shakedown."""
     floor = floor_ts()
     lo, hi = max(now + cfg.lead_min_s, floor), now + cfg.lead_max_s
     window: list[dict[str, Any]] = []
+    cut: float | None = None
+    n_listed = n_sampled = 0
     if lo <= hi:
         listed = list_markets(get, lo, hi)
         if listed is None:
             return None
         window = _ordered(
             m for m in listed if m["status"] == "active" and in_sample(m["event_ticker"], cfg.sample_fraction)
-        )[: cfg.max_markets]
+        )
+        n_listed, n_sampled = len(listed), len(window)
+        if len(window) > cfg.max_markets:  # leave out whole events, highest hash first
+            cut = event_hash(window[cfg.max_markets]["event_ticker"])
+            window = [m for m in window if event_hash(m["event_ticker"]) < cut]
     sel = [{**m, "set": "window"} for m in window]
     room = min(cfg.shakedown_markets, cfg.max_markets) - len(sel)
     if room > 0:
         listed = list_markets(get, floor, floor + cfg.shakedown_span_s, max_pages=cfg.shakedown_pages)
         if listed is None:
-            return sel or None
+            return Selection(sel, cut, n_listed, n_sampled) if sel else None
         have = {m["ticker"] for m in sel}
         extra = _ordered(m for m in listed if m["status"] == "active" and m["ticker"] not in have)
         sel += [{**m, "set": "shakedown"} for m in extra[:room]]
-    return sel
+    return Selection(sel, cut, n_listed, n_sampled)
 
 
 def poll_books(
@@ -307,6 +326,9 @@ class Summary:
     discoveries_failed: int = 0
     selected_window: int = 0
     selected_shakedown: int = 0
+    discoveries_cut: int = 0
+    listed_last: int = 0
+    sampled_last: int = 0
     chunks: list[dict[str, Any]] = field(default_factory=list)
     stopped: str = ""
 
@@ -337,11 +359,12 @@ def run(
     s = Summary(started=now())
     end = s.started + seconds
     selection: list[dict[str, Any]] = []
+    head: dict[str, Any] = Selection([]).head()
     records: list[dict[str, Any]] = []
     chunk_start, seq, next_discovery = s.started, 0, 0.0
 
     def flush() -> None:
-        nonlocal records, chunk_start, seq
+        nonlocal records, chunk_start, seq  # selection and head are read, not rebound
         if any(r["k"] != "sel" for r in records):
             blob = seal(records, public_key_pem)
             name = chunk_name(chunk_start, run_tag, seq)
@@ -357,7 +380,7 @@ def run(
             seq += 1
         records, chunk_start = [], now()
         if selection:  # every file names the markets its books belong to
-            records.append({"k": "sel", "t": round(chunk_start, 3), "markets": selection})
+            records.append({"k": "sel", "t": round(chunk_start, 3), **head, "markets": selection})
 
     try:
         while True:
@@ -368,10 +391,12 @@ def run(
                 if found is None:
                     s.discoveries_failed += 1
                 else:
-                    selection = found
+                    selection, head = found.markets, found.head()
                     s.selected_window = sum(m["set"] == "window" for m in selection)
                     s.selected_shakedown = len(selection) - s.selected_window
-                    records.append({"k": "sel", "t": round(t, 3), "markets": selection})
+                    s.discoveries_cut += found.cut is not None
+                    s.listed_last, s.sampled_last = found.listed, found.sampled
+                    records.append({"k": "sel", "t": round(t, 3), **head, "markets": selection})
                 next_discovery = t + cfg.discovery_every_s
             tick = (int(now() // cfg.cadence_s) + 1) * cfg.cadence_s if s.cycles else now()
             if tick >= end:

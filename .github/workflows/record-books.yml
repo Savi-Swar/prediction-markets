@@ -12,6 +12,13 @@ on:
       minutes:
         description: "How long to record"
         default: "20"
+  # A one-minute run from a runner, without uploading, whenever the recorder itself changes.
+  pull_request:
+    paths:
+      - src/prediction_markets/recorder.py
+      - scripts/record_books.py
+      - data_static/recorder.json
+      - .github/workflows/record-books.yml
 
 permissions:
   contents: write
@@ -30,10 +37,11 @@ jobs:
       - name: Record
         env:
           GH_TOKEN: ${{ github.token }}
-          MINUTES: ${{ github.event_name == 'schedule' && '280' || inputs.minutes }}
-        run: uv run --no-dev python -u scripts/record_books.py --minutes "$MINUTES" --upload --run-tag "${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          MINUTES: ${{ github.event_name == 'schedule' && '280' || github.event_name == 'pull_request' && '1' || inputs.minutes }}
+          UPLOAD: ${{ github.event_name != 'pull_request' && '--upload' || '' }}
+        run: uv run --no-dev python -u scripts/record_books.py --minutes "$MINUTES" $UPLOAD --run-tag "${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
       - name: Keep the encrypted files if an upload failed
-        if: failure()
+        if: failure() && github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: recorder-${{ github.run_id }}-${{ github.run_attempt }}

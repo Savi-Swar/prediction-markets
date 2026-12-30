@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
 import subprocess
@@ -90,7 +91,8 @@ def main() -> int:
             why = upload(path, ts, cfg.week_store_cap_bytes, cfg.week_asset_cap)
             if why:
                 not_uploaded[name] = why
-        print(f"file {name} {len(blob)} bytes" + (f" NOT UPLOADED ({not_uploaded[name]})" if name in not_uploaded else ""), flush=True)  # fmt: skip
+        sha = hashlib.sha256(blob).hexdigest()  # in the job log, so a file can later be shown unaltered
+        print(f"file {name} {len(blob)} bytes sha256 {sha}" + (f" NOT UPLOADED ({not_uploaded[name]})" if name in not_uploaded else ""), flush=True)  # fmt: skip
 
     s = recorder.run(cfg, http.get, key, sink, seconds=args.minutes * 60, run_tag=args.run_tag)
     status: dict[str, Any] = {
