@@ -239,6 +239,27 @@ means a fixed number we chose.
   prediction-market forward test's Kalshi download limit from 600 MB to 900 MB?"), Savi
   replied: "Yes, 900 MB" (relayed by Control; prereg Q1-F addendum 2).
 
+### D-Q1-11 Five more claims on Q1-F's window (Q1-X; added 2026-12-30)
+
+- **Default:** pre-register X1–X5 (`prereg/q1x-forward-extensions.md`,
+  `prereg/q1x-claims.json`): timing, price-standardised gap, sports and other, decay, and fee
+  share, scored on Q1-F's position files with no download. A separate file, scorer and pin
+  (`q1x-pin`); `q1f-pin` and Q1-F's frozen files are not touched. Holm over X1–X4 at 5%; one
+  reported line over all seven tests that no verdict reads.
+- **Alternatives:** add the claims to Q1-F and re-pin it (its pin would then post-date these
+  choices); report the same statistics unscored.
+- **Why:** each claim says something Q1-F's five do not (when the gap arises, whether price
+  mix explains it, whether it is one category, whether it is shrinking, how much is fees), and
+  they cost no data.
+- Savi: a general go-ahead, 2026-12-30 14:21Z, to the list of items Control had said were
+  waiting on the owner. As Control reports from its own record, that list included three
+  questions: which of the proposed tests to freeze; a download of about 150 MB capped at
+  300 MB for Q3-F; a separate file, scorer and pin with no re-pin of Q1-F. The message names
+  none of them, and Control applied it to them. It does not name the claims, bands or Holm
+  families either; they are the proposal's.
+- **Not asked, the pre-registrant's own choices:** the minimum counts, the seed (20261230),
+  the refusal rules and the wording of each test.
+
 ---
 
 ## Q2: news absorption
@@ -351,3 +372,20 @@ means a fixed number we chose.
 - **Alternatives:** all games (several GB of Polymarket trades).
 - **Why:** download limit; games are many and similar, so a random sample bounds the error.
 - Savi: OK, 2026-12-29 ("are you waiting on things for me. i okay everything!", relayed by Control)
+
+### D-Q3-6 Q3's game bands on a later window (Q3-F; added 2026-12-30)
+
+- **Default:** pre-register Q3-F (`prereg/q3f-forward.md`, `prereg/q3f-claims.json`): Q3's
+  four game bands on NBA and NFL games closing 2026-11-01 to 2027-02-01, run at the same
+  archive gate as Q1-F from its own pin (`q3f-pin`) and cache, with one download cap of 300 MB
+  kept in a ledger across both commands and restarts.
+- **Alternatives:** no second window (Q3 stays one sample); wait for a full season.
+- **Why:** it is the only new claim on data separate from Q1-F's, and Q3's game result was
+  far inside its bands, so a second window tests whether that was the sample.
+- Savi: the same general go-ahead as D-Q1-11 (2026-12-30 14:21Z, applied by Control to its
+  three questions). As applied, it covers freezing Q3-F, its separate pin, and the pull at
+  about 150 MB with a hard cap of 300 MB.
+- **Not asked, the pre-registrant's own choices, made after that reply:** 150 NBA and 100 NFL
+  games where Q3 sampled 200 and 150 (the proposal gave no counts; the estimate is then about
+  116 MB), and no FOMC measurement at all (the proposal said FOMC would be reported and marked
+  undetermined; at most two meetings fall in the window against a minimum of five).
