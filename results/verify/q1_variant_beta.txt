@@ -1,0 +1,8 @@
+SAME primary | mine -0.241 14 | file -0.241 14
+SAME maker_fee_never | mine -0.3384 14 | file -0.3384 14
+SAME maker_fee_always_after_2025-04-30 | mine -0.2493 14 | file -0.2493 14
+SAME subcent_kept | mine -0.3291 14 | file -0.3291 14
+SAME day0_only | mine -13.6363 14 | file -13.6363 14
+SAME exclude_sports | mine -12.2097 14 | file -12.2097 14
+SAME dollar_weighted | mine -0.241 14 | file -0.241 14
+SAME no_spread_filter | mine -13.8293 14 | file -13.8293 14

@@ -1,0 +1,14 @@
+cache files 143746 | markets in the window's files 30004 | with cached trade responses 29727 | with a 60-minute candle response 29743 | trade request shapes {('limit', 'max_ts', 'ticker'): 40332}
+drop reasons {'': 29727, 'not_settled_yes_no': 261, 'api_404:trades': 16} | results {'no': 18314, 'yes': 11429, 'scalar': 261}
+api_404 markets 16 | events 1 | with any cached trade response 0 | with a candle response 16 | their rows in the positions files 0 | n_snapshots sum 0
+  progress 5000 markets; differing so far 0
+  progress 10000 markets; differing so far 0
+  progress 15000 markets; differing so far 0
+  progress 20000 markets; differing so far 0
+  progress 25000 markets; differing so far 0
+cached trades {'trades': 8981273, 'block': 0, 'outcome side present': 8981273, 'outcome side differs from taker_side': 0, 'yes+no != 1': 0, 'other ticker': 0}
+settled, undropped markets rebuilt 29727 | with no cached trade at all 0 | my snapshots 61275 | pipeline taker rows 61275 | taker rows of markets outside this set 0 | markets that differ 0 {}
+snapshots per market (mine): {1: 16066, 2: 7441, 3: 2622, 4: 1170, 5: 580, 6: 498, 7: 556, 8: 173, 9: 81, 10: 52, 11: 488}
+spread: markets compared 29727 | {'code rule differ': 25, 'strict differ': 0} | candle request window is not [close - 10 d, close + 1 h]: 0
+chosen candle ends after close_time: 56 | kept by (code rule, strict end <= close): {'(False, False)': 5267, '(False, True)': 1, '(True, False)': 1, '(True, True)': 24458}
+REBUILD DONE

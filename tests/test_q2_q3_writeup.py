@@ -8,12 +8,15 @@ commits and addendum numbers are prose, not results, and are not pinned."""
 from __future__ import annotations
 
 import json
+import math
 import statistics
 from collections import Counter, defaultdict
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any
 
 import pytest
+
+from prediction_markets import fmt
 
 ROOT = Path(__file__).resolve().parents[1]
 Q2 = json.loads((ROOT / "results/q2/heldout.json").read_text())
@@ -29,38 +32,48 @@ def minus(s: str) -> str:
     return s.replace("-", "−")
 
 
-def g(x: float, d: int = 0) -> str:
-    """A number as the write-up prints it: d decimals, a true minus sign, no trailing .0."""
-    s = f"{x:.{d}f}"
-    return minus(s)
+Round = Callable[[float, int], str]
+W, S, U, D = fmt.weaker, fmt.stronger, fmt.up, fmt.down  # see prediction_markets.fmt
+
+
+def g(x: float, r: Round, d: int) -> str:
+    """A number as the write-up prints it, rounded in the direction r."""
+    return r(x, d)
 
 
 def tau(x: float) -> str:
+    """A median minute count; these are whole or half minutes, so they print exactly."""
+    assert (2 * x).is_integer(), x
     return f"{x:g}"
 
 
-def c(x: float, d: int = 1) -> str:
+def c(x: float, r: Round, d: int = 1) -> str:
     """A price in dollars as cents."""
-    return f"{x * 100:.{d}f}c"
+    return f"{r(x * 100, d)}c"
 
 
-def p(x: float, d: int = 1) -> str:
+def p(x: float, r: Round, d: int = 1) -> str:
     """A share as a percentage."""
-    return f"{x * 100:.{d}f}%"
+    return f"{r(x * 100, d)}%"
 
 
 def sci(x: float) -> str:
-    m, e = f"{x:.1e}".split("e")
-    return f"{m}e{int(e):+03d}".replace("+", "")
+    """A p-value in scientific notation, rounded up."""
+    e = math.floor(math.log10(x))
+    m = fmt.up(x / 10**e, 1)
+    if m == "10.0":
+        m, e = "1.0", e + 1
+    return f"{m}e{e:+03d}".replace("+", "")
 
 
-def lo_hi(ci: list[float], f: Any, sep: str = "–") -> str:
-    return f"{f(ci[0])}{sep}{f(ci[1])}"
+def lo_hi(ci: list[float], d: int, sep: str = "–", scale: float = 1.0) -> str:
+    """An interval, rounded outward."""
+    return fmt.interval(ci[0] * scale, ci[1] * scale, d, sep)
 
 
 def pct_range(ci: list[float], d: int = 1) -> str:
-    """A share interval as the write-up prints it: 8.2–33.5%."""
-    return f"{ci[0] * 100:.{d}f}–{ci[1] * 100:.{d}f}%"
+    """A share interval as the write-up prints it, rounded outward: 8.1–33.5%."""
+    return f"{lo_hi(ci, d, scale=100)}%"
 
 
 # ---------------------------------------------------------------- Q2 facts derived from the file
@@ -99,24 +112,24 @@ Q2_CLAIMS: list[tuple[str, str]] = [
     ),
     (
         "README",
-        f"median \\|M\\| {g(PRI['median_abs_move_release'], 2)} bp vs {g(PRI['median_abs_move_placebo'], 2)} bp ({PRI['n_placebos_measured']} placebos); one-sided Mann–Whitney p = {sci(PRI['mann_whitney_p_one_sided'])}",
+        f"median \\|M\\| {g(PRI['median_abs_move_release'], W, 2)} bp vs {g(PRI['median_abs_move_placebo'], S, 2)} bp ({PRI['n_placebos_measured']} placebos); one-sided Mann–Whitney p = {sci(PRI['mann_whitney_p_one_sided'])}",
     ),
     (
         "README",
-        f"| {tau(PRI['median_tau50'])} min ({PRI['n_moving']} moving releases; 95% CI {lo_hi(PRI['median_tau50_ci95'], tau)}) | supported |",
+        f"| {tau(PRI['median_tau50'])} min ({PRI['n_moving']} moving releases; 95% CI {lo_hi(PRI['median_tau50_ci95'], 0)}) | supported |",
     ),
     (
         "README",
-        f"| {tau(PRI['median_tau90'])} min (95% CI {lo_hi(PRI['median_tau90_ci95'], lambda x: tau(round(x)))}) | supported |",
+        f"| {tau(PRI['median_tau90'])} min (95% CI {lo_hi(PRI['median_tau90_ci95'], 0)}) | supported |",
     ),
     (
         "README",
-        f"| {tau(PM['median_tau50_diff_pm_minus_kalshi'])} min ({PM['n_moving_both']} releases moving on both venues; 95% CI {minus(tau(PM['ci95'][0]))} to {tau(PM['ci95'][1])}) | supported |",
+        f"| {tau(PM['median_tau50_diff_pm_minus_kalshi'])} min ({PM['n_moving_both']} releases moving on both venues; 95% CI {lo_hi(PM['ci95'], 0, ' to ')}) | supported |",
     ),
     ("README", f"C4 rests on {PM['n_moving_both']} releases"),
     (
         "README",
-        f"jobs reports move the market most (median \\|M\\| {g(KIND['EMPSIT']['median_abs_move_release'], 2)} bp, τ50\n{tau(KIND['EMPSIT']['median_tau50'])} min)",
+        f"jobs reports move the market most (median \\|M\\| {g(KIND['EMPSIT']['median_abs_move_release'], W, 2)} bp, τ50\n{tau(KIND['EMPSIT']['median_tau50'])} min)",
     ),
     (
         "README",
@@ -124,16 +137,16 @@ Q2_CLAIMS: list[tuple[str, str]] = [
     ),
     (
         "README",
-        f"CPI barely moves the\nnext-meeting market ({g(KIND['CPI']['median_abs_move_release'], 2)} bp)",
+        f"CPI barely moves the\nnext-meeting market ({g(KIND['CPI']['median_abs_move_release'], U, 2)} bp)",
     ),
     (
         "README",
-        f"median release saw its first trade {FIRST_TRADE['median']:.0f} s later (90th percentile {FIRST_TRADE['p90']:.0f} s), and {NO_TRADE_FIRST_MIN} of {GRAN['n_releases']}\n   releases had no trade in the first minute",
+        f"median release saw its first trade {D(FIRST_TRADE['median'], 0)} s later (90th percentile {D(FIRST_TRADE['p90'], 0)} s), and {NO_TRADE_FIRST_MIN} of {GRAN['n_releases']}\n   releases had no trade in the first minute",
     ),
     # paper section 4
     (
         "paper",
-        f"(median first trade {FIRST_TRADE['median']:.0f} s after a release; {NO_TRADE_FIRST_MIN} of {GRAN['n_releases']} releases had no trade in the first\nminute)",
+        f"(median first trade {D(FIRST_TRADE['median'], 0)} s after a release; {NO_TRADE_FIRST_MIN} of {GRAN['n_releases']} releases had no trade in the first\nminute)",
     ),
     ("paper", f"All {len(DROPPED)} dropped releases are\nCPI or jobs reports (none are FOMC days)"),
     (
@@ -142,7 +155,7 @@ Q2_CLAIMS: list[tuple[str, str]] = [
     ),
     (
         "paper",
-        f"median\n|M| {g(PRI['median_abs_move_release'], 2)} bp (bootstrap 95% CI {lo_hi(PRI['median_abs_move_release_ci95'], lambda x: g(x, 2))}) against {g(PRI['median_abs_move_placebo'], 2)} bp over {PRI['n_placebos_measured']} placebo\nwindows, one-sided Mann–Whitney p = {sci(PRI['mann_whitney_p_one_sided'])}",
+        f"median\n|M| {g(PRI['median_abs_move_release'], W, 2)} bp (bootstrap 95% CI {lo_hi(PRI['median_abs_move_release_ci95'], 2)}) against {g(PRI['median_abs_move_placebo'], S, 2)} bp over {PRI['n_placebos_measured']} placebo\nwindows, one-sided Mann–Whitney p = {sci(PRI['mann_whitney_p_one_sided'])}",
     ),
     (
         "paper",
@@ -150,11 +163,11 @@ Q2_CLAIMS: list[tuple[str, str]] = [
     ),
     (
         "paper",
-        f"Of the {PRI['n_moving']} releases moving at least 1 bp,\nthe median τ50 was {tau(PRI['median_tau50'])} minutes (95% CI {lo_hi(PRI['median_tau50_ci95'], tau)}) and the median τ90 {tau(PRI['median_tau90'])} minutes (95% CI\n{lo_hi(PRI['median_tau90_ci95'], lambda x: tau(round(x)))})",
+        f"Of the {PRI['n_moving']} releases moving at least 1 bp,\nthe median τ50 was {tau(PRI['median_tau50'])} minutes (95% CI {lo_hi(PRI['median_tau50_ci95'], 0)}) and the median τ90 {tau(PRI['median_tau90'])} minutes (95% CI\n{lo_hi(PRI['median_tau90_ci95'], 0)})",
     ),
     (
         "paper",
-        f"across the {PM['n_moving_both']} releases that moved on both venues the median τ50 difference was\n{tau(PM['median_tau50_diff_pm_minus_kalshi'])} minutes (95% CI {minus(tau(PM['ci95'][0]))} to {tau(PM['ci95'][1])}",
+        f"across the {PM['n_moving_both']} releases that moved on both venues the median τ50 difference was\n{tau(PM['median_tau50_diff_pm_minus_kalshi'])} minutes (95% CI {lo_hi(PM['ci95'], 0, ' to ')}",
     ),
     (
         "paper",
@@ -174,7 +187,7 @@ Q2_CLAIMS: list[tuple[str, str]] = [
     ),
     (
         "paper",
-        f"jobs reports move the\nmarket most (median |M| {g(KIND['EMPSIT']['median_abs_move_release'], 2)} bp, τ50 {tau(KIND['EMPSIT']['median_tau50'])} minute)",
+        f"jobs reports move the\nmarket most (median |M| {g(KIND['EMPSIT']['median_abs_move_release'], W, 2)} bp, τ50 {tau(KIND['EMPSIT']['median_tau50'])} minute)",
     ),
     (
         "paper",
@@ -182,13 +195,13 @@ Q2_CLAIMS: list[tuple[str, str]] = [
     ),
     (
         "paper",
-        f"CPI barely moves the next-meeting market ({g(KIND['CPI']['median_abs_move_release'], 2)} bp, {KIND['CPI']['n_moving']} of {KIND['CPI']['n_releases_measured']} moving)",
+        f"CPI barely moves the next-meeting market ({g(KIND['CPI']['median_abs_move_release'], U, 2)} bp, {KIND['CPI']['n_moving']} of {KIND['CPI']['n_releases_measured']} moving)",
     ),
-    ("paper", f"(median {DAYS_DROPPED:.0f} against {DAYS_MEASURED:.0f} days)"),
+    ("paper", f"(median {U(DAYS_DROPPED, 0)} against {D(DAYS_MEASURED, 0)} days)"),
     # abstract
     (
         "paper",
-        f"moves by a median {g(PRI['median_abs_move_release'], 2)} basis points of expected rate\nchange at a CPI, jobs or FOMC release, against {g(PRI['median_abs_move_placebo'], 2)} at placebo times",
+        f"moves by a median {g(PRI['median_abs_move_release'], W, 2)} basis points of expected rate\nchange at a CPI, jobs or FOMC release, against {g(PRI['median_abs_move_placebo'], S, 2)} at placebo times",
     ),
     (
         "paper",
@@ -238,7 +251,7 @@ def test_q3_derived_counts_are_consistent() -> None:
 
 
 def vs(variant: str, fam: str = "fomc", d: int = 2) -> str:
-    return p(V3[variant][fam]["violation_share"]["point"], d)
+    return p(V3[variant][fam]["violation_share"]["point"], U, d)
 
 
 Q3_CLAIMS: list[tuple[str, str]] = [
@@ -249,28 +262,34 @@ Q3_CLAIMS: list[tuple[str, str]] = [
     ),
     (
         "README",
-        f"| ≤ 2% of matched minutes | {p(P3['fomc']['violation_share']['point'])} (95% CI {pct_range(P3['fomc']['violation_share']['ci95'])}) | **out** |",
+        f"| ≤ 2% of matched minutes | {p(P3['fomc']['violation_share']['point'], U)} (95% CI {pct_range(P3['fomc']['violation_share']['ci95'])}) | **out** |",
     ),
     (
         "README",
-        f"| ≤ 5% | {p(P3['games']['violation_share']['point'], 2)} (95% CI {pct_range(P3['games']['violation_share']['ci95'], 2)}) | in |",
+        f"| ≤ 5% | {p(P3['games']['violation_share']['point'], U, 2)} (95% CI {pct_range(P3['games']['violation_share']['ci95'], 2)}) | in |",
     ),
     (
         "README",
-        f"| FOMC {c(P3['fomc']['median_abs_d']['point'])}, NBA {c(P3['nba']['median_abs_d']['point'])}, NFL {c(P3['nfl']['median_abs_d']['point'])} | in |",
+        f"| FOMC {c(P3['fomc']['median_abs_d']['point'], U)}, NBA {c(P3['nba']['median_abs_d']['point'], U)}, NFL {c(P3['nfl']['median_abs_d']['point'], U)} | in |",
     ),
-    ("README", f"| {c(P3['fomc']['p95_abs_d']['point'])}, {c(P3['games']['p95_abs_d']['point'])} | in |"),
+    (
+        "README",
+        f"| {c(P3['fomc']['p95_abs_d']['point'], U)}, {c(P3['games']['p95_abs_d']['point'], U)} | in |",
+    ),
     ("README", f"| 0 of {Q3['scoring']['C5']['fomc_pairs']}, 0 of {N_PAIRS['nba'] + N_PAIRS['nfl']} | in |"),
     ("README", f"(0 of\n{PAIRS_ALL} with the dev pairs)"),
     (
         "README",
-        f"{p(VIOL['share_x_price_within_5c_of_0_or_1'], 0)} of violating FOMC minutes are in buckets priced within 5c of 0 or 1 (against\n{p(VIOL['all_minutes_share_x_price_within_5c_of_0_or_1'], 0)} of all FOMC minutes)",
+        f"{p(VIOL['share_x_price_within_5c_of_0_or_1'], D, 0)} of violating FOMC minutes are in buckets priced within 5c of 0 or 1 (against\n{p(VIOL['all_minutes_share_x_price_within_5c_of_0_or_1'], U, 0)} of all FOMC minutes)",
     ),
     (
         "README",
-        f"median violating edge is {c(VIOL['g_median'])} against a median cost of {c(VIOL['cost_median'])} in those minutes, and {p(VIOL['share_g_le_1c'], 0)} of\nviolating edges are 1c or less",
+        f"median violating edge is {c(VIOL['g_median'], U)} against a median cost of {c(VIOL['cost_median'], U)} in those minutes, and {p(VIOL['share_g_le_1c'], D, 0)} of\nviolating edges are 1c or less",
     ),
-    ("README", f"rule-of-three bound (3 of {Q3['mismatch']['fomc']['pairs']} FOMC pairs, {c(RHO3['fomc'])})"),
+    (
+        "README",
+        f"rule-of-three bound (3 of {Q3['mismatch']['fomc']['pairs']} FOMC pairs, {c(RHO3['fomc'], U)})",
+    ),
     # paper section 5
     (
         "paper",
@@ -278,7 +297,7 @@ Q3_CLAIMS: list[tuple[str, str]] = [
     ),
     (
         "paper",
-        f"The dev window showed the same pattern ({p(Q3_DEV['primary']['fomc']['violation_share']['point'])}) before\nthe pin",
+        f"The dev window showed the same pattern ({p(Q3_DEV['primary']['fomc']['violation_share']['point'], U)}) before\nthe pin",
     ),
     (
         "paper",
@@ -286,32 +305,32 @@ Q3_CLAIMS: list[tuple[str, str]] = [
     ),
     (
         "paper",
-        f"median |d| {c(P3['fomc']['median_abs_d']['point'])} on FOMC buckets and {c(P3['nba']['median_abs_d']['point'])} on both leagues, 95th percentiles {c(P3['fomc']['p95_abs_d']['point'])} and {c(P3['games']['p95_abs_d']['point'])}",
+        f"median |d| {c(P3['fomc']['median_abs_d']['point'], U)} on FOMC buckets and {c(P3['nba']['median_abs_d']['point'], U)} on both leagues, 95th percentiles {c(P3['fomc']['p95_abs_d']['point'], U)} and {c(P3['games']['p95_abs_d']['point'], U)}",
     ),
     (
         "paper",
-        f"{p(P3['games']['violation_share']['point'], 2)} of matched\nminutes (95% CI {pct_range(P3['games']['violation_share']['ci95'], 2)}; C2 in), in {FAM['games']['n_events_with_any_violation']} of {FAM['games']['n_events']} games at least once",
+        f"{p(P3['games']['violation_share']['point'], U, 2)} of matched\nminutes (95% CI {pct_range(P3['games']['violation_share']['ci95'], 2)}; C2 in), in {FAM['games']['n_events_with_any_violation']} of {FAM['games']['n_events']} games at least once",
     ),
     ("paper", f"(0 of {N_PAIRS['fomc']} FOMC, 0 of {N_PAIRS['nba'] + N_PAIRS['nfl']} game pairs; C5 in)"),
     (
         "paper",
-        f"{p(P3['fomc']['violation_share']['point'])} of FOMC matched minutes (95% CI {pct_range(P3['fomc']['violation_share']['ci95'])})",
+        f"{p(P3['fomc']['violation_share']['point'], U)} of FOMC matched minutes (95% CI {pct_range(P3['fomc']['violation_share']['ci95'])})",
     ),
     (
         "paper",
-        f"every one of the {FAM['fomc']['n_events']} meetings had violating minutes\n(per-meeting share median {p(FAM['fomc']['event_violation_share_median'])})",
+        f"every one of the {FAM['fomc']['n_events']} meetings had violating minutes\n(per-meeting share median {p(FAM['fomc']['event_violation_share_median'], U)})",
     ),
     (
         "paper",
-        f"the 95th and 99th percentiles of\nthe FOMC edge g are {c(P3['fomc']['g_quantiles']['95'])} and {c(P3['fomc']['g_quantiles']['99'])}",
+        f"the 95th and 99th percentiles of\nthe FOMC edge g are {c(P3['fomc']['g_quantiles']['95'], U)} and {c(P3['fomc']['g_quantiles']['99'], U)}",
     ),
     (
         "paper",
-        f"{p(VIOL['share_x_price_within_5c_of_0_or_1'], 0)} of violating minutes are in buckets priced\nwithin 5c of 0 or 1 (against {p(VIOL['all_minutes_share_x_price_within_5c_of_0_or_1'], 0)} of all FOMC minutes), the median violating edge is {c(VIOL['g_median'])}\nagainst a median cost of {c(VIOL['cost_median'])} in those minutes, and {p(VIOL['share_g_le_1c'], 0)} of violating edges are 1c or less",
+        f"{p(VIOL['share_x_price_within_5c_of_0_or_1'], D, 0)} of violating minutes are in buckets priced\nwithin 5c of 0 or 1 (against {p(VIOL['all_minutes_share_x_price_within_5c_of_0_or_1'], U, 0)} of all FOMC minutes), the median violating edge is {c(VIOL['g_median'], U)}\nagainst a median cost of {c(VIOL['cost_median'], U)} in those minutes, and {p(VIOL['share_g_le_1c'], D, 0)} of violating edges are 1c or less",
     ),
     (
         "paper",
-        f"median cost band is {c(FAM['fomc']['cost_median']['total'], 2)} (Kalshi fee {c(FAM['fomc']['cost_median']['kalshi_fee'], 2)}, capital {c(FAM['fomc']['cost_median']['capital'], 2)}, Polymarket fee and ρ zero),\nagainst {c(FAM['games']['cost_median']['total'], 2)} on games",
+        f"median cost band is {c(FAM['fomc']['cost_median']['total'], U, 2)} (Kalshi fee {c(FAM['fomc']['cost_median']['kalshi_fee'], U, 2)}, capital {c(FAM['fomc']['cost_median']['capital'], U, 2)}, Polymarket fee and ρ zero),\nagainst {c(FAM['games']['cost_median']['total'], U, 2)} on games",
     ),
     ("paper", f"FOMC violation share without capital cost {vs('no_capital_cost')}"),
     (
@@ -327,7 +346,7 @@ Q3_CLAIMS: list[tuple[str, str]] = [
     ("paper", f"games in their last 6 hours {vs('games_last_6h', 'games')}"),
     (
         "paper",
-        f"rule-of-three bound (3/{Q3['mismatch']['fomc']['pairs']} = {c(RHO3['fomc'])} for FOMC, {c(RHO3['nba'])} NBA, {c(RHO3['nfl'])} NFL) the FOMC share is\n{vs('rho_rule_of_three')} and games {vs('rho_rule_of_three', 'games')}",
+        f"rule-of-three bound (3/{Q3['mismatch']['fomc']['pairs']} = {c(RHO3['fomc'], U)} for FOMC, {c(RHO3['nba'], U)} NBA, {c(RHO3['nfl'], U)} NFL) the FOMC share is\n{vs('rho_rule_of_three')} and games {vs('rho_rule_of_three', 'games')}",
     ),
     (
         "paper",
@@ -336,11 +355,11 @@ Q3_CLAIMS: list[tuple[str, str]] = [
     # abstract
     (
         "paper",
-        f"sit a median {c(P3['nba']['median_abs_d']['point'])} to {c(P3['fomc']['median_abs_d']['point'])} apart, and all {PAIRS_WINDOW} held-out pairs settled the same way",
+        f"sit a median {c(P3['nba']['median_abs_d']['point'], U)} to {c(P3['fomc']['median_abs_d']['point'], U)} apart, and all {PAIRS_WINDOW} held-out pairs settled the same way",
     ),
     (
         "paper",
-        f"Game markets leave the measured cost band in {p(P3['games']['violation_share']['point'], 2)} of matched minutes. FOMC buckets leave it\nin {p(P3['fomc']['violation_share']['point'])} (CI {p(P3['fomc']['violation_share']['ci95'][0])} to {p(P3['fomc']['violation_share']['ci95'][1])})",
+        f"Game markets leave the measured cost band in {p(P3['games']['violation_share']['point'], U, 2)} of matched minutes. FOMC buckets leave it\nin {p(P3['fomc']['violation_share']['point'], U)} (CI {p(P3['fomc']['violation_share']['ci95'][0], D)} to {p(P3['fomc']['violation_share']['ci95'][1], U)})",
     ),
 ]
 

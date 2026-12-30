@@ -34,6 +34,8 @@ dev = [
 [tool.ruff]
 line-length = 110
 target-version = "py312"
+# The verifier's scripts are kept byte for byte as it ran them (verify/README.md).
+extend-exclude = ["verify/independent"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]

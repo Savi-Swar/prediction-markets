@@ -15,18 +15,18 @@ Savitur Swarup. Draft, December 2026. Code, data pipeline and pre-registrations:
 Three pre-registered measurements on free public data from Kalshi and Polymarket.
 **(1) Favorite-longshot bias.** On 24,416 Kalshi markets closing between September 2025 and
 October 2026, takers lost 42.03% per contract on average after fees and makers 8.36%. The gap,
-33.67 percentage points (95% CI 30.81 to 36.63), is larger than the 21.82 points Bürgi, Deng
-and Whelan report for 2021 to April 2025, and taker positions bought at 1–10c lost 88.24%.
+33.66 percentage points (95% CI 30.80 to 36.63), is larger than the 21.82 points Bürgi, Deng
+and Whelan report for 2021 to April 2025, and taker positions bought at 1–10c lost 88.23%.
 Weighted by dollars the gap is not distinguishable from zero (−1.49 points, CI −12.05 to
-5.15). Two cautions attach to this result: the pipeline did not reproduce the paper's maker
+5.16). Two cautions attach to this result: the pipeline did not reproduce the paper's maker
 average on the paper's own window (−4.00% against −9.64%), and the held-out run was completed
 from a commit changed after its pin, so it is labelled post hoc. **(2) News absorption.**
-The market for the next FOMC decision moves by a median 1.23 basis points of expected rate
-change at a CPI, jobs or FOMC release, against 0.09 at placebo times; across releases the
+The market for the next FOMC decision moves by a median 1.22 basis points of expected rate
+change at a CPI, jobs or FOMC release, against 0.10 at placebo times; across releases the
 median time to half of the move is 2 minutes, and to 90% of it 11. **(3) Cross-venue band.** Matched Kalshi and Polymarket
 contracts sit a median 0.5c to 0.7c apart, and all 738 held-out pairs settled the same way.
-Game markets leave the measured cost band in 0.17% of matched minutes. FOMC buckets leave it
-in 20.2% (CI 8.2% to 33.5%) against a pre-registered 2%, almost all in near-certain buckets
+Game markets leave the measured cost band in 0.18% of matched minutes. FOMC buckets leave it
+in 20.3% (CI 8.1% to 33.5%) against a pre-registered 2%, almost all in near-certain buckets
 where the fee is a fraction of a cent.
 
 ## 1. Introduction
@@ -90,62 +90,62 @@ markets pass, and 24,416 of them, in 6,555 events, have a snapshot priced on the
 
 | Claim | Band | Held-out | Verdict |
 |---|---|---|---|
-| C1 gap G | ≥ 5 pp, CI lower bound > 0, Holm p < 0.05 | 33.67 pp (95% CI 30.81 to 36.63); p 0.0005, Holm 0.0010 | supported |
-| C2 taker mean at 1–10c | ≤ −40%, CI upper bound < −20%, Holm p < 0.05 | −88.24% (95% CI −91.76 to −84.60); 5,692 events; p 0.0005, Holm 0.0010 | supported |
-| C3 slope ψ | > 0, Holm p < 0.05 | 0.0164 (SE 0.0048, 6,555 clusters); p 0.0003, Holm 0.0010 | supported |
+| C1 gap G | ≥ 5 pp, CI lower bound > 0, Holm p < 0.05 | 33.66 pp (95% CI 30.80 to 36.63); p 0.0005, Holm 0.0011 | supported |
+| C2 taker mean at 1–10c | ≤ −40%, CI upper bound < −20%, Holm p < 0.05 | −88.23% (95% CI −91.77 to −84.59); 5,692 events; p 0.0005, Holm 0.0011 | supported |
+| C3 slope ψ | > 0, Holm p < 0.05 | 0.0163 (SE 0.0049, 6,555 clusters); p 0.0004, Holm 0.0011 | supported |
 | C4 shrank | ψ in [0.005, 0.030] and G in [5, 20] pp | ψ in; G above its band | out |
-| C5 volume slope β | < 0 | −0.24 pp per log-unit (95% CI −7.43 to 6.28); 14 months | in |
+| C5 volume slope β | < 0 | −0.24 pp per log-unit (95% CI −7.43 to 6.29); 14 months | in |
 
 The taker mean is −42.03% (95% CI −44.06 to −40.02) and the maker mean −8.36% (−10.27 to
-−6.33). The two bootstrap p-values are at their floor of 1/2001. By the price paid:
+−6.32). The two bootstrap p-values are at their floor of 1/2001. By the price paid:
 
 | Price paid | Taker positions | Taker mean | Maker positions | Maker mean |
 |---|---|---|---|---|
-| 1–10c | 22,339 | −88.24% | 9,164 | −63.09% |
+| 1–10c | 22,339 | −88.23% | 9,164 | −63.08% |
 | 11–20c | 3,026 | −24.04% | 1,975 | +13.07% |
 | 21–30c | 2,807 | −16.49% | 1,979 | +10.87% |
-| 31–40c | 2,531 | −10.95% | 2,327 | +7.86% |
+| 31–40c | 2,531 | −10.95% | 2,327 | +7.85% |
 | 41–49c | 2,579 | −6.17% | 2,892 | +3.52% |
 | 50–59c | 3,244 | −6.80% | 2,931 | +3.04% |
-| 60–69c | 2,327 | −6.81% | 2,531 | +3.10% |
-| 70–79c | 1,979 | −5.78% | 2,807 | +3.84% |
-| 80–89c | 1,975 | −3.20% | 3,026 | +3.34% |
-| 90–99c | 9,164 | +0.55% | 22,339 | +1.35% |
+| 60–69c | 2,327 | −6.80% | 2,531 | +3.09% |
+| 70–79c | 1,979 | −5.77% | 2,807 | +3.84% |
+| 80–89c | 1,975 | −3.20% | 3,026 | +3.33% |
+| 90–99c | 9,164 | +0.55% | 22,339 | +1.34% |
 
 Takers buy the cheap side far more often than the dear side (22,339 positions at 1–10c against
-9,164 at 90–99c) and lose most of the stake there. Makers earn 1.35% to 13.07% everywhere
-except on the cheap side, where the 9,164 positions they hold lose 63.09%. Read against the frozen
+9,164 at 90–99c) and lose most of the stake there. Makers earn 1.34% to 13.07% everywhere
+except on the cheap side, where the 9,164 positions they hold lose 63.08%. Read against the frozen
 meanings: C1–C3 supported says the paper's pattern is present out of sample; C4 out says it is
-not smaller by the gap, which at 33.67 pp is above both the paper's 21.82 pp and this
-pipeline's 25.21 pp on the paper's window. The slope ψ moved the other way, to about half the
+not smaller by the gap, which at 33.66 pp is above both the paper's 21.82 pp and this
+pipeline's 25.20 pp on the paper's window. The slope ψ moved the other way, to about half the
 paper's 0.034 (this pipeline: 0.0277 on the paper's window). C5's sign is negative, but its
-interval spans zero: the monthly gap was 20.4 pp in September 2025, 50.9 pp in February 2026
+interval spans zero: the monthly gap was 20.4 pp in September 2025, 50.8 pp in February 2026
 and 20.6 pp in October 2026, while monthly volume ended more than six times where it began.
 
 **Variants** (seven pre-registered, all reported, none scored).
 
 | Variant | Markets | Taker mean | Maker mean | Gap, pp (95% CI) | Taker 1–10c | ψ | β |
 |---|---|---|---|---|---|---|---|
-| Primary | 24,416 | −42.03% | −8.36% | 33.67 (30.81 to 36.63) | −88.24% | 0.0164 | −0.24 |
-| Makers never pay a fee | 24,416 | −42.03% | −8.25% | 33.78 (30.91 to 36.74) | −88.24% | 0.0164 | −0.34 |
-| Makers always pay after 2025-04-30 | 24,416 | −42.03% | −8.73% | 33.30 (30.46 to 36.25) | −88.24% | 0.0164 | −0.25 |
-| Sub-cent prices kept | 24,459 | −42.09% | −8.47% | 33.61 (30.78 to 36.35) | −88.29% | 0.0163 | −0.33 |
-| Closing-day snapshot only | 24,382 | −72.08% | −23.24% | 48.84 (45.98 to 51.35) | −98.84% | 0.0254 | −13.64 |
-| Sports excluded | 4,487 | −39.98% | −6.02% | 33.96 (27.33 to 40.52) | −87.80% | 0.0254 | −12.21 |
-| Dollar-weighted | 24,416 | +0.78% | −0.71% | −1.49 (−12.05 to 5.15) | −77.29% | 0.0164 | −0.24 |
-| No spread filter | 29,681 | −41.08% | −6.21% | 34.86 (31.93 to 37.69) | −87.34% | 0.0089 | −13.83 |
+| Primary | 24,416 | −42.03% | −8.36% | 33.66 (30.80 to 36.63) | −88.23% | 0.0163 | −0.24 |
+| Makers never pay a fee | 24,416 | −42.03% | −8.25% | 33.78 (30.90 to 36.74) | −88.23% | 0.0163 | −0.33 |
+| Makers always pay after 2025-04-30 | 24,416 | −42.03% | −8.73% | 33.30 (30.45 to 36.25) | −88.23% | 0.0163 | −0.24 |
+| Sub-cent prices kept | 24,459 | −42.08% | −8.47% | 33.61 (30.77 to 36.36) | −88.29% | 0.0162 | −0.32 |
+| Closing-day snapshot only | 24,382 | −72.07% | −23.23% | 48.84 (45.97 to 51.35) | −98.84% | 0.0254 | −13.63 |
+| Sports excluded | 4,487 | −39.97% | −6.02% | 33.95 (27.33 to 40.53) | −87.80% | 0.0254 | −12.20 |
+| Dollar-weighted | 24,416 | +0.78% | −0.70% | −1.49 (−12.05 to 5.16) | −77.28% | 0.0163 | −0.24 |
+| No spread filter | 29,681 | −41.07% | −6.21% | 34.86 (31.92 to 37.69) | −87.34% | 0.0088 | −13.82 |
 
 In the sub-cent row the "1–10c" column is every taker position at 10c or below: it takes in
 the 101 positions priced under 1c that the variant keeps. The dollar-weighted row changes the
 reading most. Weighted by the money in each sampled
-trade, takers are at +0.78% (95% CI −4.08 to 8.39) and makers at −0.71% (−3.68 to 1.06): the
+trade, takers are at +0.78% (95% CI −4.09 to 8.39) and makers at −0.70% (−3.68 to 1.07): the
 per-contract losses come from cheap contracts that carry little money. The fee bounds move
 the maker mean by less than half a point. Excluding sports leaves the gap where it was on
 under a fifth of the markets. Three variants put β near −12 to −14 pp; only the closing-day one has an
-interval clear of zero (−21.00 to −6.57).
+interval clear of zero (−21.00 to −6.56).
 
 **The pipeline check failed (C0).** On the paper's window the pipeline gives a taker mean of
-−29.21% (paper −31.46%, inside the ±5 pp tolerance) and a maker mean of −4.00% (paper −9.64%,
+−29.20% (paper −31.46%, inside the ±5 pp tolerance) and a maker mean of −4.00% (paper −9.64%,
 5.64 pp off, outside it), on 8,278 markets in 2,442 events. Three runs gave maker means of
 −3.88%, −3.51% and −4.00%. The difference is concentrated in one price range: makers at 1–10c
 average −19.0% here against about −35% read from the paper's Figure 6. Scaled to the window
@@ -185,20 +185,21 @@ at or before the close; on the other reading, which allows a candle ending up to
 later, 25 markets' spreads differ and one market enters the sample while one leaves (the
 verifier's count).
 
-**Independent check.** A second implementation, written by the verifier and scored before it
-opened the result file, rebuilt the snapshots from the raw responses (no market differs in
+**Independent check.** A second implementation (`verify/`, output in `results/verify/`),
+written by the verifier and scored before it opened the result file, rebuilt the snapshots from the raw responses (no market differs in
 trade time, price, side or count), recomputed every fee (0 of 122,550 positions, counted before the
 spread filter, differ) and drew the three frames again (identical). Its point estimates, p-values, Holm values and
 verdicts equal the file's. Its bootstrap intervals, from its own seed, differ by resampling
-noise: the gap's is 30.86 to 36.56 against 30.81 to 36.63. Six of the seven variants match in
+noise: the gap's is 30.86 to 36.56 against 30.80 to 36.63. Six of the seven variants match in
 every point estimate and count (the variants' intervals were not recomputed); the sub-cent
 variant matches apart from the column described above.
 
 ## 4. Q2: how fast Fed-path prices absorb releases
 
-**Narrowing, before the freeze.** Kalshi's CPI and jobs markets close at 12:25–12:29 UTC,
-before the 8:30 ET release, and its FOMC decision market closes at 17:55 UTC, before the
-2:00 ET statement, so none can show absorption. Trades are also too sparse for a per-second
+**Narrowing, before the freeze.** Kalshi's CPI and jobs markets close a few minutes before
+the 8:30 ET release (12:25–12:29 UTC in US daylight time), and its FOMC decision market closes
+1 to 5 minutes before the 2:00 ET statement (prereg Q2 addendum 1, item 7), so none can show
+absorption. Trades are also too sparse for a per-second
 path (median first trade 18 s after a release; 15 of 47 releases had no trade in the first
 minute). The question was therefore narrowed to the market for the **next** FOMC decision,
 which is open across every release, at one-minute resolution.
@@ -213,15 +214,16 @@ measures the same quantities from trades for releases within 21 days of their me
 **Results (held-out, scored).** 25 of 36 releases were measured; the other 11 (6 CPI, 5
 jobs) had fewer than three buckets with a two-sided quote one minute before the release, the
 frozen drop rule. Releases moved the implied path far more than placebo windows: median
-|M| 1.23 bp (bootstrap 95% CI 0.51–1.84) against 0.09 bp over 118 placebo
-windows, one-sided Mann–Whitney p = 4.2e-08 (C1 supported; with one placebo median per release,
-the pre-registered fifth variant, p = 1.0e-05). Of the 15 releases moving at least 1 bp,
+|M| 1.22 bp (bootstrap 95% CI 0.51–1.84) against 0.10 bp over 118 placebo
+windows, one-sided Mann–Whitney p = 4.3e-08 (C1 supported; with one placebo median per release,
+the pre-registered fifth variant, p = 1.1e-05). Of the 15 releases moving at least 1 bp,
 the median τ50 was 2 minutes (95% CI 1–9) and the median τ90 11 minutes (95% CI
-2–16), so C2 (≤ 2) and C3 (≤ 15) are supported, C2 exactly at its edge. Polymarket matched
+2–17), so C2 (≤ 2) and C3 (≤ 15) are supported, C2 exactly at its edge. Polymarket matched
 Kalshi's speed: across the 5 releases that moved on both venues the median τ50 difference was
 0 minutes (95% CI −5 to 3; C4 supported at the minimum count of five). Every scored
-number and verdict was reproduced by an independent implementation written from the frozen
-text.
+number and verdict was reproduced by an independent implementation the verifier wrote from
+the frozen text, as Q2 addendum 4 requires; its code and output are in `verify/` and
+`results/verify/`.
 
 Variants (pipeline output, not independently recomputed; five were pre-registered and all are
 reported): with a 2 bp moving threshold, τ50 1 and τ90 4 minutes over 7 releases; from the
@@ -234,7 +236,7 @@ market most (median |M| 2.09 bp, τ50 1 minute), FOMC statements absorb slowest 
 **Caveats specific to Q2.** One-minute candles bound τ from below at one minute, so τ50 = 2
 means "within the second minute", not two minutes of drift. All 11 dropped releases are
 CPI or jobs reports (none are FOMC days); they sit closer to their meeting than the measured
-CPI and jobs reports (median 15 against 27 days), so the drop is not a matter of distance. For C4, Kalshi's two hike
+CPI and jobs reports (median 16 against 27 days), so the drop is not a matter of distance. For C4, Kalshi's two hike
 buckets are summed before the no-quote drop, which the frozen text did not fix. The held-out
 run was stopped after two releases at the verifier's request and resumed unchanged from the
 same cache (addendum 4); one logged release value was seen before the resume.
@@ -250,35 +252,38 @@ asynchrony inside the minute cannot create an edge. The cost band adds both take
 their rates on the day, capital locked until the later of the two settlements at the T-bill
 rate, and the measured share of pairs that resolved differently.
 
-**Results (held-out, scored).** 38 FOMC bucket pairs over 10 meetings and 400 NBA and 300 NFL pairs over
+**Results (held-out, scored).** Per-event counts, edge percentiles, costs and the breakdown
+of violating minutes come from `results/q3/heldout_extra.json`, computed from the cached
+held-out data outside the pinned run (addendum 5); the shares, intervals and verdicts come
+from the pinned run. 38 FOMC bucket pairs over 10 meetings and 400 NBA and 300 NFL pairs over
 200 and 150 games gave 87,467, 303,312 and 100,584 matched minutes. Every meeting and
 game had at least one, so the five-event minimum of addendum (3) holds in every family (the
 pinned scorer counted all events; the counts agree here). The venues' prices are close:
 median |d| 0.7c on FOMC buckets and 0.5c on both leagues, 95th percentiles 1.8c and 1.5c
-(C3 and C4 in). Game boxes almost never clear their costs: 0.17% of matched
-minutes (95% CI 0.12–0.24%; C2 in), in 91 of 350 games at least once. No held-out pair
+(C3 and C4 in). Game boxes almost never clear their costs: 0.18% of matched
+minutes (95% CI 0.11–0.24%; C2 in), in 91 of 350 games at least once. No held-out pair
 resolved differently (0 of 38 FOMC, 0 of 700 game pairs; C5 in), so the measured resolution risk ρ
 is zero in every family.
 
-**C1 is out.** 20.2% of FOMC matched minutes (95% CI 8.2–33.5%) carried an executable edge
+**C1 is out.** 20.3% of FOMC matched minutes (95% CI 8.1–33.5%) carried an executable edge
 above the cost band, against a band of 2%, and every one of the 10 meetings had violating minutes
-(per-meeting share median 25.6%). The edges are small: the 95th and 99th percentiles of
-the FOMC edge g are 1.0c and 1.5c. They sit where costs vanish: 94% of violating minutes are in buckets priced
+(per-meeting share median 25.7%). The edges are small: the 95th and 99th percentiles of
+the FOMC edge g are 1.0c and 1.5c. They sit where costs vanish: 93% of violating minutes are in buckets priced
 within 5c of 0 or 1 (against 52% of all FOMC minutes), the median violating edge is 0.4c
 against a median cost of 0.2c in those minutes, and 86% of violating edges are 1c or less.
 Near 0 or 1, Kalshi's quadratic taker fee is a fraction of a cent: over all FOMC minutes the
-median cost band is 0.41c (Kalshi fee 0.34c, capital 0.03c, Polymarket fee and ρ zero),
-against 1.61c on games. The dev window showed the same pattern (34.8%) before
+median cost band is 0.41c (Kalshi fee 0.34c, capital 0.04c, Polymarket fee and ρ zero),
+against 1.61c on games. The dev window showed the same pattern (34.9%) before
 the pin, and the band was not changed. A cent-sized edge on a near-certain bucket is real in
 the model's terms but hard to harvest: it needs size at Polymarket's quoted price and a fill at
 Kalshi's touch within the minute, and the model has no depth or queue position.
 
 Variants (pipeline output, not independently recomputed; seven pre-registered, all reported):
 FOMC violation share without capital cost 21.39%; with the Kalshi leg as maker
-24.95% (games 1.85%); with no carry-forward of Kalshi quotes 17.60% over
-53,475 minutes; with Polymarket's fee at its lower bound 21.19%; in the last 48
-hours before each meeting 16.41%; games in their last 6 hours 0.14%. With ρ at the
-rule-of-three bound (3/47 = 6.4c for FOMC, 0.6c NBA, 0.9c NFL) the FOMC share is
+24.96% (games 1.86%); with no carry-forward of Kalshi quotes 17.61% over
+53,475 minutes; with Polymarket's fee at its lower bound 21.20%; in the last 48
+hours before each meeting 16.41%; games in their last 6 hours 0.15%. With ρ at the
+rule-of-three bound (3/47 = 6.4c for FOMC, 0.7c NBA, 0.9c NFL) the FOMC share is
 0.00% and games 0.03%: whether C1's violations count as arbitrage turns entirely on
 how the zero-event resolution risk is priced. The rule texts differ on wording in most pairs
 (FOMC: "cancel", "round" in all 38; NBA: "postpone", "cancel" in 364 of 400; NFL: "tie" in
@@ -308,10 +313,14 @@ not groups of traders. Bootstrap p-values stop at 1/2001. Q2 measures 25 release
 fourth claim rests on 5. Q3 prices no depth and no queue position, and its one failed claim
 turns on how a resolution risk with zero observed events is priced. All three held-out runs
 were interrupted and resumed from the same cache; each is recorded in a dated addendum. The
-pipelines have one author; the check on them is one independent reimplementation.
+pipelines have one author; the check on them is one independent reimplementation, by the
+verifier (`verify/`), which reads the same cached responses. Figures are rounded against the claim they
+support: effects toward the weaker claim, interval ends outward, p-values, standard errors,
+shares of misses and costs up.
 
 ## 7. Reproducing
 
 `make check`, then the scripts listed in the README in order. Every result JSON records the
 git commit, whether the tree was dirty, the tags at HEAD and the sha256 of each
-pre-registration file it was scored against.
+pre-registration file it was scored against. `scripts/independent_check.py` reruns the second
+implementation in `verify/` on the same cache and writes its output to `results/verify/`.

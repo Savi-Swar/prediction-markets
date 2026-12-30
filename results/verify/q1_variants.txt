@@ -1,0 +1,9 @@
+variant names equal the file's, in order: True
+SAME maker_fee_never | differing fields: [] | gap 33.7816 | n 103942 24416
+SAME maker_fee_always_after_2025-04-30 | differing fields: [] | gap 33.3006 | n 103942 24416
+DIFF subcent_kept | differing fields: ['taker_1_10c_mean'] | gap 33.6143 | n 104288 24459
+SAME day0_only | differing fields: [] | gap 48.84 | n 48764 24382
+SAME exclude_sports | differing fields: [] | gap 33.9551 | n 27302 4487
+SAME dollar_weighted | differing fields: [] | gap -1.4907 | n 103942 24416
+SAME no_spread_filter | differing fields: [] | gap 34.8637 | n 122194 29681
+sub-cent snapshots in the pull: 178 | categories: 12 | Sports snapshots 45749
