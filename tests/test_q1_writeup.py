@@ -1,4 +1,7 @@
-"""The Q1 numbers in README.md and docs/paper.md are the ones in results/q1/heldout.json."""
+"""The Q1 numbers in README.md and docs/paper.md are the ones in results/q1/heldout.json.
+
+Figures are rounded against the claim they support (prediction_markets.fmt): returns, gaps and
+slopes toward zero, interval ends outward, p-values, standard errors and misses up."""
 
 from __future__ import annotations
 
@@ -8,6 +11,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+
+from prediction_markets import fmt
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = json.loads((ROOT / "results/q1/heldout.json").read_text())
@@ -32,15 +37,28 @@ def minus(s: str) -> str:
 
 
 def pct(x: float, sign: bool = False) -> str:
-    return minus(f"{x * 100:+.2f}%" if sign else f"{x * 100:.2f}%")
+    """A return in percent, toward zero."""
+    s = fmt.weaker(x * 100, 2)
+    return f"+{s}%" if sign and not s.startswith("−") else f"{s}%"
 
 
 def num(x: float) -> str:
-    return minus(f"{x:.2f}")
+    """A gap or slope, toward zero."""
+    return fmt.weaker(x, 2)
 
 
 def ci(x: dict[str, Any], scale: float = 1.0) -> str:
-    return f"{num(x['ci95'][0] * scale)} to {num(x['ci95'][1] * scale)}"
+    """An interval, outward."""
+    return fmt.interval(x["ci95"][0] * scale, x["ci95"][1] * scale, 2)
+
+
+def psi4(x: float) -> str:
+    return fmt.weaker(x, 4)
+
+
+def up4(x: float) -> str:
+    """A p-value or standard error, up."""
+    return fmt.up(x, 4)
 
 
 def variant_row(name: str, v: dict[str, Any]) -> str:
@@ -48,7 +66,7 @@ def variant_row(name: str, v: dict[str, Any]) -> str:
     return (
         f"| {name} | {v['n_markets']:,} | {pct(v['taker_mean']['point'], True)} | "
         f"{pct(v['maker_mean']['point'], True)} | {num(g['point'])} ({ci(g)}) | "
-        f"{pct(v['taker_1_10c_mean']['point'], True)} | {v['mz']['coef']['psi']:.4f} | "
+        f"{pct(v['taker_1_10c_mean']['point'], True)} | {psi4(v['mz']['coef']['psi'])} | "
         f"{num(v['volume_trend']['beta'])} |"
     )
 
@@ -80,10 +98,10 @@ def headline() -> list[str]:
         f"{num(P['gap_pp']['point'])} pp (95% CI {ci(P['gap_pp'])})",
         f"{pct(P['taker_1_10c_mean']['point'])} (95% CI {ci(P['taker_1_10c_mean'], 100)})",
         f"{P['n_events_taker_1_10c']:,} events",
-        f"{P['mz']['coef']['psi']:.4f} (SE {P['mz']['se']['psi']:.4f}",
-        f"{s['holm']['C1']['p_holm']:.4f}",
+        f"{psi4(P['mz']['coef']['psi'])} (SE {up4(P['mz']['se']['psi'])}",
+        up4(s["holm"]["C1"]["p_holm"]),
         f"{num(s['C5']['beta'])} pp per log-unit",
-        f"(95% CI {num(s['C5']['ci95'][0])} to {num(s['C5']['ci95'][1])})",
+        f"(95% CI {fmt.interval(s['C5']['ci95'][0], s['C5']['ci95'][1], 2)})",
         f"{s['C5']['n_months']} months",
         f"(95% CI {ci(P['taker_mean'], 100)})",
         f"({ci(P['maker_mean'], 100)})",
@@ -127,13 +145,13 @@ def test_the_c0_and_trend_sentences_match_their_files() -> None:
         flat = " ".join(text.split())
         assert pct(pw["taker_mean"]["point"]) in flat and pct(pw["maker_mean"]["point"]) in flat
         assert f"{num(pw['gap_pp']['point'])} pp" in flat
-        assert f"{pw['mz']['coef']['psi']:.4f}" in flat
+        assert psi4(pw["mz"]["coef"]["psi"]) in flat
     vt = P["volume_trend"]
     gaps = dict(zip(vt["months"], vt["gap_pp_by_month"], strict=True))
     for text in (README, PAPER):
         flat = " ".join(text.split())
         for month in ("2025-09", "2026-02", "2026-10"):
-            assert f"{gaps[month]:.1f} pp" in flat
+            assert f"{fmt.weaker(gaps[month], 1)} pp" in flat
     assert max(gaps, key=lambda m: gaps[m]) == "2026-02"  # "rose to ... (February 2026)"
     assert math.exp(vt["ln_volume_by_month"][-1] - vt["ln_volume_by_month"][0]) > 6  # "more than six times"
     sports = P["n_markets"] - RES["variants"]["exclude_sports"]["n_markets"]
@@ -159,8 +177,8 @@ def expected_cells() -> dict[str, list[str]]:
     """Per claim: the strings its result cell must carry, then its verdict."""
     s, v = RES["scoring"], RES["variants"]
     assert v  # the variants are pinned by the table test
-    holm = f"{s['holm']['C1']['p_holm']:.4f}"
-    psi = f"{s['C3']['psi']:.4f}"
+    holm = up4(s["holm"]["C1"]["p_holm"])
+    psi = psi4(s["C3"]["psi"])
     return {
         "C1": [num(s["C1"]["gap_pp"]), ci(P["gap_pp"]), holm, s["C1"]["verdict"]],
         "C2": [
@@ -170,11 +188,11 @@ def expected_cells() -> dict[str, list[str]]:
             holm,
             s["C2"]["verdict"],
         ],
-        "C3": [psi, f"SE {P['mz']['se']['psi']:.4f}", holm, s["C3"]["verdict"]],
+        "C3": [psi, f"SE {up4(P['mz']['se']['psi'])}", holm, s["C3"]["verdict"]],
         "C4": [s["C4"]["verdict"]],
         "C5": [
             num(s["C5"]["beta"]),
-            f"{num(s['C5']['ci95'][0])} to {num(s['C5']['ci95'][1])}",
+            fmt.interval(s["C5"]["ci95"][0], s["C5"]["ci95"][1], 2),
             f"{s['C5']['n_months']} months",
             s["C5"]["verdict"],
         ],
@@ -203,7 +221,7 @@ def test_the_readme_c0_row_says_failed_with_the_paper_window_numbers() -> None:
     c0 = PAPER_WINDOW["scoring"]["C0"]
     assert c0["pass"] is False and row[-1].strip("*") == "failed"
     assert pct(c0["taker"]) in row[-2] and pct(c0["maker"]) in row[-2]
-    assert f"{DIAG['c0']['maker_off_pp']:.2f} pp off" in row[-2]
+    assert f"{fmt.up(DIAG['c0']['maker_off_pp'], 2)} pp off" in row[-2]
     assert abs(DIAG["c0"]["maker_off_pp"]) > DIAG["c0"]["tolerance_pp"] > abs(DIAG["c0"]["taker_off_pp"])
 
 
@@ -253,17 +271,17 @@ def test_other_figures_in_the_prose_are_the_result_files() -> None:
     day0 = RES["variants"]["day0_only"]["volume_trend"]["ci95"]
     maker_19 = next(r for r in DIAG["by_price_range"] if r["role"] == "maker" and r["range"] == "1-10c")
     for piece in (
-        f"p {P['gap_pp']['p_one_sided']:.4f}, Holm",
-        f"p {P['psi_p_one_sided']:.4f}, Holm",
+        f"p {up4(P['gap_pp']['p_one_sided'])}, Holm",
+        f"p {up4(P['psi_p_one_sided'])}, Holm",
         f"{P['mz']['n_clusters']:,} clusters",
         f"takers are at {pct(dw['taker_mean']['point'], True)} (95% CI {ci(dw['taker_mean'], 100)})",
         f"makers at {pct(dw['maker_mean']['point'], True)} ({ci(dw['maker_mean'], 100)})",
-        f"({num(day0[0])} to {num(day0[1])})",
-        f"average {minus(f'{maker_19["mean"] * 100:.1f}')}% here",
+        f"({fmt.interval(day0[0], day0[1], 2)})",
+        f"average {fmt.weaker(maker_19['mean'] * 100, 1)}% here",
         f"about {round(DIAG['sample']['markets_analysed_scaled_to_window'], -1):,.0f} markets "
         f"against {DIAG['sample']['bdw']['yes_contracts']:,}",
         f"{DIAG['sample']['markets_analysed']:,} markets in {DIAG['sample']['events_analysed']:,} events",
-        f"{DIAG['c0']['maker_off_pp']:.2f} pp off",
+        f"{fmt.up(DIAG['c0']['maker_off_pp'], 2)} pp off",
         f"gave a gap of {num(DEV['primary']['gap_pp']['point'])} pp",
         f"{n404} of {n_frame:,} markets are removed",
     ):
