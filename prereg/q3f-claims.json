@@ -1,0 +1,73 @@
+{
+  "question": "Q3-F forward run of Q3's game families: cross-venue band, Kalshi vs Polymarket, NBA and NFL game winners",
+  "prose": "prereg/q3f-forward.md",
+  "drafted_utc": "2026-12-30",
+  "window_event_date_utc": ["2026-11-01T00:00:00Z", "2027-02-01T00:00:00Z"],
+  "families": {
+    "nba": {
+      "kalshi_series": "KXNBAGAME",
+      "window_hours_before_game_start": 24,
+      "games": 150
+    },
+    "nfl": {
+      "kalshi_series": "KXNFLGAME",
+      "window_hours_before_game_start": 24,
+      "games": 100
+    }
+  },
+  "kalshi_carry_forward_max_minutes": 60,
+  "seed": 20261230,
+  "bootstrap": {
+    "resamples": 2000,
+    "cluster": "event",
+    "ci": "percentile 95%"
+  },
+  "run_gate": {
+    "not_before_utc": "2027-02-01T00:00:00Z",
+    "cutoff_market_settled_at_least_utc": "2027-02-15T00:00:00Z",
+    "cutoff_trades_created_at_least_utc": "2027-02-01T00:00:00Z"
+  },
+  "pin_tag": "q3f-pin",
+  "cache_dir": "data/cache_q3f",
+  "network_cap_mb": 300,
+  "stop_bound_games_unserved": 12,
+  "min_events": 5,
+  "holm_family": [],
+  "primary_claim": "G1",
+  "bands": {
+    "G1_max_violation_share": 0.05,
+    "G2_max_median_abs_d": 0.02,
+    "G3_max_p95_abs_d": 0.08,
+    "G4_max_mismatched_share": 0.01
+  },
+  "claims": [
+    {
+      "id": "G1",
+      "kind": "band",
+      "band": "games (nba+nfl) violation share <= 0.05 of matched minutes"
+    },
+    {
+      "id": "G2",
+      "kind": "band",
+      "band": "median |d| <= 0.02 in each of nba, nfl"
+    },
+    {
+      "id": "G3",
+      "kind": "band",
+      "band": "p95 |d| <= 0.08, games pooled"
+    },
+    {
+      "id": "G4",
+      "kind": "band",
+      "band": "games mismatched share <= 0.01 of resolved pairs"
+    }
+  ],
+  "variants": [
+    "no_capital_cost",
+    "kalshi_maker_leg",
+    "no_carry_forward",
+    "rho_rule_of_three",
+    "polymarket_fee_lower_bound",
+    "games_last_6h"
+  ]
+}

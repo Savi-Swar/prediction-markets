@@ -115,6 +115,7 @@ class CachedClient:
         offline: bool = False,
         timeout: float = 30.0,
         max_network_bytes: float | None = None,
+        stats: Stats | None = None,
     ) -> None:
         self.base = base
         # Checked before every network fetch, in whichever thread makes it, so a stalled
@@ -123,7 +124,8 @@ class CachedClient:
         self.cache_dir = cache_dir
         self.offline = offline
         self.limiter = RateLimiter(rate)
-        self.stats = Stats()
+        # Clients given the same Stats share one download total, and so one cap.
+        self.stats = stats or Stats()
         self._client = httpx.Client(
             timeout=timeout,
             headers={"User-Agent": USER_AGENT, "Accept-Encoding": "gzip"},

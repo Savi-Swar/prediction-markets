@@ -8,7 +8,9 @@ Savitur Swarup. Draft, December 2026. Code, data pipeline and pre-registrations:
 > after its pin and is labelled post hoc, as its pre-registration requires (section 3). A
 > forward replication of Q1 (`prereg/q1f-forward.md`), pinned before any of its markets'
 > trades, candles or results were downloaded, runs once when Kalshi's archive covers November
-> 2026 to January 2027.
+> 2026 to January 2027. Two more pre-registrations of 2026-12-30 run on that window after it:
+> five claims on what Q1's gap is made of (`prereg/q1x-forward-extensions.md`) and Q3's game
+> bands on later games (`prereg/q3f-forward.md`).
 
 ## Abstract
 
