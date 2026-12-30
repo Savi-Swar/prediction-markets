@@ -231,11 +231,12 @@ means a fixed number we chose.
 - **Why:** each claim says something Q1-F's five do not (when the gap arises, whether price
   mix explains it, whether it is one category, whether it is shrinking, how much is fees), and
   they cost no data.
-- Savi: OK, 2026-12-30 14:21Z ("jus do it yourself all approed", relayed by Control in answer
-  to three questions it listed: which of the proposed tests to freeze; a download of about
-  150 MB capped at 300 MB for Q3-F; a separate file, scorer and pin with no re-pin of Q1-F).
-  The reply does not name the claims, bands or Holm families one by one; they are the
-  proposal's.
+- Savi: a general go-ahead, 2026-12-30 14:21Z, to the list of items Control had said were
+  waiting on the owner. As Control reports from its own record, that list included three
+  questions: which of the proposed tests to freeze; a download of about 150 MB capped at
+  300 MB for Q3-F; a separate file, scorer and pin with no re-pin of Q1-F. The message names
+  none of them, and Control applied it to them. It does not name the claims, bands or Holm
+  families either; they are the proposal's.
 - **Not asked, the pre-registrant's own choices:** the minimum counts, the seed (20261230),
   the refusal rules and the wording of each test.
 
@@ -361,9 +362,9 @@ means a fixed number we chose.
 - **Alternatives:** no second window (Q3 stays one sample); wait for a full season.
 - **Why:** it is the only new claim on data separate from Q1-F's, and Q3's game result was
   far inside its bands, so a second window tests whether that was the sample.
-- Savi: OK, 2026-12-30 14:21Z ("jus do it yourself all approed", relayed by Control; same
-  message as D-Q1-11). That covers freezing Q3-F, its separate pin, and the pull at about
-  150 MB with a hard cap of 300 MB.
+- Savi: the same general go-ahead as D-Q1-11 (2026-12-30 14:21Z, applied by Control to its
+  three questions). As applied, it covers freezing Q3-F, its separate pin, and the pull at
+  about 150 MB with a hard cap of 300 MB.
 - **Not asked, the pre-registrant's own choices, made after that reply:** 150 NBA and 100 NFL
   games where Q3 sampled 200 and 150 (the proposal gave no counts; the estimate is then about
   116 MB), and no FOMC measurement at all (the proposal said FOMC would be reported and marked

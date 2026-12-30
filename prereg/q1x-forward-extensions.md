@@ -245,3 +245,24 @@ pre-registered yet): a probe at 15:31Z (80 KB) and a one-minute test of the reco
 2027-02-01 and for order books of markets on those pages; every listed row was checked against
 that date. No market of the forward window was named, and no trade, candle or settlement was
 asked for.
+
+## Addendum 2 (2026-12-30): two corrections to addendum 1
+
+Both were found by the verifier reading addendum 1. Neither changes a claim, a band, the pin or
+the code.
+
+1. **The owner's reply is not quoted in full.** Addendum 1 gives a few words as "the reply,
+   in full". They are the end of a longer message. As Control reports from its own record, on
+   2026-12-30 at 14:21Z the owner gave a general go-ahead to the list of items Control had said
+   were waiting on the owner, and that list included the three questions named in addendum 1.
+   The message names none of the three: Control applied the go-ahead to them. The
+   pre-registrant saw only Control's relay. The verifier read the message in Control's record
+   and found it longer than the quote; the time, and the list the message answered, are
+   Control's account.
+2. **The cache folder shows less than addendum 1 says.** "The repository's HTTP client writes
+   every response it receives to its cache folder" is wrong. The client raises on an error
+   status before it writes, so an error response leaves no file, and a request made by code
+   that does not use this client leaves none either (the two requests listed under "Requests
+   since the freeze" left none). The folder shows that no pull through this client has
+   succeeded since 2026-12-25 02:44Z. It does not show that no request was sent. The statement
+   of section 8 rests on the pre-registrant's own command record alone.
