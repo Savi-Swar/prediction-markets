@@ -265,6 +265,13 @@ def test_the_shake_down_set_only_fills_the_room_the_window_set_leaves() -> None:
     assert full is not None and [m["set"] for m in full] == ["window"] * 4
 
 
+def test_the_shake_down_set_takes_active_markets_only() -> None:
+    ms = [market(f"KXFAR-{i}-A", FLOOR + 5 * DAY, "active" if i % 2 else "closed") for i in range(6)]
+    sel = pick(Api(ms), JAN5, CFG)
+    assert sel is not None and sorted(m["ticker"] for m in sel) == ["KXFAR-1-A", "KXFAR-3-A", "KXFAR-5-A"]
+    assert {m["status"] for m in sel} == {"active"}
+
+
 def test_a_row_outside_the_asked_range_is_never_selected() -> None:
     now = FEB10
     ins = sampled(3)
@@ -317,6 +324,17 @@ def test_a_cycle_asks_for_the_selected_markets_in_batches_and_keeps_each_book_as
         "yes": [["0.0700", "13.00"]],
         "no": [],
     }
+
+
+def test_each_book_carries_the_set_of_its_market() -> None:
+    sel = selection(3)
+    sel[1]["set"] = "shakedown"
+    books, _ = recorder.poll_books(Api([]), sel, CFG, time.time)
+    assert [(b["ticker"], b["set"]) for b in books] == [
+        ("KXS-0-A", "window"),
+        ("KXS-1-A", "shakedown"),
+        ("KXS-2-A", "window"),
+    ]
 
 
 def test_a_cycle_never_asks_for_a_market_below_the_floor_and_lists_what_failed() -> None:
@@ -623,9 +641,12 @@ def test_keygen_refuses_a_git_work_tree_and_never_overwrites(
     kg = script("recorder_keygen")
     inside = ROOT / "data_static" / "never_written_key.pem"
     monkeypatch.setattr(sys, "argv", ["k", "--private", str(inside), "--public", str(tmp_path / "pub.txt")])
-    with pytest.raises(SystemExit, match="inside a git work tree"):
-        kg.main()
-    assert not inside.exists() and not (tmp_path / "pub.txt").exists()
+    try:
+        with pytest.raises(SystemExit, match="inside a git work tree"):
+            kg.main()
+        assert not inside.exists() and not (tmp_path / "pub.txt").exists()
+    finally:
+        inside.unlink(missing_ok=True)  # a broken check must not leave a key in the work tree
     priv = tmp_path / "keys/priv.pem"
     real = rsa.generate_private_key
     monkeypatch.setattr(
