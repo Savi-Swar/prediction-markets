@@ -15,6 +15,7 @@ import argparse
 import datetime
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -127,6 +128,7 @@ def main() -> int:
             for view in caches.values():
                 text = text.replace(str(view), "<cache>")
             text = text.replace(str(ROOT), "<repo>")
+            text = re.sub(r'"written_utc": "[^"]*"', '"written_utc": "<run time>"', text)
             (a.out / f"{name}.txt").write_text(text)
             rcs[name] = res.returncode
             if res.returncode:

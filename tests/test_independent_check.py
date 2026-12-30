@@ -228,6 +228,7 @@ def test_a_fresh_run_prints_the_same(tmp_path: Path) -> None:
         str(tmp_path),
     ]
     subprocess.run(cmd, check=True, capture_output=True, text=True)
-    for name in STEPS:
-        assert (tmp_path / f"{name}.txt").read_text() == out(name), name
-    assert (tmp_path / "q1_score.json").read_text() == (OUT / "q1_score.json").read_text()
+    differ = [n for n in STEPS if (tmp_path / f"{n}.txt").read_text() != out(n)]
+    if (tmp_path / "q1_score.json").read_text() != (OUT / "q1_score.json").read_text():
+        differ.append("q1_score.json")
+    assert not differ
