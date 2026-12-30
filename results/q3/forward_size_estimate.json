@@ -1,0 +1,162 @@
+{
+ "what": "sizes on disk (gzip JSON) of Q3's cached responses up to its held-out result, by request, family and window",
+ "q3_heldout_generated_utc": "2026-12-24T08:55:15Z",
+ "table": [
+  {
+   "request": "kalshi_1min_candles",
+   "family": "fomc",
+   "window": "dev",
+   "files": 168,
+   "mb_on_disk": 0.581
+  },
+  {
+   "request": "kalshi_1min_candles",
+   "family": "fomc",
+   "window": "heldout",
+   "files": 928,
+   "mb_on_disk": 2.339
+  },
+  {
+   "request": "kalshi_1min_candles",
+   "family": "nba",
+   "window": "dev",
+   "files": 80,
+   "mb_on_disk": 0.765
+  },
+  {
+   "request": "kalshi_1min_candles",
+   "family": "nba",
+   "window": "heldout",
+   "files": 400,
+   "mb_on_disk": 4.992
+  },
+  {
+   "request": "kalshi_1min_candles",
+   "family": "nfl",
+   "window": "dev",
+   "files": 40,
+   "mb_on_disk": 0.207
+  },
+  {
+   "request": "kalshi_1min_candles",
+   "family": "nfl",
+   "window": "heldout",
+   "files": 300,
+   "mb_on_disk": 4.579
+  },
+  {
+   "request": "kalshi_1min_candles",
+   "family": "other",
+   "window": "other",
+   "files": 362,
+   "mb_on_disk": 0.192
+  },
+  {
+   "request": "polymarket_event",
+   "family": "nba",
+   "window": "dev",
+   "files": 40,
+   "mb_on_disk": 0.279
+  },
+  {
+   "request": "polymarket_event",
+   "family": "nba",
+   "window": "heldout",
+   "files": 200,
+   "mb_on_disk": 4.069
+  },
+  {
+   "request": "polymarket_event",
+   "family": "nba",
+   "window": "slug_tried_not_used",
+   "files": 57,
+   "mb_on_disk": 1.114
+  },
+  {
+   "request": "polymarket_event",
+   "family": "nfl",
+   "window": "dev",
+   "files": 20,
+   "mb_on_disk": 0.06
+  },
+  {
+   "request": "polymarket_event",
+   "family": "nfl",
+   "window": "heldout",
+   "files": 150,
+   "mb_on_disk": 5.797
+  },
+  {
+   "request": "polymarket_event",
+   "family": "nfl",
+   "window": "slug_tried_not_used",
+   "files": 52,
+   "mb_on_disk": 0.969
+  },
+  {
+   "request": "polymarket_trades",
+   "family": "fomc",
+   "window": "dev",
+   "files": 80,
+   "mb_on_disk": 7.56
+  },
+  {
+   "request": "polymarket_trades",
+   "family": "fomc",
+   "window": "heldout",
+   "files": 740,
+   "mb_on_disk": 65.602
+  },
+  {
+   "request": "polymarket_trades",
+   "family": "nba",
+   "window": "dev",
+   "files": 136,
+   "mb_on_disk": 11.914
+  },
+  {
+   "request": "polymarket_trades",
+   "family": "nba",
+   "window": "heldout",
+   "files": 1139,
+   "mb_on_disk": 98.402
+  },
+  {
+   "request": "polymarket_trades",
+   "family": "nfl",
+   "window": "dev",
+   "files": 20,
+   "mb_on_disk": 0.671
+  },
+  {
+   "request": "polymarket_trades",
+   "family": "nfl",
+   "window": "heldout",
+   "files": 405,
+   "mb_on_disk": 33.579
+  },
+  {
+   "request": "polymarket_trades",
+   "family": "other",
+   "window": "other",
+   "files": 191,
+   "mb_on_disk": 15.848
+  }
+ ],
+ "q3_heldout_games": {
+  "nba": 200,
+  "nfl": 150
+ },
+ "mb_per_game_on_disk": {
+  "nba": 0.5373,
+  "nfl": 0.293
+ },
+ "q3f_games": {
+  "nba": 150,
+  "nfl": 100
+ },
+ "other_requests_mb_allowed": 6.0,
+ "q3f_estimate_mb": 115.9,
+ "q3f_cap_mb": 300,
+ "cap_over_estimate": 2.59
+}

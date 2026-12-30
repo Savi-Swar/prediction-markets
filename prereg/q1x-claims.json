@@ -1,0 +1,76 @@
+{
+  "question": "Q1-X extension claims on Q1-F's forward window: what the taker-maker gap is made of",
+  "prose": "prereg/q1x-forward-extensions.md",
+  "drafted_utc": "2026-12-30",
+  "window": "Q1-F forward window: Kalshi markets closing 2026-11-01T00:00Z to 2027-02-01T00:00Z",
+  "data": "the position files written by the pinned Q1-F run; nothing is downloaded",
+  "pin_tag": "q1x-pin",
+  "q1f_pin_tag": "q1f-pin",
+  "seed": 20261230,
+  "bootstrap": {
+    "resamples": 2000,
+    "cluster": "event",
+    "ci": "percentile 95%"
+  },
+  "min_events": 30,
+  "holm_family": ["X1", "X2", "X3", "X4"],
+  "alpha_familywise": 0.05,
+  "q1_gap_pp": 33.66986226461065,
+  "q1_gap_ci95": [30.806684869904746, 36.627492108599924],
+  "bands": {
+    "X1_min_pp": 10,
+    "X2_min_pp": 5,
+    "X3_min_pp": 10,
+    "X4_max_pp": 28,
+    "X5_max_share": 0.1
+  },
+  "claims": [
+    {
+      "id": "X1",
+      "kind": "test+band",
+      "statistic": "timing_diff = gap_pp on closing-day snapshots (day 0) - gap_pp on snapshots 1 to 10 days before",
+      "h0": "timing_diff <= 0",
+      "band": "timing_diff >= 10 and ci_low > 0; at least 30 events in each group"
+    },
+    {
+      "id": "X2",
+      "kind": "test+band",
+      "statistic": "gap_standardised = 100 * sum over the ten price ranges of w * (mean R_maker - mean R_taker), w the range's share of all positions",
+      "h0": "gap_standardised <= 0",
+      "band": "gap_standardised >= 5 and ci_low > 0"
+    },
+    {
+      "id": "X3",
+      "kind": "test+band",
+      "statistic": "gap_pp in category Sports and gap_pp in every other category",
+      "h0": "gap_sports <= 0 or gap_other <= 0 (p = the larger of the two one-sided p-values)",
+      "band": "both gaps >= 10 and both ci_low > 0; at least 30 events in each group"
+    },
+    {
+      "id": "X4",
+      "kind": "test+band",
+      "statistic": "gap_pp against Q1's held-out gap: z = (gap_pp - q1_gap_pp) / sqrt(se^2 + se_q1^2)",
+      "h0": "gap_pp >= q1_gap_pp (p = Phi(z))",
+      "band": "gap_pp <= 28"
+    },
+    {
+      "id": "X5",
+      "kind": "band",
+      "statistic": "fee_share = (gap_pp - gap_pp with every fee set to 0) / gap_pp",
+      "band": "fee_share <= 0.10; undetermined unless gap_pp > 0"
+    }
+  ],
+  "descriptive": [
+    "gap_day0",
+    "gap_day1plus",
+    "gap_day1_3",
+    "gap_day4_10",
+    "gap_sports",
+    "gap_other",
+    "gap_no_fees",
+    "gap_11_89c",
+    "taker_no_minus_yes_standardised",
+    "gap_small_trades",
+    "gap_large_trades"
+  ]
+}

@@ -31,3 +31,7 @@ prereg/q1f-forward.md	12584	7be8a1f05234509e4e1fc89417b9bf22e7d4271f0514a8dc1c3b
 prereg/q1f-forward.md	15547	d37ec0f0feba0facd51f132efa2b8663406f5125c23e1d90ba6603ee583cc737	pushed with addendum 1 (listing cap), before the pin
 prereg/q1f-forward.md	16128	54d17a950972a3ff2e81e768fb9c8ca74507a2d17a17815fb6b1df38cd944fb3	pushed with addendum 2 (owner approval of the cap), before the pin
 prereg/q1f-forward.md	16617	7efe69c64aa0232dfd506226373ddadaa732a3d10f6c66a714728e7f33710d74	pushed with addendum 3 (the pin), after the tag
+prereg/q1x-claims.json	2473	7244b035ce6ea4d11a45f775322b213909efc36f162e198478b364359befb2e1	first pushed with the Q1-X extension pre-registration
+prereg/q1x-forward-extensions.md	12564	344e39edf03c98d173e1726a3a1489514e21bbb08a30cfd4747ee53723b365bd	first pushed with the Q1-X extension pre-registration
+prereg/q3f-claims.json	1860	6004c6638c043e6f9fc580ce2b9053fd7fc6e0659bfc4d9dfe99ed2d297d4432	first pushed with the Q3-F forward pre-registration
+prereg/q3f-forward.md	12118	befcff12a09315761004ada515d980906d066a2bbb40cf78fa95730d1e9d0a13	first pushed with the Q3-F forward pre-registration

@@ -3,6 +3,10 @@
 prereg/q3-cross-venue-band.md (and addenda). Reads results/q3/frame_<window>.json and writes
 results/q3/<window>.json with per-family statistics, the seven variants, mismatch counts,
 rule-text tags, claim scoring, the git commit and prereg hashes.
+
+`--window forward` is Q3-F (prereg/q3f-forward.md): the game families only, from a commit
+tagged `q3f-pin` once the gate is open, with its own cache, one download cap over every
+client and restart, a drop rule for games a source answers 404 on, and its own scorer.
 """
 
 from __future__ import annotations
@@ -20,8 +24,8 @@ from typing import Any
 import httpx
 import numpy as np
 
-from prediction_markets import q1, q3
-from prediction_markets.http import CachedClient
+from prediction_markets import q1, q3, q3f
+from prediction_markets.http import CachedClient, Stats
 from prediction_markets.kalshi import BASE, Kalshi, parse_ts
 from prediction_markets.polymarket import DATA, GAMMA, Polymarket, parse_pm_ts
 
@@ -50,13 +54,19 @@ def tbill() -> tuple[np.ndarray, np.ndarray, str]:
 
 
 class Pull:
-    def __init__(self, rate: float) -> None:
-        self.k = Kalshi(CachedClient(BASE, rate=rate))
-        self.pm = Polymarket(CachedClient(GAMMA, rate=3.0), CachedClient(DATA, rate=8.0))
+    def __init__(self, rate: float, forward: tuple[Stats, dict[str, Any]] | None = None) -> None:
+        self.shared = forward[0] if forward else None  # Q3-F: one total for every client
+        if forward:
+            self.k, self.pm = q3f.clients(forward[0], forward[1], rate)
+        else:
+            self.k = Kalshi(CachedClient(BASE, rate=rate))
+            self.pm = Polymarket(CachedClient(GAMMA, rate=3.0), CachedClient(DATA, rate=8.0))
         self.cut = self.k.cutoff()["market_settled_ts"]
         self._markets: dict[str, dict[str, Any]] = {}
 
     def net(self) -> float:
+        if self.shared is not None:
+            return float(self.shared.network_bytes)
         return float(
             self.k.c.stats.network_bytes
             + self.pm.gamma.stats.network_bytes
@@ -75,6 +85,8 @@ class Pull:
 
     def candles(self, m: dict[str, Any], series: str, lo: float, hi: float) -> list[dict[str, Any]]:
         hist = parse_ts(m["close_time"]) < self.cut
+        if self.shared is not None and not hist:
+            raise SystemExit(f"Q3-F run refused: {m['ticker']} is not in Kalshi's archive (prereg Q3-F)")
         path = (
             f"historical/markets/{m['ticker']}/candlesticks"
             if hist
@@ -340,32 +352,81 @@ def score(primary: dict[str, Any], mismatch: dict[str, dict[str, int]]) -> dict[
     }
 
 
+def drop_unserved(
+    pairs: list[dict[str, Any]],
+    res: dict[int, dict[str, Any]],
+    res_nocarry: dict[int, dict[str, Any]],
+    unserved: dict[str, str],
+) -> tuple[list[dict[str, Any]], dict[int, dict[str, Any]], dict[int, dict[str, Any]]]:
+    """Leave out every pair of a game a source answered 404 on (prereg Q3-F section 7)."""
+    keep = [i for i, p in enumerate(pairs) if p["event"] not in unserved]
+    return (
+        [pairs[i] for i in keep],
+        {n: res[i] for n, i in enumerate(keep)},
+        {n: res_nocarry[i] for n, i in enumerate(keep)},
+    )
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--window", choices=["dev", "heldout"], required=True)
+    ap.add_argument("--window", choices=["dev", "heldout", q3f.WINDOW], required=True)
     ap.add_argument("--rate", type=float, default=2.0)
     ap.add_argument("--resamples", type=int, default=0)
     args = ap.parse_args()
-    if args.window == "heldout" and "q3-heldout-pin" not in git("tag", "--points-at", "HEAD").split():
+    forward = args.window == q3f.WINDOW
+    tags_at_head = git("tag", "--points-at", "HEAD").split()
+    if args.window == "heldout" and "q3-heldout-pin" not in tags_at_head:
         raise SystemExit("held-out run refused: HEAD is not tagged q3-heldout-pin (prereg §2)")
-    claims = json.loads(CLAIMS_PATH.read_text())
+    ledger = None
+    if forward:
+        claims = q3f.load_claims()
+        q3f.require_tag(tags_at_head, claims)
+        q3f.require_date(time.time(), claims)  # before the clients exist: they ask for the cutoff
+        ledger = q3f.open_ledger()
+    else:
+        claims = json.loads(CLAIMS_PATH.read_text())
+    try:
+        run(args, claims, ledger)
+    finally:
+        if ledger is not None:
+            ledger.close()
+
+
+def run(args: argparse.Namespace, claims: dict[str, Any], ledger: q3f.LedgerStats | None) -> None:
+    forward = ledger is not None
     seed = claims["seed"]
     resamples = args.resamples or claims["bootstrap"]["resamples"]
     t0 = time.time()
-    pull = Pull(args.rate)
+    pull = Pull(args.rate) if ledger is None else Pull(args.rate, (ledger, claims))
+    if ledger is not None:
+        q3f.require_run(pull.k, git("tag", "--points-at", "HEAD").split(), time.time(), claims)
+        ledger.start()
     frame = json.loads(Path(f"results/q3/frame_{args.window}.json").read_text())
     pairs = collect_pairs(frame)
     res: dict[int, dict[str, Any]] = {}
     res_nocarry: dict[int, dict[str, Any]] = {}
+    unserved: dict[str, str] = {}
     for i, p in enumerate(pairs):
-        res[i] = measure_pair(pull, p)
-        res_nocarry[i] = measure_pair(pull, p, same_minute_only=True)  # cached: no extra traffic
+        if p["event"] in unserved:
+            continue
+        try:
+            res[i] = measure_pair(pull, p)
+            res_nocarry[i] = measure_pair(pull, p, same_minute_only=True)  # cached: no extra traffic
+        except httpx.HTTPStatusError as e:
+            why = q3f.not_served(e) if forward else None
+            if why is None:
+                raise
+            unserved[p["event"]] = why  # the game is dropped whole and counted
         if i % 20 == 0:
             print(
                 f"{i}/{len(pairs)} pairs, {pull.net() / 1e6:.1f} MB net, {time.time() - t0:.0f}s", flush=True
             )
         if pull.net() > NET_CAP:
             raise SystemExit("network download passed 900 MB: stop and ask before going further")
+    n_frame_pairs = len(pairs)
+    if forward:  # before any statistic is computed (prereg Q3-F, stop bound)
+        q3f.check_stop_bound(unserved, claims)
+        pairs, res, res_nocarry = drop_unserved(pairs, res, res_nocarry, unserved)
 
     # resolution mismatch: this window's pairs, plus the dev pairs when scoring the held-out
     outcome_pairs = [(p, res[i]) for i, p in enumerate(pairs)]
@@ -410,26 +471,33 @@ def main() -> None:
     }
     feebook = q1.FeeBook(k.fee_changes(), current)
     sched = q3.load_fee_schedule()
-    d, r_, dtb3_sha = tbill()
+    if ledger is not None:
+        text = q3f.tbill_text(ledger, claims)
+        d, r_ = q3.tbill_rates(text)
+        dtb3_sha = hashlib.sha256(text.encode()).hexdigest()
+    else:
+        d, r_, dtb3_sha = tbill()
     tb = (d, r_)
     fams = {"fomc": ("fomc",), "nba": ("nba",), "nfl": ("nfl",), "games": ("nba", "nfl")}
 
-    def run(res_: dict[int, dict[str, Any]], rho_: dict[str, float], **kw: Any) -> dict[str, Any]:
+    def stats_for(res_: dict[int, dict[str, Any]], rho_: dict[str, float], **kw: Any) -> dict[str, Any]:
         return {
             name: family_stats(pairs, res_, rho_, feebook, sched, tb, f, resamples, seed, **kw)
             for name, f in fams.items()
         }
 
-    primary = run(res, rho)
+    primary = stats_for(res, rho)
     variants = {
-        "no_capital_cost": run(res, rho, capital=False),
-        "kalshi_maker_leg": run(res, rho, kalshi_role="maker"),
-        "no_carry_forward": run(res_nocarry, rho),
-        "rho_rule_of_three": run(res, rho3),
-        "polymarket_fee_lower_bound": run(res, rho, pm_lower=True),
-        "fomc_last_48h": {"fomc": run(res, rho, last_hours=48)["fomc"]},
-        "games_last_6h": {k2: v for k2, v in run(res, rho, last_hours=6).items() if k2 != "fomc"},
+        "no_capital_cost": stats_for(res, rho, capital=False),
+        "kalshi_maker_leg": stats_for(res, rho, kalshi_role="maker"),
+        "no_carry_forward": stats_for(res_nocarry, rho),
+        "rho_rule_of_three": stats_for(res, rho3),
+        "polymarket_fee_lower_bound": stats_for(res, rho, pm_lower=True),
+        "fomc_last_48h": {"fomc": stats_for(res, rho, last_hours=48)["fomc"]},
+        "games_last_6h": {k2: v for k2, v in stats_for(res, rho, last_hours=6).items() if k2 != "fomc"},
     }
+    if forward:  # no FOMC family in Q3-F
+        del variants["fomc_last_48h"]
     assert list(variants) == claims["variants"]
 
     rule_tags: dict[str, dict[str, Any]] = {}
@@ -452,12 +520,16 @@ def main() -> None:
     scoring: dict[str, Any] = {"note": "dev window: exploratory, claims not scored"}
     if args.window == "heldout":
         scoring = score(primary, mismatch_window)
+    if forward:
+        scoring = q3f.score_forward(primary, mismatch_window, q3f.matched_events(pairs, res), claims)
     out = {
         "window": args.window,
         "git_commit": git("rev-parse", "HEAD"),
         "git_dirty": bool(git("status", "--porcelain", "--untracked-files=no", "--", ".", ":!results")),
         "git_tags_at_head": git("tag", "--points-at", "HEAD").split(),
-        "prereg_sha256": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in PREREG},
+        "prereg_sha256": {
+            str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in (q3f.PREREG if forward else PREREG)
+        },
         "dtb3_sha256": dtb3_sha,
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "elapsed_s": round(time.time() - t0, 1),
@@ -477,6 +549,10 @@ def main() -> None:
         "rule_tags": rule_tags,
         "scoring": scoring,
     }
+    if forward:
+        out["unserved_games"] = unserved
+        out["n_frame_pairs"] = n_frame_pairs
+        out["network_cap_mb"] = claims["network_cap_mb"]
     path = Path(f"results/q3/{args.window}.json")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, indent=1) + "\n")

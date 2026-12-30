@@ -206,6 +206,43 @@ completes under its one-shot rule, its result carries no post hoc label.
 [`prereg/q1f-forward.md`](prereg/q1f-forward.md),
 [`prereg/q1f-claims.json`](prereg/q1f-claims.json).
 
+### Q1-X: five more claims on the same forward window (pre-registered 2026-12-30; not yet run)
+
+Five claims about what the taker–maker gap is made of, scored on the position files the
+pinned Q1-F run writes. Nothing more is downloaded, and Q1-F's claims, Holm family and pin are
+untouched.
+
+| Claim | Asks | Scored as |
+| --- | --- | --- |
+| X1 | Is the gap larger on the closing day than on the ten days before it? | test + band (difference ≥ 10 pp) |
+| X2 | Does a gap remain when both roles are held to the same mix of prices? | test + band (≥ 5 pp) |
+| X3 | Does the gap hold in sports and in all other markets separately? | test + band (both ≥ 10 pp) |
+| X4 | Is the gap smaller than Q1's? | test + band (≤ 28 pp) |
+| X5 | Do fees explain at most 10% of the gap? | band |
+
+X1–X4 are one Holm family at 5%, separate from Q1-F's; Holm over all seven tests is reported
+beside them and decides nothing. All five are reported whatever they show. The claims were
+chosen after exploratory splits of Q1's already-scored data, which the pre-registration lists
+with the script and its output. They are not independent of Q1-F: if its pull does not
+complete under its pin, none is scored. The scorer has its own tag, `q1x-pin`, set after the
+verifier reads it and recorded in an addendum.
+[`prereg/q1x-forward-extensions.md`](prereg/q1x-forward-extensions.md),
+[`prereg/q1x-claims.json`](prereg/q1x-claims.json).
+
+### Q3-F: Q3's band on later games (pre-registered 2026-12-30; not yet run)
+
+Q3's pipeline on 150 NBA and 100 NFL game winners played from 2026-11-01 to 2027-01-31, with
+Q3's four game bands unchanged (G1: at most 5% of matched minutes in violation; G2: median
+gap at most 2c in each league; G3: 95th percentile at most 8c; G4: at most 1% of pairs
+resolved differently). Those bands are loose against Q3's result, so the values are reported
+with their intervals. Q3's FOMC claim, which failed, is not retested: at most two meetings fall
+in the window. The run has its own cache, seed and tag (`q3f-pin`, set after the verifier
+reads the scorer), waits for the same archive gate as Q1-F, drops a game a source answers 404
+for (stopping if more than 12 are dropped), and downloads at most 300 MB in all, kept in one
+total across both commands and every restart.
+[`prereg/q3f-forward.md`](prereg/q3f-forward.md),
+[`prereg/q3f-claims.json`](prereg/q3f-claims.json).
+
 ## How to run
 
 ```bash
