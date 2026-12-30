@@ -266,3 +266,51 @@ the code.
    since the freeze" left none). The folder shows that no pull through this client has
    succeeded since 2026-12-25 02:44Z. It does not show that no request was sent. The statement
    of section 8 rests on the pre-registrant's own command record alone.
+
+## Addendum 3 (2026-12-30): order books were requested for markets that may end up in the window
+
+Q1-X is scored on Q1-F's window, and Q1-F's section 2 says: "Nothing is requested for the
+window before the run." This addendum records requests that may turn out to have broken that
+sentence. Q1-F carries the same addendum.
+
+**What was requested.** On 2026-12-30, while a recorder of order books was being built for a
+later study, Kalshi was asked for the order books of markets it listed that day as closing on
+or after 2027-02-01. None of them was in the window when it was asked for. But a Kalshi market
+can close before its listed close time, and the window is defined by the close time the
+archive shows on the run day. A listing read the same day (24,000 markets closing from
+2027-02-01 on) had `can_close_early` true on every row. Any of the markets below that closes
+before 2027-02-01 will be in the window, with its order book already requested. The verifier
+found this while reading the recorder.
+
+| time (UTC) | what | order books returned |
+| --- | --- | --- |
+| 15:31 | a probe of the order-book endpoints | 75 |
+| 15:43 | a one-minute test of the recorder on the pre-registrant's machine | 200 |
+| 16:32 | the same test on a hosted runner (pull request 9) | 200 |
+| 17:07 | the same test on a hosted runner (pull request 9) | 200 |
+| 17:14 | a probe of the batch response's structure | 40 |
+
+That is 715 order books, for a few hundred markets at most: each recorder test takes the 200
+lowest-hash active markets of the same listing. Their tickers were not kept, so how many of
+them close before 2027-02-01 cannot be counted later. The same requests read listing pages
+restricted to closes on or after 2027-02-01, and a sixth request at 17:57 read 24 such pages
+and no book. Listing rows carry current quotes; the code read tickers, events, close times,
+status, `can_close_early` and the combo marker, and printed counts. No trade, candle or
+settlement was requested.
+
+**What was kept and read.** No price and no size from any book was printed, stored unencrypted
+or looked at. The probes printed status codes, byte counts and the number of price levels.
+Each recorder test wrote one file encrypted to the recorder's public key. The two hosted
+runners' files were never uploaded and went with the runners. The local file (9,733 bytes,
+sha256 9712fbef873ddcf0a29f88162c6bfa007751068f74b1b83bd712f0fb3fedcb6c) was deleted on
+2026-12-30 without having been decrypted. This rests on the pre-registrant's own record; there
+is no independent log.
+
+**What it changes.** Nothing in the claims, the bands, the pin or the code.
+Q1-X is scored on Q1-F's position files, which are built from trades and settlements; no
+order book enters any statistic.
+It is a departure from the sentence quoted above, and the result is to be reported with it.
+
+**What stops it from happening again.** The recorder was changed the same day (pull request 9)
+to make no request of any kind before 2027-02-01T00:00Z, after which no market can close
+before that date, and its test on pull requests was removed.
