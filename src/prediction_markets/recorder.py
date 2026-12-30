@@ -391,7 +391,6 @@ def run(
             )
     except FloorViolation:
         s.stopped = "floor_violation"
-        records = [r for r in records if r["k"] != "book"]
     except NetCapReached:
         s.stopped = "net_cap"
     flush()
