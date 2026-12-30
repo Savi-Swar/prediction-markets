@@ -185,3 +185,75 @@ which does not exist before this commit. Earlier work touched the window as foll
 
 The project's owner approved this pull on 2026-12-30 at about 150 MB with a hard cap of
 300 MB. The estimate above is lower because the sample was then cut from 350 games to 250.
+
+## Addendum 1 (2026-12-30): the pin, five corrections to the text, and the sources of two statements
+
+**The pin.** The verifier read the scorer and the run gate (`src/prediction_markets/q3f.py`,
+`scripts/q3_frame.py`, `scripts/q3_run.py`), the cap and this text at commit
+e20396c854bff91978bee1ccedc791f2b7e6bfde and cleared it. That commit was squash-merged to main
+as 59fbf0f21e8776c2572b6e20feb93fc093655a9c, which has the same tree
+(8f3386dc97df88d490e0f0846311f21dbb4383e1) and carries the annotated tag `q3f-pin`, pushed on
+2026-12-30. The run uses a clean checkout of that tag, unchanged; this addendum and anything
+committed after the tag are not part of the pinned pipeline.
+
+**Corrections.** None changes a claim, a band or the code. Each says where the text above is
+looser than the pinned code, which is what runs.
+
+1. **A market the archive does not list (section 2).** The text says such a market stops the
+   run. The code stops only when a market's close time is at or after the archive cutoff, which
+   the run gate already rules out for the window. If the archive lists nothing for an event,
+   the second command reads that event's markets from the live listing and then asks the
+   archive for the candles. A 404 on that request drops the game under section 7. An empty
+   answer leaves the game in, with its result taken from the live listing. This path was read
+   in the code, not exercised.
+2. **The cache folder and the cap (section 2).** A start that is refused at the cutoff check
+   leaves the cutoff response (a few hundred bytes) in `data/cache_q3f/` and writes no ledger,
+   so the folder is not strictly empty at the next start and those bytes are not carried
+   forward. The cutoff is never read from the cache, so the gate is unaffected. The cap counts
+   the bytes of responses that were received and accepted: it does not count error responses,
+   retried attempts, or a response in flight when a process is killed.
+3. **"2.6 times the estimate" (section 2)** is 2.59 (300 / 115.9).
+4. **`--resamples`.** Both commands accept the option under the pin, and this run's result
+   file does not record the count. The pinned run is the two commands of section 2 exactly as
+   written, which use the 2,000 resamples of section 5. The run's log is to carry both command
+   lines as typed; a result from any other count is reported as post hoc, beside the pinned
+   one. Bands are scored on point values, which do not depend on the count.
+5. **The fee table's note.** `data_static/polymarket_fee_schedule.csv` describes the
+   2026-11-20 sports row as "outside the study windows". It is inside this window. The rate in
+   that row (0.05) is the one section 4 uses, and no code reads the note.
+
+**What the owner approved, and what is the pre-registrant's own choice.** The last paragraph
+of section 9 has one source, recorded in `DECISIONS.md` as D-Q3-6. On 2026-12-30 at 14:21Z
+Control passed on the owner's reply to three questions it had listed (which of the proposed
+tests to freeze; a download of about 150 MB capped at 300 MB; a separate file, scorer and pin
+with no change to `q1f-pin`). The reply, in full: "jus do it yourself all approed". That
+covers freezing Q3-F, its separate pin, and the pull at about 150 MB with a 300 MB cap. Two
+things in this text were decided afterwards by the pre-registrant and were not put to the
+owner:
+
+- **150 NBA and 100 NFL games**, where Q3 sampled 200 and 150. The proposal the owner answered
+  gave no game counts. The cut keeps the estimate (about 116 MB) well under the approved cap.
+- **No FOMC measurement.** The proposal said the FOMC family would be reported and marked
+  undetermined. This text leaves it out of the pull altogether (section 1).
+
+**What backs "no request of any kind ... between Q1-F's pin and this freeze" (section 8,
+item 4).** Two things, and neither is an independent log.
+
+1. The pre-registrant's own command record from 2026-12-29 17:37Z (the `q1f-pin` tag) to
+   2026-12-30 15:25Z (the push of this text). In it no pull script was run and no direct
+   request went to either venue; the analysis commands of that interval, the size estimate of
+   section 2 among them, read files already on disk.
+2. The repository's HTTP client writes every response it receives to its cache folder. The
+   newest file in `data/cache/` is dated 2026-12-25 02:44Z, and neither `data/cache_q1f/` nor
+   `data/cache_q3f/` exists.
+
+There is no network-level fetch log. The statement covers this pipeline and its author only,
+and the verifier had nothing to read for it.
+
+**Requests since the freeze.** Between the push of this text and the tag, Kalshi was asked
+twice for a separate question (recording order books for a market-making study that is not
+pre-registered yet): a probe at 15:31Z (80 KB) and a one-minute test of the recorder at 15:43Z
+(501 KB). Both asked only for listing pages restricted to markets closing on or after
+2027-02-01 and for order books of markets on those pages; every listed row was checked against
+that date. No game of this window was named, Polymarket was not asked for anything, and no
+trade, candle or settlement was asked for.

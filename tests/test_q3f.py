@@ -203,6 +203,13 @@ def test_nothing_is_written_before_the_gate_however_much_is_counted(tmp_path: Pa
     assert json.loads(path.read_text())["network_bytes"] == 3 * q3f.SAVE_EVERY
 
 
+def test_the_ledger_is_written_once_per_megabyte_as_the_text_says() -> None:
+    assert q3f.SAVE_EVERY == 1_000_000
+    prose = " ".join((ROOT / "prereg/q3f-forward.md").read_text().split())
+    assert "written at least once per megabyte" in prose
+    assert "charged one more megabyte at the next start" in prose
+
+
 def test_a_killed_process_is_charged_the_most_it_could_have_hidden(tmp_path: Path) -> None:
     path = tmp_path / "ledger.json"
     s = q3f.open_ledger(path)
@@ -423,7 +430,18 @@ def run(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> ModuleType:
 
     monkeypatch.setattr(mod, "Pull", FakePull)
     monkeypatch.setattr(mod, "measure_pair", measure)
-    monkeypatch.setattr(q3f, "tbill_text", lambda stats, claims: "observation_date,DTB3\n2026-10-30,4.00\n")
+    tbill_calls: list[Any] = []
+
+    def tbill_text(stats: Any, claims: dict[str, Any]) -> str:
+        tbill_calls.append(stats)
+        return "observation_date,DTB3\n2026-10-30,4.00\n"
+
+    def uncounted_tbill() -> Any:
+        raise AssertionError("the forward run fetched the T-bill file outside its download cap")
+
+    monkeypatch.setattr(q3f, "tbill_text", tbill_text)
+    monkeypatch.setattr(mod, "tbill", uncounted_tbill)  # Q3's own fetch: uncounted, and a real request
+    mod.tbill_calls = tbill_calls  # type: ignore[attr-defined]
     mod.state = state  # type: ignore[attr-defined]
     return mod
 
@@ -467,6 +485,7 @@ def test_a_forward_run_scores_the_games_and_drops_an_unserved_one(run: ModuleTyp
     out = json.loads((tmp_path / "results/q3/forward.json").read_text())
     assert out["window"] == "forward" and out["git_tags_at_head"] == ["q3f-pin"]
     assert list(out["unserved_games"]) == ["KXNBAGAME-26NOV09BAD404X"]
+    assert len(run.tbill_calls) == 1 and isinstance(run.tbill_calls[0], q3f.LedgerStats)  # counted
     assert out["n_frame_pairs"] == 26 and out["n_pairs"] == {"fomc": 0, "nba": 12, "nfl": 12}
     assert list(out["variants"]) == CLAIMS["variants"]
     assert set(out["prereg_sha256"]) == {str(p) for p in q3f.PREREG}

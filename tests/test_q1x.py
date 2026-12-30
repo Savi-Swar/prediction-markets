@@ -258,6 +258,21 @@ def test_summarize_reports_every_statistic_with_its_bootstrap() -> None:
     assert again["gap"] == s["gap"]  # seeded
 
 
+def test_intervals_are_the_2_5th_and_97_5th_percentiles(monkeypatch: pytest.MonkeyPatch) -> None:
+    asked: list[list[float]] = []
+    real = np.percentile
+
+    def spy(x: Any, q: Any, *args: Any, **kw: Any) -> Any:
+        asked.append(list(q))
+        return real(x, q, *args, **kw)
+
+    monkeypatch.setattr(q1x.np, "percentile", spy)
+    s = q1x.summarize(sample(), resamples=400, seed=CLAIMS["seed"])
+    assert asked and all(q == [2.5, 97.5] for q in asked)  # section 4: 95% percentile intervals
+    lo, hi = s["gap"]["ci95"]
+    assert 3.0 < (hi - lo) / s["gap"]["se"] < 4.8  # about 3.9 standard errors wide
+
+
 def test_a_resample_that_cannot_be_computed_counts_against_the_claim() -> None:
     # One event holds the only earlier-day snapshot: a resample without it has no timing_diff.
     spec = []
@@ -538,6 +553,28 @@ def test_a_run_writes_every_claim_and_what_it_read(analyze: ModuleType, tmp_path
         (tmp_path / "data/q1/forward/positions-0000.parquet").read_bytes()
     )
     assert analyze.load(tmp_path / "data")[2] != first  # the hash covers every file's bytes
+
+
+def test_the_pinned_command_uses_the_frozen_seed_and_resample_count(
+    analyze: ModuleType, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    write_data(tmp_path)
+    (tmp_path / "results/q1").mkdir(parents=True)
+    (tmp_path / "results/q1/forward.json").write_text(json.dumps(q1f_result()))
+    monkeypatch.setattr(sys, "argv", ["q1x_analyze.py"])  # the command of section 2, no options
+    asked: dict[str, int] = {}
+    real = q1x.summarize
+
+    def spy(df: Any, *, resamples: int, seed: int) -> dict[str, Any]:
+        asked.update(resamples=resamples, seed=seed)
+        return real(df, resamples=20, seed=seed)  # the count is checked; 20 keeps the test quick
+
+    monkeypatch.setattr(q1x, "summarize", spy)
+    analyze.main()
+    assert asked == {"resamples": 2000, "seed": 20261230}
+    assert (asked["resamples"], asked["seed"]) == (CLAIMS["bootstrap"]["resamples"], CLAIMS["seed"])
+    out = json.loads((tmp_path / "results/q1/forward_extensions.json").read_text())
+    assert out["resamples"] == 2000
 
 
 # ---------------------------------------------------------------- the prose and what it quotes

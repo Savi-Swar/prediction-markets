@@ -198,3 +198,50 @@ Makers buying at 1–10c earned −63.1% in the held-out window and −4.3% in d
 
 The project's owner approved these five claims, this design (a separate file, scorer and pin;
 no change to `q1f-pin`) and the two Holm families on 2026-12-30.
+
+## Addendum 1 (2026-12-30): the pin, the source of the approval, and what backs section 8
+
+**The pin.** The verifier read the scorer (`src/prediction_markets/q1x.py`,
+`scripts/q1x_analyze.py`) and this text at commit e20396c854bff91978bee1ccedc791f2b7e6bfde and
+cleared it. That commit was squash-merged to main as
+59fbf0f21e8776c2572b6e20feb93fc093655a9c, which has the same tree
+(8f3386dc97df88d490e0f0846311f21dbb4383e1) and carries the annotated tag `q1x-pin`, pushed on
+2026-12-30. The run uses a clean checkout of that tag, unchanged; this addendum and anything
+committed after the tag are not part of the pinned pipeline.
+
+**The command.** `scripts/q1x_analyze.py` accepts `--resamples`. The pinned run is the command
+of section 2 without that option, which uses the 2,000 resamples of section 4; the result file
+records the count. A result from any other count is reported as post hoc, beside the pinned
+one.
+
+**The approval (the last paragraph of section 9).** Its source is one relayed message, and it
+is recorded in `DECISIONS.md` as D-Q1-11. On 2026-12-30 at 14:21Z Control passed on the owner's
+reply to three questions it had listed (which of the proposed tests to freeze; a download of
+about 150 MB capped at 300 MB for Q3-F; a separate file, scorer and pin with no change to
+`q1f-pin`). The reply, in full: "jus do it yourself all approed". The five claims, their bands
+and the two Holm families are those of the proposal the questions referred to; the owner's
+reply does not name them one by one. Everything the proposal did not state (the minimum counts
+of section 5, the seed, the refusal rules of section 7, the wording of each test) is the
+pre-registrant's own choice, not something the owner was asked about.
+
+**What backs "no request of any kind ... between Q1-F's pin and this freeze" (section 8).**
+Two things, and neither is an independent log.
+
+1. The pre-registrant's own command record from 2026-12-29 17:37Z (the `q1f-pin` tag) to
+   2026-12-30 15:25Z (the push of this text). In it no pull script was run and no direct
+   request went to either venue; the analysis commands of that interval read files already on
+   disk.
+2. The repository's HTTP client writes every response it receives to its cache folder. The
+   newest file in `data/cache/` is dated 2026-12-25 02:44Z, and neither `data/cache_q1f/` nor
+   `data/cache_q3f/` exists.
+
+There is no network-level fetch log. The statement covers this pipeline and its author only,
+and the verifier had nothing to read for it.
+
+**Requests since the freeze.** Between the push of this text and the tag, Kalshi was asked
+twice for a separate question (recording order books for a market-making study that is not
+pre-registered yet): a probe at 15:31Z (80 KB) and a one-minute test of the recorder at 15:43Z
+(501 KB). Both asked only for listing pages restricted to markets closing on or after
+2027-02-01 and for order books of markets on those pages; every listed row was checked against
+that date. No market of the forward window was named, and no trade, candle or settlement was
+asked for.
