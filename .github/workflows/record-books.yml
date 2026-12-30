@@ -1,0 +1,41 @@
+name: record-books
+
+# Records public Kalshi order books for the maker-strategy study. Each hour's file is
+# encrypted on the runner and attached to a draft release, outside git. See
+# src/prediction_markets/recorder.py for the rules (no market closing before 2027-02-01).
+
+on:
+  schedule:
+    - cron: "7 */4 * * *"
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "How long to record"
+        default: "20"
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 280
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv python install 3.12
+      - run: uv sync --frozen --no-dev
+      - name: Record
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MINUTES: ${{ github.event_name == 'schedule' && '250' || inputs.minutes }}
+        run: uv run --no-dev python -u scripts/record_books.py --minutes "$MINUTES" --upload --run-tag "${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+      - name: Keep the encrypted files if an upload failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recorder-${{ github.run_id }}-${{ github.run_attempt }}
+          path: data/recorder/
+          retention-days: 30
