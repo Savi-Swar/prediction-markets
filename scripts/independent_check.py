@@ -150,6 +150,11 @@ def main() -> int:
         }
     )
     manifest.setdefault("returncodes", {}).update(rcs)
+    manifest["outputs"] = {
+        f.name: sha256(f)
+        for f in sorted(a.out.iterdir())
+        if f.suffix in (".txt", ".json") and f.name != "manifest.json"
+    }
     manifest.setdefault("cache_views", {}).update(views)
     manifest_path.write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
     bad = {k: v for k, v in rcs.items() if v}

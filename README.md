@@ -80,8 +80,8 @@ completed in attempts, as each section says. A second implementation, written by
 from the frozen text and importing nothing from this package, reproduces every scored number and
 verdict of all three from the raw responses ([`verify/`](verify/); its output is in
 [`results/verify/`](results/verify/), and `tests/test_independent_check.py` holds that output to
-the results files). It did not recompute the bootstrap intervals of Q2 and Q3 or any variant's
-interval. Rerunning it needs the raw cache, which is not committed, so CI checks the recorded
+the results files). It did not recompute the bootstrap intervals of Q2 and Q3, any variant's
+interval, Q2's by-type split or Q3's cost medians ([`verify/README.md`](verify/README.md)). Rerunning it needs the raw cache, which is not committed, so CI checks the recorded
 output, not a fresh run.
 
 **How figures are rounded.** Every figure is rounded against the claim it supports: an
