@@ -112,8 +112,9 @@ means a fixed number we chose.
 - **Cost:** fewer markets at a time, so MM's 300 events with a fill is less sure. A job ends
   early at its cap, and the week's cap stops recording for the rest of that week if traffic is
   higher than measured; both show in the status files.
-- Control approved raising the limit to 4,000 on the 2026-12-30 measurements (that day, about
-  18:50Z). The lower number is my choice within the traffic Control cleared; it can be raised
+- Control approved raising the limit to 4,000 on the 2026-12-30 measurements (that day at
+  18:45:25Z, after its 18:45:02Z ruling), which then read about 0.28 GB a month at 4,000; the
+  1 KB a book above replaces that figure. The lower number is my choice within the traffic Control cleared; it can be raised
   before 2027-02-01 if more traffic is cleared. A raise after recording starts adds nothing to
   MM's sample, which keeps to the smallest cut of the period.
 
