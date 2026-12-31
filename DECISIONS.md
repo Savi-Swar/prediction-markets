@@ -113,11 +113,11 @@ means a fixed number we chose.
   early at its cap, and the week's cap stops recording for the rest of that week if traffic is
   higher than measured; both show in the status files.
 - On 2026-12-30 (18:45:02Z and 18:45:24Z) Control approved raising the limit to 4,000 on that
-  day's measurements, then about 0.28 GB a month stored. On 2026-12-31, after the corrected
-  estimate of about 6 GB a month of traffic, Control replaced that approval: keep 1,300 within
-  the about 3 GB a month cleared, and leave 4,000 to the owner's decision before 2027-02-01. A
-  raise after recording starts adds nothing to
-  MM's sample, which keeps to the smallest cut of the period.
+  day's measurements, then about 0.28 GB a month stored. On 2026-12-31 (07:23:29Z), after the
+  corrected estimate of about 6 GB a month of traffic, Control replaced that approval: keep
+  1,300 within the about 3 GB a month cleared, and leave 4,000 to the owner's decision before
+  2027-02-01. A raise after recording starts adds nothing to MM's sample, which keeps to the
+  smallest cut of the period.
 
 ---
 

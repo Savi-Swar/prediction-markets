@@ -331,7 +331,7 @@ minutes. Runs that start while a job records wait; when it ends, the newest of t
 so recording stops only if GitHub starts no run for 280 minutes (it skipped two of the first
 three four-hourly slots on 2026-12-30 and 12-31 and started the other 52 minutes late). At most
 1,300 markets are recorded at a time. Traffic is capped at 24 MB a job and 650 MB a week,
-counted from each job's status file (about 2.8 GB a month at an even rate), and stored files at
+counted from each job's status file (about 2.9 GB a month at an even rate), and stored files at
 330 MB and 900 files a week. The limit comes from the test runs of 2026-12-30: about 1 KB
 downloaded and 49 bytes stored for each book polled, so 1,300 markets come to about 2 to 2.7 GB
 downloaded and 0.1 GB stored a month.
