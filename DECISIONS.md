@@ -427,7 +427,7 @@ means a fixed number we chose.
   90 days).
 - **Why:** the forward-recorded books are the only data here on which a maker's fills can be
   worked out at all, and a rule frozen before they exist cannot be fitted to them.
-- Approved by Control on 2026-12-30 (16:05Z), in a message to this pipeline's session: the
+- Approved by Control on 2026-12-30 (15:37:31Z), in a message to this pipeline's session: the
   design and its three open choices (recording only markets closing from 2027-02-01, encrypted
   release assets with the private key outside git, the window). Sizes cleared in the same
   message: about 0.2 GB a month stored under a 1.5 GB cap in code, about 3 GB a month of
@@ -439,5 +439,5 @@ means a fixed number we chose.
 - Changed after that approval, my own choices: recording starts 2027-02-01 instead of
   2027-01-22 (D-REC-1), so the window of closes and the run date each move 10 days later; the
   other differences are listed in section 10 of the pre-registration.
-- Control, 2026-12-30 (about 18:45Z): keep the window moved 10 days later, so every market
+- Control, 2026-12-30 (18:45:02Z): keep the window moved 10 days later, so every market
   gets its full recording lead.
