@@ -95,6 +95,28 @@ means a fixed number we chose.
 - Found by the verifier reading pull request 9. The choice between the default and (b) is
   mine, made without asking the owner; (b) stays open to the owner until 2027-01-22.
 
+### D-REC-2 Recorder limit, traffic caps and schedule (added 2026-12-31)
+
+- **Default:** at most 1,300 markets at a time; traffic caps of 24 MB a job and 650 MB a week
+  (the week's total read from the status files of its jobs); a run every hour, one job
+  recording at a time, and a run that finds a newer scheduled run waiting leaves the slot to
+  it.
+- **Alternatives:** (a) 4,000 markets, as planned: about 6 GB a month of traffic at the
+  measured 1 KB a book, twice what was cleared. (b) Keep the four-hourly schedule: GitHub
+  skipped two of its first three slots and started the other 52 minutes late. (c) A concurrency
+  group that cancels waiting runs: a cancelled run can send the owner a failure notice.
+- **Why:** the estimate of 2026-12-30 (under 10 MB a job at 4,000 markets) split the test runs'
+  bytes wrongly between listing pages and books. The structure probe, one listing page and 40
+  books, puts a book at about 1 KB downloaded. 1,300 markets fit the 3 GB a month cleared, with
+  room for listings up to 30 pages.
+- **Cost:** fewer markets at a time, so MM's 300 events with a fill is less sure. A job ends
+  early at its cap, and the week's cap stops recording for the rest of that week if traffic is
+  higher than measured; both show in the status files.
+- Control approved raising the limit to 4,000 on the 2026-12-30 measurements (that day, about
+  18:50Z). The lower number is my choice within the traffic Control cleared; it can be raised
+  before 2027-02-01 if more traffic is cleared. A raise after recording starts adds nothing to
+  MM's sample, which keeps to the smallest cut of the period.
+
 ---
 
 ## Q1: favorite-longshot bias, makers vs takers (Kalshi)

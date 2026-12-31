@@ -5,8 +5,10 @@
 Each hour's file is encrypted before it is written. With --upload it is also attached to the
 week's draft release (`book-recordings-YYYY-Www`, ISO week), which keeps it outside git. A
 release holds at most 1,000 files on GitHub, which is why there is one a week. The job prints
-and saves counts only. Exit codes: 0 recorded, or the whole job was before the start date and
-asked for nothing; 2 no cycle returned a book; 3 a listing returned a market closing before
+and saves counts only. Its status file carries the bytes it downloaded in its name, and a job
+asks for no more than the week's traffic cap leaves (counted over the status files of the
+week it starts in). Exit codes: 0 recorded, or the whole job was before the start date or past
+the week's traffic cap and asked for nothing; 2 no cycle returned a book; 3 a listing returned a market closing before
 the floor (nothing was asked for after that); 4 a file could not be uploaded (it is still in
 --out).
 
@@ -23,6 +25,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 import subprocess
 import time
 from dataclasses import asdict
@@ -32,6 +35,7 @@ from typing import Any
 from prediction_markets import recorder
 
 SELFTEST_TAG = "book-recordings-selftest"
+STATUS_BYTES = re.compile(r"^status-.+-n(\d+)\.json$")  # status-<run tag>-<start>-n<bytes>.json
 now = time.time  # module names so a test can run the script on a made-up clock
 sleep = time.sleep
 
@@ -45,18 +49,36 @@ def release_tag(ts: float) -> str:
     return f"book-recordings-{iso.year}-W{iso.week:02d}"
 
 
-def stored(tag: str) -> tuple[int, int] | str | None:
-    """(bytes, files) already attached to the week's release; None if there is no such
-    release; a string if the files could not be listed (then nothing is uploaded)."""
+def assets(tag: str) -> list[tuple[int, str]] | str | None:
+    """(size, name) of each file attached to the week's release; None if there is no such
+    release; a string if the files could not be listed."""
     r = gh("release", "view", tag, "--json", "databaseId")
     if r.returncode != 0:
         return None
     rid = int(json.loads(r.stdout)["databaseId"])
-    a = gh("api", f"repos/{{owner}}/{{repo}}/releases/{rid}/assets", "--paginate", "--jq", ".[].size")
+    jq = '.[] | "\\(.size) \\(.name)"'
+    a = gh("api", f"repos/{{owner}}/{{repo}}/releases/{rid}/assets", "--paginate", "--jq", jq)
     if a.returncode != 0:
         return f"listing failed: {a.stderr.strip()[:200]}"
-    sizes = [int(x) for x in a.stdout.split()]
-    return sum(sizes), len(sizes)
+    rows = [line.split(" ", 1) for line in a.stdout.splitlines() if line.strip()]
+    return [(int(size), name) for size, name in rows]
+
+
+def stored(tag: str) -> tuple[int, int] | str | None:
+    """(bytes, files) already attached to the week's release; None if there is no such
+    release; a string if the files could not be listed (then nothing is uploaded)."""
+    got = assets(tag)
+    if not isinstance(got, list):
+        return got
+    return sum(size for size, _ in got), len(got)
+
+
+def week_traffic(tag: str) -> int | str:
+    """Bytes downloaded by the jobs whose status files are attached to the week's release."""
+    got = assets(tag)
+    if isinstance(got, str):
+        return got
+    return sum(int(m.group(1)) for _, name in got or [] if (m := STATUS_BYTES.match(name)))
 
 
 def upload(path: Path, ts: float, cap_bytes: int, cap_files: int, tag: str = "") -> str:
@@ -109,7 +131,18 @@ def main() -> int:
         return 4 if why else 0
     if args.minutes <= 0:
         ap.error("--minutes is required")
-    http = recorder.Http(rate_per_s=cfg.rate_per_s, net_cap_bytes=cfg.job_net_cap_bytes)
+    budget = cfg.job_net_cap_bytes
+    if args.upload and now() + args.minutes * 60 > recorder.floor_ts():
+        week = release_tag(max(now(), recorder.floor_ts()))
+        used = week_traffic(week)
+        if isinstance(used, str):  # unknown: the job keeps to its own cap
+            print(f"week traffic not known ({used}); this job keeps to its own cap", flush=True)
+        else:
+            budget = min(budget, cfg.week_net_cap_bytes - used)
+            if budget <= 0:
+                print(f"week traffic cap: {used} bytes downloaded in {week}, cap {cfg.week_net_cap_bytes}; nothing was asked for", flush=True)  # fmt: skip
+                return 0
+    http = recorder.Http(rate_per_s=cfg.rate_per_s, net_cap_bytes=budget)
     not_uploaded: dict[str, str] = {}
 
     def sink(name: str, blob: bytes, ts: float) -> None:
@@ -136,9 +169,10 @@ def main() -> int:
         "http": {"requests": http.requests, "network_bytes": http.net_bytes, "failures": http.failures},
         "not_uploaded": not_uploaded,
     }
-    status_path = out / f"status-{args.run_tag}-{int(s.started)}.json"
+    status_path = out / f"status-{args.run_tag}-{int(s.started)}-n{http.net_bytes}.json"
     status_path.write_text(json.dumps(status, indent=1) + "\n")
-    if args.upload and upload(status_path, s.started, cfg.week_store_cap_bytes, cfg.week_asset_cap):
+    week_of = max(s.started, recorder.floor_ts())  # the week whose traffic cap this job used
+    if args.upload and upload(status_path, week_of, cfg.week_store_cap_bytes, cfg.week_asset_cap):
         not_uploaded[status_path.name] = "status file"
     print(json.dumps({k: v for k, v in status.items() if k != "config"}, indent=1), flush=True)
     return s.exit_code() or (4 if not_uploaded else 0)

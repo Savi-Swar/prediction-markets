@@ -298,6 +298,16 @@ forward pre-registrations record them in dated addenda.
 [`src/prediction_markets/recorder.py`](src/prediction_markets/recorder.py),
 [`data_static/recorder.json`](data_static/recorder.json).
 
+**Schedule and limits.** A run starts every hour and one job records at a time, for 280
+minutes. Runs that start while a job records wait; when it ends, the newest of them takes over,
+so recording stops only if GitHub starts no run for 280 minutes (it skipped two of the first
+three four-hourly slots on 2026-12-30 and 12-31 and started the other 52 minutes late). At most
+1,300 markets are recorded at a time. Traffic is capped at 24 MB a job and 650 MB a week,
+counted from each job's status file (about 2.9 GB a month at an even rate), and stored files at
+330 MB and 900 files a week. The limit comes from the test runs of 2026-12-30: about 1 KB
+downloaded and 49 bytes stored for each book polled, so 1,300 markets come to about 2 to 2.6 GB
+downloaded and 0.09 GB stored a month.
+
 ## Limits
 
 - The study observes trades, not order books, for most of its window, so "executable" claims

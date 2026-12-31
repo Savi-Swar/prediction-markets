@@ -4,10 +4,16 @@ name: record-books
 # encrypted on the runner and attached to a draft release, outside git. See
 # src/prediction_markets/recorder.py for the rules (no market closing before 2027-02-01, and
 # no request at all before that date: until then a scheduled run exits at once).
+#
+# One job records at a time. A run starts every hour; while a job records (280 minutes), later
+# runs wait in the queue below, and when it ends the first of them leaves the slot to any newer
+# scheduled run waiting behind it, so the newest takes over within a minute or two. GitHub can
+# drop or delay a scheduled run; recording stops only if no run starts for 280 minutes. Nothing
+# is cancelled, so no run ends red for being superseded.
 
 on:
   schedule:
-    - cron: "7 */4 * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
     inputs:
       minutes:
@@ -18,21 +24,46 @@ on:
         type: boolean
         default: false
 
+concurrency:
+  group: ${{ inputs.selftest && 'record-books-selftest' || 'record-books' }}
+  queue: max
+  cancel-in-progress: false
+
 permissions:
   contents: write
+  actions: read
 
 jobs:
   record:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
+      - name: Leave the slot to a newer scheduled run
+        id: newer
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          q="[.workflow_runs[] | select(.id > $RUN_ID and (.status == \"queued\" or .status == \"pending\" or .status == \"waiting\" or .status == \"requested\"))] | length"
+          if n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/record-books.yml/runs?event=schedule&per_page=50" --jq "$q" 2>err.txt); then
+            echo "newer scheduled runs waiting: $n"
+          else
+            echo "could not list runs ($(head -c 200 err.txt)); this run records"; n=0
+          fi
+          if [ "$n" -gt 0 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
+        if: steps.newer.outputs.skip != 'true'
       - uses: astral-sh/setup-uv@v5
+        if: steps.newer.outputs.skip != 'true'
         with:
           enable-cache: true
       - run: uv python install 3.12
+        if: steps.newer.outputs.skip != 'true'
       - run: uv sync --frozen --no-dev
+        if: steps.newer.outputs.skip != 'true'
       - name: Record
+        if: steps.newer.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           MINUTES: ${{ github.event_name == 'schedule' && '280' || inputs.minutes }}
