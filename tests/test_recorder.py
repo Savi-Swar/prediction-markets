@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import shutil
 import struct
 import subprocess
 import sys
@@ -124,14 +125,33 @@ def sampled(n: int, fraction: float = CFG.sample_fraction, inside: bool = True) 
 def test_the_committed_config_keeps_the_agreed_limits() -> None:
     assert recorder.FLOOR_CLOSE_UTC == "2027-02-01T00:00:00Z"
     assert CFG.sample_fraction == 0.1 and CFG.cadence_s == 1800 and CFG.batch == 40
-    assert CFG.max_markets == 200  # raised only once the traffic is cleared with the owner
+    assert CFG.max_markets == 1300  # fits the traffic cleared (below)
     assert (CFG.lead_min_s, CFG.lead_max_s) == (12 * 3600, 11 * 86400)
     # stored: one release a week, so a 31-day month holds at most 31/7 weekly caps
     assert CFG.week_store_cap_bytes == 330_000_000
     assert CFG.week_store_cap_bytes * 31 / 7 < 1_500_000_000 < 2_000_000_000
     assert CFG.week_asset_cap == 900 < 1000  # GitHub's limit of files per release
-    # traffic: six jobs a day, each stopped at its cap
-    assert CFG.job_net_cap_bytes == 16_000_000 and 6 * 31 * CFG.job_net_cap_bytes < 3_000_000_000
+    # traffic: about 3 GB a month cleared; the week's cap holds it at an even rate
+    assert CFG.week_net_cap_bytes == 650_000_000 and CFG.week_net_cap_bytes * 31 / 7 < 3_000_000_000
+    assert CFG.job_net_cap_bytes == 24_000_000 < CFG.week_net_cap_bytes
+
+
+def test_the_market_limit_fits_the_traffic_caps_at_the_measured_sizes() -> None:
+    # 2026-12-30: 24 listing pages of 1,000 rows took 3,692,249 bytes; one page plus one batch of
+    # 40 books took 194,509. The book bytes are the remainder, the larger of the two readings
+    # (the 200-book test runs, 498,064 bytes for three pages and five batches, give less).
+    page = 3_692_249 / 24
+    per_book = (194_509 - page) / 40
+    assert 1000 < per_book < 1020
+    pages = 30  # a listing of the lead range: at least 5 pages on 2026-12-30, assumed under 30
+    cycles = -(-280 * 60 // CFG.cadence_s)  # polls in one 280-minute job
+    job = CFG.max_markets * cycles * per_book + pages * page
+    assert job < CFG.job_net_cap_bytes
+    jobs_a_week = 7 * 24 * 60 / 280 + 7  # back to back, and a few cut short
+    week = CFG.max_markets * 7 * 86400 / CFG.cadence_s * per_book + jobs_a_week * pages * page
+    assert week < CFG.week_net_cap_bytes
+    # stored: about 49 bytes a book after compression (test runs: 9,705 and 9,921 for 200)
+    assert CFG.max_markets * 31 * 86400 / CFG.cadence_s * 50 < 0.35e9
 
 
 def test_the_window_named_by_the_floor_is_the_forward_runs_window() -> None:
@@ -157,20 +177,87 @@ def test_the_committed_key_is_a_public_rsa_key_and_no_private_key_is_tracked() -
 
 def test_the_workflow_runs_on_a_schedule_with_only_the_repo_token() -> None:
     wf = (ROOT / ".github/workflows/record-books.yml").read_text()
-    assert 'cron: "7 */4 * * *"' in wf and "workflow_dispatch" in wf
-    assert "contents: write" in wf and "secrets." not in wf
+    assert 'cron: "7 * * * *"' in wf and "workflow_dispatch" in wf
+    assert "contents: write" in wf and "actions: read" in wf and "secrets." not in wf
     assert "scripts/record_books.py" in wf and "--upload" in wf
-    minutes = 280  # 40 minutes past the next start, so a late start leaves no gap
-    assert f"'{minutes}'" in wf and minutes * 60 >= 4 * 3600 + 40 * 60
+    minutes = 280  # recording stops only if no scheduled run starts for this long
+    assert f"'{minutes}'" in wf
     # no pull-request trigger: nothing but the schedule and a manual start may ask Kalshi
     assert "pull_request" not in wf and "push:" not in wf
     assert "MINUTES: ${{ github.event_name == 'schedule' && '280' || inputs.minutes }}" in wf
     assert "SELFTEST: ${{ inputs.selftest && '--selftest' || '' }}" in wf
     assert '--minutes "$MINUTES" $SELFTEST --upload --run-tag' in wf
     assert "timeout-minutes: 300" in wf and minutes < 300
-    # files per week: an hourly file for each clock hour a job touches, plus its status file
-    per_job = -(-(minutes + 60) // 60) + 1
-    assert per_job * 6 * 7 < CFG.week_asset_cap
+    # files per week: one a clock hour, one more for the hour each job starts in, and a status
+    # file per job; at most one job a scheduled run
+    runs = 24 * 7
+    assert 24 * 7 + runs + runs < CFG.week_asset_cap
+
+
+def test_one_job_records_at_a_time_and_an_older_run_leaves_the_slot_to_a_newer_one() -> None:
+    wf = (ROOT / ".github/workflows/record-books.yml").read_text()
+    head, steps = wf.split("    steps:\n", 1)
+    assert (
+        "concurrency:\n  group: ${{ inputs.selftest && 'record-books-selftest' || 'record-books' }}" in head
+    )
+    assert "  queue: max\n  cancel-in-progress: false\n" in head  # waiting runs are never cancelled
+    first, rest = steps.split("      - uses: actions/checkout@v4\n", 1)
+    assert "id: newer" in first and "if: github.event_name == 'schedule'" in first
+    assert "event=schedule" in first and "select(.id > $RUN_ID" in first
+    for status in ("queued", "pending", "waiting", "requested"):
+        assert f'.status == \\"{status}\\"' in first
+    assert 'echo "skip=true" >> "$GITHUB_OUTPUT"' in first and "n=0" in first  # unknown: record
+    # every later step is skipped when a newer scheduled run is waiting
+    later = ["checkout", *rest.split("\n      - ")[1:]]
+    assert len(later) == 6
+    assert rest.split("\n      - ")[0].strip() == "if: steps.newer.outputs.skip != 'true'"
+    for step in rest.split("\n      - ")[1:]:
+        if "Keep the encrypted files" in step:
+            assert "if: failure()" in step
+        else:
+            assert "if: steps.newer.outputs.skip != 'true'" in step, step[:60]
+
+
+def handover_step(tmp_path: Path, runs: list[tuple[int, str]] | None, run_id: int = 100) -> tuple[bool, str]:
+    """Run the workflow's hand-over script with a fake gh that applies its jq filter to `runs`
+    (None: the listing fails). Returns (skip, printed)."""
+    wf = (ROOT / ".github/workflows/record-books.yml").read_text()
+    step = wf.split("        id: newer\n", 1)[1].split("        run: |\n", 1)[1].split("      - uses:", 1)[0]
+    script = "\n".join(line[10:] for line in step.splitlines())
+    (tmp_path / "runs.json").write_text(
+        json.dumps({"workflow_runs": [{"id": i, "status": st} for i, st in runs or []]})
+    )
+    fake = tmp_path / "bin/gh"
+    fake.parent.mkdir(exist_ok=True)
+    fail = "echo 'HTTP 502' >&2; exit 1" if runs is None else ""
+    fake.write_text(
+        f'#!/bin/sh\n{fail}\n[ "$1" = api ] && [ "$3" = --jq ] || exit 9\nexec jq -r "$4" {tmp_path}/runs.json\n'
+    )
+    fake.chmod(0o755)
+    out = tmp_path / "out.txt"
+    out.write_text("")
+    env = {
+        "PATH": f"{fake.parent}:/usr/bin:/bin:/opt/homebrew/bin:/usr/local/bin",
+        "RUN_ID": str(run_id), "GITHUB_REPOSITORY": "o/r", "GITHUB_OUTPUT": str(out),
+    }  # fmt: skip
+    r = subprocess.run(["bash", "-e", "-c", script], cwd=tmp_path, env=env, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    return out.read_text() == "skip=true\n", r.stdout
+
+
+@pytest.mark.skipif(shutil.which("jq") is None, reason="needs jq, as GitHub's runners have")
+def test_the_handover_script_skips_only_for_a_newer_waiting_scheduled_run(tmp_path: Path) -> None:
+    assert handover_step(tmp_path, []) == (False, "newer scheduled runs waiting: 0\n")
+    for status in ("queued", "pending", "waiting", "requested"):
+        assert handover_step(tmp_path, [(101, status)])[0], status
+    assert handover_step(tmp_path, [(101, "pending"), (102, "queued")]) == (
+        True,
+        "newer scheduled runs waiting: 2\n",
+    )
+    assert not handover_step(tmp_path, [(99, "pending"), (100, "in_progress")])[0]  # older, or itself
+    assert not handover_step(tmp_path, [(101, "in_progress"), (102, "completed")])[0]
+    skip, said = handover_step(tmp_path, None)  # the listing failed: record rather than leave a gap
+    assert not skip and said.startswith("could not list runs (HTTP 502)")
 
 
 # ---------------------------------------------------------------- the sample
@@ -512,6 +599,25 @@ def test_a_job_that_spans_the_start_waits_for_it(keys: tuple[bytes, bytes]) -> N
     assert all(n.startswith("books-20270201T0") for n in files) and len(files) == 2
 
 
+def test_a_clock_that_wakes_early_does_not_start_the_job_before_the_start(keys: tuple[bytes, bytes]) -> None:
+    api = Api([market(f"{ev}-A", FLOOR + 2 * DAY) for ev in sampled(3)])
+    clock, asked_at, early = Clock(FLOOR - 3600), [], [0.5]
+
+    def sleep(s: float) -> None:  # the first wake comes half a second early
+        clock.sleep(s - (early.pop() if early else 0.0))
+
+    def get(path: str, params: Any) -> Any:
+        asked_at.append(clock.t)
+        return api(path, params)
+
+    s = recorder.run(
+        CFG, get, keys[1], lambda name, blob, ts: None,
+        seconds=2 * 3600, run_tag="t", now=clock.now, sleep=sleep,
+    )  # fmt: skip
+    assert early == [] and asked_at and min(asked_at) >= FLOOR
+    assert s.stopped == "" and s.books == 6 and s.exit_code() == 0
+
+
 def test_a_listing_that_cannot_be_checked_counts_as_a_failed_listing(keys: tuple[bytes, bytes]) -> None:
     api = Api([market("KXA-1", FEB10 + DAY), {**market("KXB-1", FEB10 + DAY), "event_ticker": None}])
     s, _ = record(api, keys, FEB10, 3700)
@@ -597,7 +703,11 @@ def rec(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> ModuleType:
         elif args[0] == "api":
             assert args[1] == "repos/{owner}/{repo}/releases/4242/assets" and "--paginate" in args
             rc = 1 if state["fail"] == "list" else 0
-            out = "".join(f"{n}\n" for n in state["assets"])
+            assert args[-2:] == ("--jq", '.[] | "\\(.size) \\(.name)"')
+            rows = [
+                a if isinstance(a, tuple) else (a, f"books-{i}.pmrec") for i, a in enumerate(state["assets"])
+            ]
+            out = "".join(f"{n} {name}\n" for n, name in rows)
         elif args[:2] == ("release", "create"):
             if state["fail"] == "create":
                 rc = 1
@@ -608,7 +718,7 @@ def rec(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> ModuleType:
         elif args[:2] == ("release", "upload"):
             rc = 1 if state["fail"] == "upload" else 0
             if rc == 0:
-                state["assets"].append(Path(args[3]).stat().st_size)
+                state["assets"].append((Path(args[3]).stat().st_size, Path(args[3]).name))
         return SimpleNamespace(returncode=rc, stdout=out, stderr="boom")
 
     monkeypatch.setattr(mod, "gh", gh)
@@ -637,7 +747,7 @@ def test_two_jobs_making_the_same_weeks_release_both_upload(rec: ModuleType, tmp
     f.write_bytes(b"x" * 100)
     rec.state.update(fail="create_race")
     assert rec.upload(f, FEB10, 1000, 10) == ""  # the create failed, the release is there: go on
-    assert rec.calls[-1][:2] == ("release", "upload") and rec.state["assets"] == [100]
+    assert rec.calls[-1][:2] == ("release", "upload") and rec.state["assets"] == [(100, "books-x.pmrec")]
     rec.state.update(release=False, fail="create")
     assert rec.upload(f, FEB10, 1000, 10).startswith("create failed")
     assert sum(c[:2] == ("release", "upload") for c in rec.calls) == 1
@@ -670,6 +780,7 @@ def run_main(
     *,
     start: float = FEB10,
     argv: tuple[str, ...] = ("--minutes", "0.01", "--upload"),
+    downloaded: int = 0,
 ) -> int:
     clock = Clock(start)
     monkeypatch.setattr(rec, "now", clock.now)
@@ -678,9 +789,12 @@ def run_main(
     (tmp_path / "data_static/recorder.json").write_text((ROOT / recorder.CONFIG_PATH).read_text())
     (tmp_path / "data_static/recorder_public_key.txt").write_bytes(keys[1])
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr(
-        rec.recorder, "Http", lambda **kw: SimpleNamespace(get=api, requests=0, net_bytes=0, failures={})
-    )
+
+    def http(**kw: Any) -> Any:
+        rec.http_kw = kw  # type: ignore[attr-defined]
+        return SimpleNamespace(get=api, requests=0, net_bytes=downloaded, failures={})
+
+    monkeypatch.setattr(rec.recorder, "Http", http)
     monkeypatch.setattr(sys, "argv", ["record_books.py", *argv, "--run-tag", "77-1"])
     return int(rec.main())
 
@@ -732,6 +846,65 @@ def test_the_script_exits_2_when_no_book_came_back(
     api = at_feb10(2)
     api.fail_books = True
     assert run_main(rec, monkeypatch, tmp_path, api, keys) == 2
+
+
+def test_the_status_file_carries_the_bytes_downloaded_and_goes_to_the_jobs_week(
+    rec: ModuleType, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, keys: tuple[bytes, bytes]
+) -> None:
+    assert run_main(rec, monkeypatch, tmp_path, at_feb10(2), keys, downloaded=12_345) == 0
+    status = next((tmp_path / "data/recorder").glob("status-*.json"))
+    assert status.name.startswith("status-77-1-") and status.name.endswith("-n12345.json")
+    assert json.loads(status.read_text())["http"]["network_bytes"] == 12_345
+    up = [c for c in rec.calls if c[:2] == ("release", "upload")]
+    assert up[-1][2] == "book-recordings-2027-W06" and up[-1][3].endswith(status.name)
+    assert rec.week_traffic("book-recordings-2027-W06") == 12_345
+    rec.state.update(release=False)
+    assert rec.week_traffic("book-recordings-2027-W07") == 0  # no release that week
+
+
+def test_a_job_asks_for_no_more_than_the_weeks_traffic_cap_leaves(
+    rec: ModuleType, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, keys: tuple[bytes, bytes]
+) -> None:
+    cap = CFG.week_net_cap_bytes
+    others = [(9, "books-x.pmrec"), (9, "status-5-1-n100.json"), (9, "selftest-n999.pmrec")]
+    rec.state.update(release=True, assets=[*others, (9, f"status-6-1-n{cap - 1_000_100}.json")])
+    assert rec.week_traffic("book-recordings-2027-W06") == cap - 1_000_000
+    assert run_main(rec, monkeypatch, tmp_path, at_feb10(2), keys) == 0
+    assert rec.http_kw["net_cap_bytes"] == 1_000_000  # what the week has left, under the job's cap
+    rec.state.update(assets=[(9, "status-6-1-n1000.json")])
+    assert run_main(rec, monkeypatch, tmp_path, at_feb10(2), keys) == 0
+    assert rec.http_kw["net_cap_bytes"] == CFG.job_net_cap_bytes
+
+
+def test_a_week_at_its_traffic_cap_asks_kalshi_for_nothing(
+    rec: ModuleType, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, keys: tuple[bytes, bytes], capsys: Any
+) -> None:
+    rec.state.update(release=True, assets=[(9, f"status-6-1-n{CFG.week_net_cap_bytes}.json")])
+    api = at_feb10(2)
+    assert run_main(rec, monkeypatch, tmp_path, api, keys) == 0
+    assert api.calls == [] and not hasattr(rec, "http_kw") and "week traffic cap" in capsys.readouterr().out
+    assert not [c for c in rec.calls if c[:2] == ("release", "upload")]
+
+
+def test_an_unknown_week_traffic_leaves_the_job_its_own_cap(
+    rec: ModuleType, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, keys: tuple[bytes, bytes]
+) -> None:
+    rec.state.update(release=True, assets=[(9, "status-6-1-n1.json")], fail="list")
+    assert run_main(rec, monkeypatch, tmp_path, at_feb10(2), keys, argv=("--minutes", "0.01")) == 0
+    assert not hasattr(rec, "http_kw") or rec.http_kw["net_cap_bytes"] == CFG.job_net_cap_bytes
+    assert not [c for c in rec.calls if c[0] == "api"]  # without --upload GitHub is not asked
+    assert run_main(rec, monkeypatch, tmp_path, at_feb10(2), keys) == 4  # its files could not go up
+    assert rec.http_kw["net_cap_bytes"] == CFG.job_net_cap_bytes
+
+
+def test_the_job_that_spans_the_start_counts_against_the_starts_week(
+    rec: ModuleType, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, keys: tuple[bytes, bytes]
+) -> None:
+    api = Api([market(f"{ev}-A", FLOOR + 2 * DAY) for ev in sampled(2)])
+    argv = ("--minutes", "70", "--upload")
+    assert run_main(rec, monkeypatch, tmp_path, api, keys, start=FLOOR - 3600, argv=argv) == 0
+    views = [c[2] for c in rec.calls if c[:2] == ("release", "view")]
+    assert views and set(views) == {"book-recordings-2027-W05"}  # 2027-02-01 is a Monday
 
 
 def test_the_script_before_the_start_asks_for_nothing_and_uploads_nothing(

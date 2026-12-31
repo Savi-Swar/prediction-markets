@@ -80,6 +80,7 @@ class Config:
     discovery_every_s: int
     chunk_s: int
     job_net_cap_bytes: int
+    week_net_cap_bytes: int
     week_store_cap_bytes: int
     week_asset_cap: int
 
@@ -371,8 +372,8 @@ def run(
     if end <= floor:  # the whole job is before the start: no request of any kind
         s.stopped, s.ended = "before_start", now()
         return s
-    if s.started < floor:  # the job that spans the start waits for it
-        sleep(floor - s.started)
+    while now() < floor:  # the job that spans the start waits for it, however the clock wakes
+        sleep(floor - now())
     selection: list[dict[str, Any]] = []
     head: dict[str, Any] = Selection([]).head()
     records: list[dict[str, Any]] = []
