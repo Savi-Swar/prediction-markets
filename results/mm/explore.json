@@ -1,0 +1,1832 @@
+{
+ "heldout": {
+  "maker_all": {
+   "n": 51971,
+   "events": 6555,
+   "mean_ret_per_contract_pct": -8.36,
+   "ret_per_dollar_pct": -0.72,
+   "ci95": [
+    -3.63,
+    1.06
+   ],
+   "dollars": 5124534.0
+  },
+  "taker_all": {
+   "n": 51971,
+   "events": 6555,
+   "mean_ret_per_contract_pct": -42.03,
+   "ret_per_dollar_pct": 0.71,
+   "ci95": [
+    -4.23,
+    8.18
+   ],
+   "dollars": 1826354.0
+  },
+  "maker_0.5_0.7": {
+   "n": 5462,
+   "events": 2000,
+   "mean_ret_per_contract_pct": 3.07,
+   "ret_per_dollar_pct": -33.04,
+   "ci95": [
+    -63.04,
+    5.85
+   ],
+   "dollars": 216094.0
+  },
+  "maker_0.5_0.7_day0": {
+   "n": 86,
+   "events": 73,
+   "mean_ret_per_contract_pct": 50.12,
+   "ret_per_dollar_pct": 12.48,
+   "ci95": [
+    -25.22,
+    53.55
+   ],
+   "dollars": 1941.0
+  },
+  "maker_0.5_0.7_day0_sports": {
+   "n": 73,
+   "events": 62,
+   "mean_ret_per_contract_pct": 53.93,
+   "ret_per_dollar_pct": 26.42,
+   "ci95": [
+    -8.64,
+    60.98
+   ],
+   "dollars": 1558.0
+  },
+  "maker_0.5_0.7_games": {
+   "n": 1490,
+   "events": 630,
+   "mean_ret_per_contract_pct": 0.63,
+   "ret_per_dollar_pct": -8.32,
+   "ci95": [
+    -25.93,
+    8.09
+   ],
+   "dollars": 36645.0
+  },
+  "taker_0.5_0.7": {
+   "n": 5571,
+   "events": 1976,
+   "mean_ret_per_contract_pct": -6.8,
+   "ret_per_dollar_pct": -1.23,
+   "ci95": [
+    -11.42,
+    8.91
+   ],
+   "dollars": 154034.0
+  },
+  "maker_0.5_0.7_day1plus": {
+   "n": 5376,
+   "events": 1949,
+   "mean_ret_per_contract_pct": 2.32,
+   "ret_per_dollar_pct": -33.46,
+   "ci95": [
+    -64.13,
+    6.51
+   ],
+   "dollars": 214153.0
+  },
+  "maker_0.5_0.7_day1plus_sports": {
+   "n": 4068,
+   "events": 1568,
+   "mean_ret_per_contract_pct": 1.44,
+   "ret_per_dollar_pct": -36.35,
+   "ci95": [
+    -67.7,
+    7.25
+   ],
+   "dollars": 194796.0
+  },
+  "maker_0.5_0.7_day1plus_other": {
+   "n": 1308,
+   "events": 381,
+   "mean_ret_per_contract_pct": 5.05,
+   "ret_per_dollar_pct": -4.35,
+   "ci95": [
+    -17.77,
+    8.02
+   ],
+   "dollars": 19357.0
+  },
+  "taker_0.5_0.7_day1plus": {
+   "n": 5520,
+   "events": 1949,
+   "mean_ret_per_contract_pct": -6.42,
+   "ret_per_dollar_pct": -1.87,
+   "ci95": [
+    -10.81,
+    7.95
+   ],
+   "dollars": 151781.0
+  },
+  "maker_0.7_0.8": {
+   "n": 2807,
+   "events": 1113,
+   "mean_ret_per_contract_pct": 3.84,
+   "ret_per_dollar_pct": 1.26,
+   "ci95": [
+    -6.95,
+    9.79
+   ],
+   "dollars": 105253.0
+  },
+  "maker_0.7_0.8_day0": {
+   "n": 82,
+   "events": 72,
+   "mean_ret_per_contract_pct": 31.94,
+   "ret_per_dollar_pct": 28.36,
+   "ci95": [
+    12.2,
+    36.93
+   ],
+   "dollars": 2665.0
+  },
+  "maker_0.7_0.8_day0_sports": {
+   "n": 62,
+   "events": 55,
+   "mean_ret_per_contract_pct": 33.89,
+   "ret_per_dollar_pct": 33.75,
+   "ci95": [
+    31.29,
+    36.76
+   ],
+   "dollars": 1751.0
+  },
+  "maker_0.7_0.8_games": {
+   "n": 795,
+   "events": 347,
+   "mean_ret_per_contract_pct": 2.28,
+   "ret_per_dollar_pct": 4.85,
+   "ci95": [
+    -6.42,
+    15.32
+   ],
+   "dollars": 24092.0
+  },
+  "taker_0.7_0.8": {
+   "n": 1979,
+   "events": 987,
+   "mean_ret_per_contract_pct": -5.78,
+   "ret_per_dollar_pct": -1.75,
+   "ci95": [
+    -12.74,
+    7.08
+   ],
+   "dollars": 60522.0
+  },
+  "maker_0.7_0.8_day1plus": {
+   "n": 2725,
+   "events": 1055,
+   "mean_ret_per_contract_pct": 3.0,
+   "ret_per_dollar_pct": 0.55,
+   "ci95": [
+    -8.9,
+    8.04
+   ],
+   "dollars": 102588.0
+  },
+  "maker_0.7_0.8_day1plus_sports": {
+   "n": 2005,
+   "events": 788,
+   "mean_ret_per_contract_pct": 4.51,
+   "ret_per_dollar_pct": 0.62,
+   "ci95": [
+    -9.05,
+    9.9
+   ],
+   "dollars": 84281.0
+  },
+  "maker_0.7_0.8_day1plus_other": {
+   "n": 720,
+   "events": 267,
+   "mean_ret_per_contract_pct": -1.21,
+   "ret_per_dollar_pct": 0.25,
+   "ci95": [
+    -14.01,
+    12.0
+   ],
+   "dollars": 18306.0
+  },
+  "taker_0.7_0.8_day1plus": {
+   "n": 1939,
+   "events": 959,
+   "mean_ret_per_contract_pct": -6.14,
+   "ret_per_dollar_pct": -3.56,
+   "ci95": [
+    -14.25,
+    5.68
+   ],
+   "dollars": 57129.0
+  },
+  "maker_0.8_0.9": {
+   "n": 3026,
+   "events": 1061,
+   "mean_ret_per_contract_pct": 3.34,
+   "ret_per_dollar_pct": -0.77,
+   "ci95": [
+    -5.82,
+    4.84
+   ],
+   "dollars": 177486.0
+  },
+  "maker_0.8_0.9_day0": {
+   "n": 196,
+   "events": 159,
+   "mean_ret_per_contract_pct": 15.74,
+   "ret_per_dollar_pct": 12.96,
+   "ci95": [
+    1.82,
+    19.64
+   ],
+   "dollars": 15845.0
+  },
+  "maker_0.8_0.9_day0_sports": {
+   "n": 170,
+   "events": 135,
+   "mean_ret_per_contract_pct": 16.03,
+   "ret_per_dollar_pct": 12.96,
+   "ci95": [
+    1.56,
+    19.9
+   ],
+   "dollars": 15418.0
+  },
+  "maker_0.8_0.9_games": {
+   "n": 515,
+   "events": 220,
+   "mean_ret_per_contract_pct": 2.61,
+   "ret_per_dollar_pct": -4.22,
+   "ci95": [
+    -21.61,
+    12.35
+   ],
+   "dollars": 21294.0
+  },
+  "taker_0.8_0.9": {
+   "n": 1975,
+   "events": 994,
+   "mean_ret_per_contract_pct": -3.2,
+   "ret_per_dollar_pct": -1.62,
+   "ci95": [
+    -9.1,
+    4.29
+   ],
+   "dollars": 77741.0
+  },
+  "maker_0.8_0.9_day1plus": {
+   "n": 2830,
+   "events": 964,
+   "mean_ret_per_contract_pct": 2.48,
+   "ret_per_dollar_pct": -2.11,
+   "ci95": [
+    -8.1,
+    3.82
+   ],
+   "dollars": 161641.0
+  },
+  "maker_0.8_0.9_day1plus_sports": {
+   "n": 1996,
+   "events": 647,
+   "mean_ret_per_contract_pct": 1.09,
+   "ret_per_dollar_pct": -3.05,
+   "ci95": [
+    -10.4,
+    3.28
+   ],
+   "dollars": 141946.0
+  },
+  "maker_0.8_0.9_day1plus_other": {
+   "n": 834,
+   "events": 317,
+   "mean_ret_per_contract_pct": 5.8,
+   "ret_per_dollar_pct": 4.64,
+   "ci95": [
+    -0.86,
+    9.86
+   ],
+   "dollars": 19695.0
+  },
+  "taker_0.8_0.9_day1plus": {
+   "n": 1865,
+   "events": 925,
+   "mean_ret_per_contract_pct": -3.49,
+   "ret_per_dollar_pct": -2.66,
+   "ci95": [
+    -11.17,
+    3.82
+   ],
+   "dollars": 71731.0
+  },
+  "maker_0.9_0.95": {
+   "n": 2203,
+   "events": 814,
+   "mean_ret_per_contract_pct": 2.68,
+   "ret_per_dollar_pct": 3.15,
+   "ci95": [
+    0.71,
+    4.96
+   ],
+   "dollars": 201809.0
+  },
+  "maker_0.9_0.95_day0": {
+   "n": 339,
+   "events": 242,
+   "mean_ret_per_contract_pct": 8.24,
+   "ret_per_dollar_pct": 8.23,
+   "ci95": [
+    7.81,
+    8.75
+   ],
+   "dollars": 31809.0
+  },
+  "maker_0.9_0.95_day0_sports": {
+   "n": 262,
+   "events": 179,
+   "mean_ret_per_contract_pct": 8.19,
+   "ret_per_dollar_pct": 8.24,
+   "ci95": [
+    7.75,
+    8.88
+   ],
+   "dollars": 27035.0
+  },
+  "maker_0.9_0.95_games": {
+   "n": 167,
+   "events": 88,
+   "mean_ret_per_contract_pct": -0.41,
+   "ret_per_dollar_pct": -2.39,
+   "ci95": [
+    -22.61,
+    7.7
+   ],
+   "dollars": 15064.0
+  },
+  "taker_0.9_0.95": {
+   "n": 1252,
+   "events": 701,
+   "mean_ret_per_contract_pct": -0.68,
+   "ret_per_dollar_pct": 0.95,
+   "ci95": [
+    -7.3,
+    6.58
+   ],
+   "dollars": 74950.0
+  },
+  "maker_0.9_0.95_day1plus": {
+   "n": 1864,
+   "events": 646,
+   "mean_ret_per_contract_pct": 1.66,
+   "ret_per_dollar_pct": 2.19,
+   "ci95": [
+    -0.42,
+    4.54
+   ],
+   "dollars": 170000.0
+  },
+  "maker_0.9_0.95_day1plus_sports": {
+   "n": 1233,
+   "events": 395,
+   "mean_ret_per_contract_pct": 1.95,
+   "ret_per_dollar_pct": 3.21,
+   "ci95": [
+    0.55,
+    5.38
+   ],
+   "dollars": 133720.0
+  },
+  "maker_0.9_0.95_day1plus_other": {
+   "n": 631,
+   "events": 251,
+   "mean_ret_per_contract_pct": 1.11,
+   "ret_per_dollar_pct": -1.54,
+   "ci95": [
+    -9.83,
+    4.03
+   ],
+   "dollars": 36280.0
+  },
+  "taker_0.9_0.95_day1plus": {
+   "n": 1107,
+   "events": 597,
+   "mean_ret_per_contract_pct": -1.55,
+   "ret_per_dollar_pct": 0.32,
+   "ci95": [
+    -9.38,
+    6.39
+   ],
+   "dollars": 68432.0
+  },
+  "maker_0.95_0.975": {
+   "n": 1971,
+   "events": 695,
+   "mean_ret_per_contract_pct": 2.85,
+   "ret_per_dollar_pct": 2.86,
+   "ci95": [
+    1.47,
+    3.62
+   ],
+   "dollars": 306755.0
+  },
+  "maker_0.95_0.975_day0": {
+   "n": 535,
+   "events": 369,
+   "mean_ret_per_contract_pct": 3.94,
+   "ret_per_dollar_pct": 3.72,
+   "ci95": [
+    3.57,
+    3.87
+   ],
+   "dollars": 82331.0
+  },
+  "maker_0.95_0.975_day0_sports": {
+   "n": 352,
+   "events": 257,
+   "mean_ret_per_contract_pct": 3.97,
+   "ret_per_dollar_pct": 3.71,
+   "ci95": [
+    3.56,
+    3.92
+   ],
+   "dollars": 57499.0
+  },
+  "maker_0.95_0.975_games": {
+   "n": 129,
+   "events": 70,
+   "mean_ret_per_contract_pct": 4.14,
+   "ret_per_dollar_pct": 3.55,
+   "ci95": [
+    3.26,
+    4.21
+   ],
+   "dollars": 21121.0
+  },
+  "taker_0.95_0.975": {
+   "n": 1384,
+   "events": 830,
+   "mean_ret_per_contract_pct": 0.19,
+   "ret_per_dollar_pct": 2.62,
+   "ci95": [
+    1.5,
+    3.24
+   ],
+   "dollars": 108303.0
+  },
+  "maker_0.95_0.975_day1plus": {
+   "n": 1436,
+   "events": 418,
+   "mean_ret_per_contract_pct": 2.45,
+   "ret_per_dollar_pct": 2.55,
+   "ci95": [
+    0.56,
+    3.54
+   ],
+   "dollars": 224424.0
+  },
+  "maker_0.95_0.975_day1plus_sports": {
+   "n": 814,
+   "events": 201,
+   "mean_ret_per_contract_pct": 2.07,
+   "ret_per_dollar_pct": 2.38,
+   "ci95": [
+    0.15,
+    3.62
+   ],
+   "dollars": 172411.0
+  },
+  "maker_0.95_0.975_day1plus_other": {
+   "n": 622,
+   "events": 217,
+   "mean_ret_per_contract_pct": 2.95,
+   "ret_per_dollar_pct": 3.11,
+   "ci95": [
+    1.74,
+    3.88
+   ],
+   "dollars": 52013.0
+  },
+  "taker_0.95_0.975_day1plus": {
+   "n": 895,
+   "events": 482,
+   "mean_ret_per_contract_pct": -1.17,
+   "ret_per_dollar_pct": 2.19,
+   "ci95": [
+    0.19,
+    3.13
+   ],
+   "dollars": 70182.0
+  },
+  "maker_0.975_1.0": {
+   "n": 18165,
+   "events": 5498,
+   "mean_ret_per_contract_pct": 1.02,
+   "ret_per_dollar_pct": 0.96,
+   "ci95": [
+    0.78,
+    1.05
+   ],
+   "dollars": 3957909.0
+  },
+  "maker_0.975_1.0_day0": {
+   "n": 16653,
+   "events": 5481,
+   "mean_ret_per_contract_pct": 1.03,
+   "ret_per_dollar_pct": 1.02,
+   "ci95": [
+    1.02,
+    1.03
+   ],
+   "dollars": 3561725.0
+  },
+  "maker_0.975_1.0_day0_sports": {
+   "n": 13462,
+   "events": 4863,
+   "mean_ret_per_contract_pct": 1.01,
+   "ret_per_dollar_pct": 1.02,
+   "ci95": [
+    1.01,
+    1.03
+   ],
+   "dollars": 2889274.0
+  },
+  "maker_0.975_1.0_games": {
+   "n": 3171,
+   "events": 1487,
+   "mean_ret_per_contract_pct": 0.96,
+   "ret_per_dollar_pct": 1.0,
+   "ci95": [
+    0.96,
+    1.02
+   ],
+   "dollars": 714789.0
+  },
+  "taker_0.975_1.0": {
+   "n": 6528,
+   "events": 2939,
+   "mean_ret_per_contract_pct": 0.87,
+   "ret_per_dollar_pct": 0.99,
+   "ci95": [
+    0.92,
+    1.03
+   ],
+   "dollars": 1066558.0
+  },
+  "maker_0.975_1.0_day1plus": {
+   "n": 1512,
+   "events": 314,
+   "mean_ret_per_contract_pct": 0.98,
+   "ret_per_dollar_pct": 0.4,
+   "ci95": [
+    -1.1,
+    1.26
+   ],
+   "dollars": 396184.0
+  },
+  "maker_0.975_1.0_day1plus_sports": {
+   "n": 687,
+   "events": 117,
+   "mean_ret_per_contract_pct": 0.46,
+   "ret_per_dollar_pct": -0.23,
+   "ci95": [
+    -2.81,
+    1.27
+   ],
+   "dollars": 226749.0
+  },
+  "maker_0.975_1.0_day1plus_other": {
+   "n": 825,
+   "events": 197,
+   "mean_ret_per_contract_pct": 1.41,
+   "ret_per_dollar_pct": 1.25,
+   "ci95": [
+    1.18,
+    1.36
+   ],
+   "dollars": 169435.0
+  },
+  "taker_0.975_1.0_day1plus": {
+   "n": 864,
+   "events": 421,
+   "mean_ret_per_contract_pct": 0.04,
+   "ret_per_dollar_pct": 1.02,
+   "ci95": [
+    0.81,
+    1.23
+   ],
+   "dollars": 134807.0
+  },
+  "maker_0.85_0.97": {
+   "n": 4938,
+   "events": 1339,
+   "mean_ret_per_contract_pct": 3.07,
+   "ret_per_dollar_pct": 2.95,
+   "ci95": [
+    1.36,
+    4.38
+   ],
+   "dollars": 446324.0
+  },
+  "maker_0.85_0.97_day0": {
+   "n": 757,
+   "events": 501,
+   "mean_ret_per_contract_pct": 7.5,
+   "ret_per_dollar_pct": 7.09,
+   "ci95": [
+    6.43,
+    7.78
+   ],
+   "dollars": 78156.0
+  },
+  "maker_0.85_0.97_day0_sports": {
+   "n": 570,
+   "events": 368,
+   "mean_ret_per_contract_pct": 7.89,
+   "ret_per_dollar_pct": 7.48,
+   "ci95": [
+    6.71,
+    8.45
+   ],
+   "dollars": 61590.0
+  },
+  "maker_0.85_0.97_games": {
+   "n": 443,
+   "events": 199,
+   "mean_ret_per_contract_pct": -0.08,
+   "ret_per_dollar_pct": 0.84,
+   "ci95": [
+    -9.34,
+    6.59
+   ],
+   "dollars": 31417.0
+  },
+  "taker_0.85_0.97": {
+   "n": 3044,
+   "events": 1345,
+   "mean_ret_per_contract_pct": -1.41,
+   "ret_per_dollar_pct": 1.43,
+   "ci95": [
+    -2.92,
+    4.4
+   ],
+   "dollars": 190683.0
+  },
+  "maker_0.85_0.97_day1plus": {
+   "n": 4181,
+   "events": 1032,
+   "mean_ret_per_contract_pct": 2.26,
+   "ret_per_dollar_pct": 2.08,
+   "ci95": [
+    -0.03,
+    3.83
+   ],
+   "dollars": 368168.0
+  },
+  "maker_0.85_0.97_day1plus_sports": {
+   "n": 2706,
+   "events": 638,
+   "mean_ret_per_contract_pct": 1.9,
+   "ret_per_dollar_pct": 2.27,
+   "ci95": [
+    -0.37,
+    4.38
+   ],
+   "dollars": 291188.0
+  },
+  "maker_0.85_0.97_day1plus_other": {
+   "n": 1475,
+   "events": 394,
+   "mean_ret_per_contract_pct": 2.93,
+   "ret_per_dollar_pct": 1.33,
+   "ci95": [
+    -3.04,
+    4.67
+   ],
+   "dollars": 76980.0
+  },
+  "taker_0.85_0.97_day1plus": {
+   "n": 2606,
+   "events": 1083,
+   "mean_ret_per_contract_pct": -2.33,
+   "ret_per_dollar_pct": 0.71,
+   "ci95": [
+    -4.2,
+    3.96
+   ],
+   "dollars": 160837.0
+  },
+  "maker_0.9_0.97": {
+   "n": 3432,
+   "events": 1055,
+   "mean_ret_per_contract_pct": 2.93,
+   "ret_per_dollar_pct": 3.07,
+   "ci95": [
+    1.44,
+    4.36
+   ],
+   "dollars": 346039.0
+  },
+  "maker_0.9_0.97_day0": {
+   "n": 638,
+   "events": 434,
+   "mean_ret_per_contract_pct": 6.54,
+   "ret_per_dollar_pct": 6.2,
+   "ci95": [
+    5.79,
+    6.7
+   ],
+   "dollars": 69328.0
+  },
+  "maker_0.9_0.97_day0_sports": {
+   "n": 465,
+   "events": 311,
+   "mean_ret_per_contract_pct": 6.63,
+   "ret_per_dollar_pct": 6.39,
+   "ci95": [
+    5.88,
+    6.96
+   ],
+   "dollars": 53049.0
+  },
+  "maker_0.9_0.97_games": {
+   "n": 251,
+   "events": 121,
+   "mean_ret_per_contract_pct": 1.31,
+   "ret_per_dollar_pct": -0.17,
+   "ci95": [
+    -13.66,
+    6.79
+   ],
+   "dollars": 22201.0
+  },
+  "taker_0.9_0.97": {
+   "n": 2019,
+   "events": 1011,
+   "mean_ret_per_contract_pct": -0.45,
+   "ret_per_dollar_pct": 1.87,
+   "ci95": [
+    -3.57,
+    4.82
+   ],
+   "dollars": 146198.0
+  },
+  "maker_0.9_0.97_day1plus": {
+   "n": 2794,
+   "events": 768,
+   "mean_ret_per_contract_pct": 2.11,
+   "ret_per_dollar_pct": 2.29,
+   "ci95": [
+    0.13,
+    4.34
+   ],
+   "dollars": 276712.0
+  },
+  "maker_0.9_0.97_day1plus_sports": {
+   "n": 1754,
+   "events": 454,
+   "mean_ret_per_contract_pct": 2.28,
+   "ret_per_dollar_pct": 2.83,
+   "ci95": [
+    0.26,
+    4.88
+   ],
+   "dollars": 211163.0
+  },
+  "maker_0.9_0.97_day1plus_other": {
+   "n": 1040,
+   "events": 314,
+   "mean_ret_per_contract_pct": 1.8,
+   "ret_per_dollar_pct": 0.55,
+   "ci95": [
+    -3.65,
+    3.66
+   ],
+   "dollars": 65549.0
+  },
+  "taker_0.9_0.97_day1plus": {
+   "n": 1652,
+   "events": 762,
+   "mean_ret_per_contract_pct": -1.47,
+   "ret_per_dollar_pct": 1.24,
+   "ci95": [
+    -4.4,
+    5.07
+   ],
+   "dollars": 120533.0
+  },
+  "maker_0.8_0.97": {
+   "n": 6458,
+   "events": 1627,
+   "mean_ret_per_contract_pct": 3.12,
+   "ret_per_dollar_pct": 1.77,
+   "ci95": [
+    -0.81,
+    4.03
+   ],
+   "dollars": 523525.0
+  },
+  "maker_0.8_0.97_day0": {
+   "n": 834,
+   "events": 541,
+   "mean_ret_per_contract_pct": 8.7,
+   "ret_per_dollar_pct": 7.45,
+   "ci95": [
+    5.48,
+    9.3
+   ],
+   "dollars": 85173.0
+  },
+  "maker_0.8_0.97_day0_sports": {
+   "n": 635,
+   "events": 402,
+   "mean_ret_per_contract_pct": 9.15,
+   "ret_per_dollar_pct": 7.87,
+   "ci95": [
+    5.24,
+    9.93
+   ],
+   "dollars": 68467.0
+  },
+  "maker_0.8_0.97_games": {
+   "n": 766,
+   "events": 295,
+   "mean_ret_per_contract_pct": 2.19,
+   "ret_per_dollar_pct": -2.15,
+   "ci95": [
+    -13.35,
+    8.05
+   ],
+   "dollars": 43496.0
+  },
+  "taker_0.8_0.97": {
+   "n": 3994,
+   "events": 1610,
+   "mean_ret_per_contract_pct": -1.81,
+   "ret_per_dollar_pct": 0.66,
+   "ci95": [
+    -3.52,
+    3.57
+   ],
+   "dollars": 223939.0
+  },
+  "maker_0.8_0.97_day1plus": {
+   "n": 5624,
+   "events": 1316,
+   "mean_ret_per_contract_pct": 2.29,
+   "ret_per_dollar_pct": 0.67,
+   "ci95": [
+    -2.1,
+    2.85
+   ],
+   "dollars": 438352.0
+  },
+  "maker_0.8_0.97_day1plus_sports": {
+   "n": 3750,
+   "events": 862,
+   "mean_ret_per_contract_pct": 1.65,
+   "ret_per_dollar_pct": 0.47,
+   "ci95": [
+    -2.67,
+    3.24
+   ],
+   "dollars": 353109.0
+  },
+  "maker_0.8_0.97_day1plus_other": {
+   "n": 1874,
+   "events": 454,
+   "mean_ret_per_contract_pct": 3.58,
+   "ret_per_dollar_pct": 1.49,
+   "ci95": [
+    -3.19,
+    4.91
+   ],
+   "dollars": 85243.0
+  },
+  "taker_0.8_0.97_day1plus": {
+   "n": 3517,
+   "events": 1347,
+   "mean_ret_per_contract_pct": -2.54,
+   "ret_per_dollar_pct": -0.22,
+   "ci95": [
+    -4.94,
+    3.81
+   ],
+   "dollars": 192264.0
+  }
+ },
+ "dev": {
+  "maker_all": {
+   "n": 16346,
+   "events": 1464,
+   "mean_ret_per_contract_pct": 3.25,
+   "ret_per_dollar_pct": 2.26,
+   "ci95": [
+    0.84,
+    4.08
+   ],
+   "dollars": 2447464.0
+  },
+  "taker_all": {
+   "n": 16346,
+   "events": 1464,
+   "mean_ret_per_contract_pct": -41.79,
+   "ret_per_dollar_pct": -7.8,
+   "ci95": [
+    -12.59,
+    -3.61
+   ],
+   "dollars": 872520.0
+  },
+  "maker_0.5_0.7": {
+   "n": 1714,
+   "events": 664,
+   "mean_ret_per_contract_pct": 1.61,
+   "ret_per_dollar_pct": 14.71,
+   "ci95": [
+    0.44,
+    27.84
+   ],
+   "dollars": 66026.0
+  },
+  "maker_0.5_0.7_day0": {
+   "n": 35,
+   "events": 32,
+   "mean_ret_per_contract_pct": 23.22,
+   "ret_per_dollar_pct": 46.48,
+   "ci95": [
+    4.4,
+    73.52
+   ],
+   "dollars": 2965.0
+  },
+  "maker_0.5_0.7_day0_sports": {
+   "n": 13,
+   "events": 10,
+   "mean_ret_per_contract_pct": 30.19,
+   "ret_per_dollar_pct": 74.29,
+   "ci95": [
+    -0.74,
+    93.03
+   ],
+   "dollars": 1252.0
+  },
+  "maker_0.5_0.7_games": {
+   "n": 429,
+   "events": 161,
+   "mean_ret_per_contract_pct": -3.67,
+   "ret_per_dollar_pct": -6.54,
+   "ci95": [
+    -28.34,
+    13.73
+   ],
+   "dollars": 17083.0
+  },
+  "taker_0.5_0.7": {
+   "n": 1508,
+   "events": 557,
+   "mean_ret_per_contract_pct": -9.42,
+   "ret_per_dollar_pct": -12.86,
+   "ci95": [
+    -35.93,
+    9.07
+   ],
+   "dollars": 74238.0
+  },
+  "maker_0.5_0.7_day1plus": {
+   "n": 1679,
+   "events": 649,
+   "mean_ret_per_contract_pct": 1.16,
+   "ret_per_dollar_pct": 13.21,
+   "ci95": [
+    -0.23,
+    26.18
+   ],
+   "dollars": 63061.0
+  },
+  "maker_0.5_0.7_day1plus_sports": {
+   "n": 723,
+   "events": 290,
+   "mean_ret_per_contract_pct": 3.26,
+   "ret_per_dollar_pct": 22.58,
+   "ci95": [
+    -1.05,
+    39.63
+   ],
+   "dollars": 42603.0
+  },
+  "maker_0.5_0.7_day1plus_other": {
+   "n": 956,
+   "events": 359,
+   "mean_ret_per_contract_pct": -0.43,
+   "ret_per_dollar_pct": -6.29,
+   "ci95": [
+    -21.81,
+    7.29
+   ],
+   "dollars": 20458.0
+  },
+  "taker_0.5_0.7_day1plus": {
+   "n": 1467,
+   "events": 532,
+   "mean_ret_per_contract_pct": -9.7,
+   "ret_per_dollar_pct": -12.15,
+   "ci95": [
+    -37.85,
+    12.42
+   ],
+   "dollars": 69307.0
+  },
+  "maker_0.7_0.8": {
+   "n": 942,
+   "events": 404,
+   "mean_ret_per_contract_pct": 4.74,
+   "ret_per_dollar_pct": 3.63,
+   "ci95": [
+    -9.23,
+    15.96
+   ],
+   "dollars": 52459.0
+  },
+  "maker_0.7_0.8_day0": {
+   "n": 40,
+   "events": 29,
+   "mean_ret_per_contract_pct": 19.67,
+   "ret_per_dollar_pct": 31.62,
+   "ci95": [
+    24.83,
+    34.83
+   ],
+   "dollars": 3715.0
+  },
+  "maker_0.7_0.8_day0_sports": {
+   "n": 10,
+   "events": 6,
+   "mean_ret_per_contract_pct": 32.94,
+   "ret_per_dollar_pct": 36.16,
+   "ci95": [
+    29.23,
+    42.75
+   ],
+   "dollars": 748.0
+  },
+  "maker_0.7_0.8_games": {
+   "n": 244,
+   "events": 100,
+   "mean_ret_per_contract_pct": 0.37,
+   "ret_per_dollar_pct": 9.15,
+   "ci95": [
+    -14.51,
+    20.8
+   ],
+   "dollars": 15735.0
+  },
+  "taker_0.7_0.8": {
+   "n": 769,
+   "events": 356,
+   "mean_ret_per_contract_pct": -6.54,
+   "ret_per_dollar_pct": -19.71,
+   "ci95": [
+    -52.13,
+    9.21
+   ],
+   "dollars": 77959.0
+  },
+  "maker_0.7_0.8_day1plus": {
+   "n": 902,
+   "events": 384,
+   "mean_ret_per_contract_pct": 4.08,
+   "ret_per_dollar_pct": 1.5,
+   "ci95": [
+    -15.6,
+    13.95
+   ],
+   "dollars": 48744.0
+  },
+  "maker_0.7_0.8_day1plus_sports": {
+   "n": 410,
+   "events": 171,
+   "mean_ret_per_contract_pct": 4.02,
+   "ret_per_dollar_pct": 13.32,
+   "ci95": [
+    0.08,
+    20.84
+   ],
+   "dollars": 29117.0
+  },
+  "maker_0.7_0.8_day1plus_other": {
+   "n": 492,
+   "events": 213,
+   "mean_ret_per_contract_pct": 4.12,
+   "ret_per_dollar_pct": -16.03,
+   "ci95": [
+    -42.81,
+    13.02
+   ],
+   "dollars": 19626.0
+  },
+  "taker_0.7_0.8_day1plus": {
+   "n": 746,
+   "events": 343,
+   "mean_ret_per_contract_pct": -6.42,
+   "ret_per_dollar_pct": -20.36,
+   "ci95": [
+    -54.82,
+    11.03
+   ],
+   "dollars": 75752.0
+  },
+  "maker_0.8_0.9": {
+   "n": 1178,
+   "events": 432,
+   "mean_ret_per_contract_pct": 6.38,
+   "ret_per_dollar_pct": 7.83,
+   "ci95": [
+    2.56,
+    11.91
+   ],
+   "dollars": 93779.0
+  },
+  "maker_0.8_0.9_day0": {
+   "n": 63,
+   "events": 55,
+   "mean_ret_per_contract_pct": 13.92,
+   "ret_per_dollar_pct": 14.09,
+   "ci95": [
+    11.21,
+    17.89
+   ],
+   "dollars": 10751.0
+  },
+  "maker_0.8_0.9_day0_sports": {
+   "n": 12,
+   "events": 9,
+   "mean_ret_per_contract_pct": 19.69,
+   "ret_per_dollar_pct": 18.8,
+   "ci95": [
+    18.11,
+    21.62
+   ],
+   "dollars": 1134.0
+  },
+  "maker_0.8_0.9_games": {
+   "n": 207,
+   "events": 70,
+   "mean_ret_per_contract_pct": 1.37,
+   "ret_per_dollar_pct": 5.71,
+   "ci95": [
+    -13.58,
+    17.65
+   ],
+   "dollars": 13960.0
+  },
+  "taker_0.8_0.9": {
+   "n": 861,
+   "events": 371,
+   "mean_ret_per_contract_pct": -2.84,
+   "ret_per_dollar_pct": -3.76,
+   "ci95": [
+    -15.53,
+    5.31
+   ],
+   "dollars": 60994.0
+  },
+  "maker_0.8_0.9_day1plus": {
+   "n": 1115,
+   "events": 403,
+   "mean_ret_per_contract_pct": 5.96,
+   "ret_per_dollar_pct": 7.02,
+   "ci95": [
+    0.93,
+    11.17
+   ],
+   "dollars": 83029.0
+  },
+  "maker_0.8_0.9_day1plus_sports": {
+   "n": 439,
+   "events": 137,
+   "mean_ret_per_contract_pct": 3.96,
+   "ret_per_dollar_pct": 10.51,
+   "ci95": [
+    4.35,
+    14.42
+   ],
+   "dollars": 53492.0
+  },
+  "maker_0.8_0.9_day1plus_other": {
+   "n": 676,
+   "events": 266,
+   "mean_ret_per_contract_pct": 7.25,
+   "ret_per_dollar_pct": 0.69,
+   "ci95": [
+    -11.92,
+    9.07
+   ],
+   "dollars": 29536.0
+  },
+  "taker_0.8_0.9_day1plus": {
+   "n": 813,
+   "events": 349,
+   "mean_ret_per_contract_pct": -1.97,
+   "ret_per_dollar_pct": 2.08,
+   "ci95": [
+    -6.12,
+    8.22
+   ],
+   "dollars": 53828.0
+  },
+  "maker_0.9_0.95": {
+   "n": 957,
+   "events": 362,
+   "mean_ret_per_contract_pct": 4.8,
+   "ret_per_dollar_pct": 2.06,
+   "ci95": [
+    -5.82,
+    7.74
+   ],
+   "dollars": 131041.0
+  },
+  "maker_0.9_0.95_day0": {
+   "n": 122,
+   "events": 104,
+   "mean_ret_per_contract_pct": 6.83,
+   "ret_per_dollar_pct": 7.72,
+   "ci95": [
+    5.13,
+    9.4
+   ],
+   "dollars": 19057.0
+  },
+  "maker_0.9_0.95_day0_sports": {
+   "n": 26,
+   "events": 21,
+   "mean_ret_per_contract_pct": 4.46,
+   "ret_per_dollar_pct": 2.83,
+   "ci95": [
+    -14.81,
+    8.55
+   ],
+   "dollars": 3301.0
+  },
+  "maker_0.9_0.95_games": {
+   "n": 94,
+   "events": 37,
+   "mean_ret_per_contract_pct": 5.22,
+   "ret_per_dollar_pct": 7.3,
+   "ci95": [
+    3.98,
+    8.89
+   ],
+   "dollars": 6365.0
+  },
+  "taker_0.9_0.95": {
+   "n": 555,
+   "events": 286,
+   "mean_ret_per_contract_pct": 1.44,
+   "ret_per_dollar_pct": 4.91,
+   "ci95": [
+    0.69,
+    7.1
+   ],
+   "dollars": 43742.0
+  },
+  "maker_0.9_0.95_day1plus": {
+   "n": 835,
+   "events": 304,
+   "mean_ret_per_contract_pct": 4.51,
+   "ret_per_dollar_pct": 1.09,
+   "ci95": [
+    -7.64,
+    7.57
+   ],
+   "dollars": 111984.0
+  },
+  "maker_0.9_0.95_day1plus_sports": {
+   "n": 334,
+   "events": 74,
+   "mean_ret_per_contract_pct": 4.21,
+   "ret_per_dollar_pct": -0.86,
+   "ci95": [
+    -12.1,
+    7.97
+   ],
+   "dollars": 73442.0
+  },
+  "maker_0.9_0.95_day1plus_other": {
+   "n": 501,
+   "events": 230,
+   "mean_ret_per_contract_pct": 4.7,
+   "ret_per_dollar_pct": 4.82,
+   "ci95": [
+    -1.73,
+    7.6
+   ],
+   "dollars": 38542.0
+  },
+  "taker_0.9_0.95_day1plus": {
+   "n": 514,
+   "events": 265,
+   "mean_ret_per_contract_pct": 1.76,
+   "ret_per_dollar_pct": 4.6,
+   "ci95": [
+    0.14,
+    7.29
+   ],
+   "dollars": 40151.0
+  },
+  "maker_0.95_0.975": {
+   "n": 1190,
+   "events": 341,
+   "mean_ret_per_contract_pct": 3.06,
+   "ret_per_dollar_pct": 2.95,
+   "ci95": [
+    2.13,
+    3.54
+   ],
+   "dollars": 286390.0
+  },
+  "maker_0.95_0.975_day0": {
+   "n": 208,
+   "events": 171,
+   "mean_ret_per_contract_pct": 3.98,
+   "ret_per_dollar_pct": 3.71,
+   "ci95": [
+    3.46,
+    4.04
+   ],
+   "dollars": 26184.0
+  },
+  "maker_0.95_0.975_day0_sports": {
+   "n": 41,
+   "events": 30,
+   "mean_ret_per_contract_pct": 3.62,
+   "ret_per_dollar_pct": 3.34,
+   "ci95": [
+    3.18,
+    3.8
+   ],
+   "dollars": 5900.0
+  },
+  "maker_0.95_0.975_games": {
+   "n": 110,
+   "events": 31,
+   "mean_ret_per_contract_pct": 3.86,
+   "ret_per_dollar_pct": 3.61,
+   "ci95": [
+    3.38,
+    3.9
+   ],
+   "dollars": 9923.0
+  },
+  "taker_0.95_0.975": {
+   "n": 597,
+   "events": 291,
+   "mean_ret_per_contract_pct": 1.33,
+   "ret_per_dollar_pct": 3.05,
+   "ci95": [
+    0.33,
+    4.11
+   ],
+   "dollars": 124731.0
+  },
+  "maker_0.95_0.975_day1plus": {
+   "n": 982,
+   "events": 226,
+   "mean_ret_per_contract_pct": 2.86,
+   "ret_per_dollar_pct": 2.88,
+   "ci95": [
+    1.81,
+    3.52
+   ],
+   "dollars": 260206.0
+  },
+  "maker_0.95_0.975_day1plus_sports": {
+   "n": 530,
+   "events": 61,
+   "mean_ret_per_contract_pct": 3.27,
+   "ret_per_dollar_pct": 3.13,
+   "ci95": [
+    2.32,
+    3.67
+   ],
+   "dollars": 198829.0
+  },
+  "maker_0.95_0.975_day1plus_other": {
+   "n": 452,
+   "events": 165,
+   "mean_ret_per_contract_pct": 2.39,
+   "ret_per_dollar_pct": 2.07,
+   "ci95": [
+    -1.38,
+    3.74
+   ],
+   "dollars": 61377.0
+  },
+  "taker_0.95_0.975_day1plus": {
+   "n": 493,
+   "events": 227,
+   "mean_ret_per_contract_pct": 1.48,
+   "ret_per_dollar_pct": 3.04,
+   "ci95": [
+    0.11,
+    4.18
+   ],
+   "dollars": 113673.0
+  },
+  "maker_0.975_1.0": {
+   "n": 4943,
+   "events": 1161,
+   "mean_ret_per_contract_pct": 0.96,
+   "ret_per_dollar_pct": 0.86,
+   "ci95": [
+    0.43,
+    1.12
+   ],
+   "dollars": 1722277.0
+  },
+  "maker_0.975_1.0_day0": {
+   "n": 3600,
+   "events": 1149,
+   "mean_ret_per_contract_pct": 1.05,
+   "ret_per_dollar_pct": 1.06,
+   "ci95": [
+    1.03,
+    1.1
+   ],
+   "dollars": 1106070.0
+  },
+  "maker_0.975_1.0_day0_sports": {
+   "n": 1488,
+   "events": 619,
+   "mean_ret_per_contract_pct": 1.04,
+   "ret_per_dollar_pct": 1.05,
+   "ci95": [
+    1.01,
+    1.12
+   ],
+   "dollars": 591840.0
+  },
+  "maker_0.975_1.0_games": {
+   "n": 651,
+   "events": 310,
+   "mean_ret_per_contract_pct": 1.06,
+   "ret_per_dollar_pct": 1.07,
+   "ci95": [
+    1.02,
+    1.14
+   ],
+   "dollars": 249471.0
+  },
+  "taker_0.975_1.0": {
+   "n": 1222,
+   "events": 588,
+   "mean_ret_per_contract_pct": -0.4,
+   "ret_per_dollar_pct": 0.74,
+   "ci95": [
+    0.2,
+    1.11
+   ],
+   "dollars": 369879.0
+  },
+  "maker_0.975_1.0_day1plus": {
+   "n": 1343,
+   "events": 157,
+   "mean_ret_per_contract_pct": 0.71,
+   "ret_per_dollar_pct": 0.5,
+   "ci95": [
+    -0.92,
+    1.27
+   ],
+   "dollars": 616207.0
+  },
+  "maker_0.975_1.0_day1plus_sports": {
+   "n": 812,
+   "events": 44,
+   "mean_ret_per_contract_pct": 0.68,
+   "ret_per_dollar_pct": 0.35,
+   "ci95": [
+    -2.29,
+    1.42
+   ],
+   "dollars": 462496.0
+  },
+  "maker_0.975_1.0_day1plus_other": {
+   "n": 531,
+   "events": 113,
+   "mean_ret_per_contract_pct": 0.76,
+   "ret_per_dollar_pct": 0.94,
+   "ci95": [
+    0.49,
+    1.2
+   ],
+   "dollars": 153711.0
+  },
+  "taker_0.975_1.0_day1plus": {
+   "n": 515,
+   "events": 200,
+   "mean_ret_per_contract_pct": -1.82,
+   "ret_per_dollar_pct": 0.43,
+   "ci95": [
+    -1.06,
+    1.23
+   ],
+   "dollars": 172715.0
+  },
+  "maker_0.85_0.97": {
+   "n": 2219,
+   "events": 604,
+   "mean_ret_per_contract_pct": 5.2,
+   "ret_per_dollar_pct": 4.2,
+   "ci95": [
+    0.12,
+    7.06
+   ],
+   "dollars": 306664.0
+  },
+  "maker_0.85_0.97_day0": {
+   "n": 278,
+   "events": 212,
+   "mean_ret_per_contract_pct": 6.56,
+   "ret_per_dollar_pct": 8.25,
+   "ci95": [
+    6.05,
+    10.02
+   ],
+   "dollars": 38311.0
+  },
+  "maker_0.85_0.97_day0_sports": {
+   "n": 45,
+   "events": 31,
+   "mean_ret_per_contract_pct": 5.24,
+   "ret_per_dollar_pct": 4.78,
+   "ci95": [
+    -8.38,
+    9.42
+   ],
+   "dollars": 5170.0
+  },
+  "maker_0.85_0.97_games": {
+   "n": 242,
+   "events": 69,
+   "mean_ret_per_contract_pct": 5.89,
+   "ret_per_dollar_pct": 7.53,
+   "ci95": [
+    4.06,
+    10.1
+   ],
+   "dollars": 16196.0
+  },
+  "taker_0.85_0.97": {
+   "n": 1353,
+   "events": 526,
+   "mean_ret_per_contract_pct": 0.14,
+   "ret_per_dollar_pct": 2.75,
+   "ci95": [
+    -0.31,
+    4.54
+   ],
+   "dollars": 161707.0
+  },
+  "maker_0.85_0.97_day1plus": {
+   "n": 1941,
+   "events": 498,
+   "mean_ret_per_contract_pct": 5.01,
+   "ret_per_dollar_pct": 3.62,
+   "ci95": [
+    -0.99,
+    6.9
+   ],
+   "dollars": 268353.0
+  },
+  "maker_0.85_0.97_day1plus_sports": {
+   "n": 821,
+   "events": 140,
+   "mean_ret_per_contract_pct": 4.7,
+   "ret_per_dollar_pct": 3.77,
+   "ci95": [
+    -2.17,
+    8.11
+   ],
+   "dollars": 182900.0
+  },
+  "maker_0.85_0.97_day1plus_other": {
+   "n": 1120,
+   "events": 358,
+   "mean_ret_per_contract_pct": 5.23,
+   "ret_per_dollar_pct": 3.3,
+   "ci95": [
+    -1.5,
+    6.73
+   ],
+   "dollars": 85453.0
+  },
+  "taker_0.85_0.97_day1plus": {
+   "n": 1233,
+   "events": 470,
+   "mean_ret_per_contract_pct": 0.47,
+   "ret_per_dollar_pct": 2.73,
+   "ci95": [
+    -0.44,
+    4.83
+   ],
+   "dollars": 147842.0
+  },
+  "maker_0.9_0.97": {
+   "n": 1633,
+   "events": 491,
+   "mean_ret_per_contract_pct": 4.27,
+   "ret_per_dollar_pct": 2.88,
+   "ci95": [
+    -1.56,
+    5.95
+   ],
+   "dollars": 243353.0
+  },
+  "maker_0.9_0.97_day0": {
+   "n": 242,
+   "events": 194,
+   "mean_ret_per_contract_pct": 5.74,
+   "ret_per_dollar_pct": 6.63,
+   "ci95": [
+    4.95,
+    8.04
+   ],
+   "dollars": 29544.0
+  },
+  "maker_0.9_0.97_day0_sports": {
+   "n": 42,
+   "events": 31,
+   "mean_ret_per_contract_pct": 4.47,
+   "ret_per_dollar_pct": 3.24,
+   "ci95": [
+    -7.71,
+    7.55
+   ],
+   "dollars": 4599.0
+  },
+  "maker_0.9_0.97_games": {
+   "n": 152,
+   "events": 46,
+   "mean_ret_per_contract_pct": 4.99,
+   "ret_per_dollar_pct": 6.14,
+   "ci95": [
+    4.33,
+    7.54
+   ],
+   "dollars": 10564.0
+  },
+  "taker_0.9_0.97": {
+   "n": 916,
+   "events": 394,
+   "mean_ret_per_contract_pct": 1.45,
+   "ret_per_dollar_pct": 3.8,
+   "ci95": [
+    1.15,
+    5.32
+   ],
+   "dollars": 129135.0
+  },
+  "maker_0.9_0.97_day1plus": {
+   "n": 1391,
+   "events": 379,
+   "mean_ret_per_contract_pct": 4.02,
+   "ret_per_dollar_pct": 2.36,
+   "ci95": [
+    -3.1,
+    5.81
+   ],
+   "dollars": 213809.0
+  },
+  "maker_0.9_0.97_day1plus_sports": {
+   "n": 618,
+   "events": 93,
+   "mean_ret_per_contract_pct": 4.04,
+   "ret_per_dollar_pct": 1.62,
+   "ci95": [
+    -5.77,
+    6.32
+   ],
+   "dollars": 146621.0
+  },
+  "maker_0.9_0.97_day1plus_other": {
+   "n": 773,
+   "events": 286,
+   "mean_ret_per_contract_pct": 4.0,
+   "ret_per_dollar_pct": 3.99,
+   "ci95": [
+    -0.15,
+    6.09
+   ],
+   "dollars": 67188.0
+  },
+  "taker_0.9_0.97_day1plus": {
+   "n": 826,
+   "events": 349,
+   "mean_ret_per_contract_pct": 1.6,
+   "ret_per_dollar_pct": 3.68,
+   "ci95": [
+    1.38,
+    5.31
+   ],
+   "dollars": 118485.0
+  },
+  "maker_0.8_0.97": {
+   "n": 2811,
+   "events": 692,
+   "mean_ret_per_contract_pct": 5.16,
+   "ret_per_dollar_pct": 4.26,
+   "ci95": [
+    0.7,
+    7.1
+   ],
+   "dollars": 337132.0
+  },
+  "maker_0.8_0.97_day0": {
+   "n": 305,
+   "events": 226,
+   "mean_ret_per_contract_pct": 7.43,
+   "ret_per_dollar_pct": 8.62,
+   "ci95": [
+    6.27,
+    10.17
+   ],
+   "dollars": 40294.0
+  },
+  "maker_0.8_0.97_day0_sports": {
+   "n": 54,
+   "events": 35,
+   "mean_ret_per_contract_pct": 7.85,
+   "ret_per_dollar_pct": 6.32,
+   "ci95": [
+    -4.88,
+    11.21
+   ],
+   "dollars": 5733.0
+  },
+  "maker_0.8_0.97_games": {
+   "n": 359,
+   "events": 98,
+   "mean_ret_per_contract_pct": 2.9,
+   "ret_per_dollar_pct": 5.89,
+   "ci95": [
+    -4.28,
+    12.56
+   ],
+   "dollars": 24524.0
+  },
+  "taker_0.8_0.97": {
+   "n": 1777,
+   "events": 602,
+   "mean_ret_per_contract_pct": -0.63,
+   "ret_per_dollar_pct": 1.37,
+   "ci95": [
+    -2.91,
+    4.55
+   ],
+   "dollars": 190130.0
+  },
+  "maker_0.8_0.97_day1plus": {
+   "n": 2506,
+   "events": 595,
+   "mean_ret_per_contract_pct": 4.88,
+   "ret_per_dollar_pct": 3.66,
+   "ci95": [
+    -1.01,
+    6.88
+   ],
+   "dollars": 296837.0
+  },
+  "maker_0.8_0.97_day1plus_sports": {
+   "n": 1057,
+   "events": 187,
+   "mean_ret_per_contract_pct": 4.01,
+   "ret_per_dollar_pct": 3.99,
+   "ci95": [
+    -1.75,
+    8.49
+   ],
+   "dollars": 200113.0
+  },
+  "maker_0.8_0.97_day1plus_other": {
+   "n": 1449,
+   "events": 408,
+   "mean_ret_per_contract_pct": 5.52,
+   "ret_per_dollar_pct": 2.98,
+   "ci95": [
+    -2.77,
+    6.78
+   ],
+   "dollars": 96724.0
+  },
+  "taker_0.8_0.97_day1plus": {
+   "n": 1639,
+   "events": 543,
+   "mean_ret_per_contract_pct": -0.17,
+   "ret_per_dollar_pct": 3.18,
+   "ci95": [
+    -1.0,
+    5.54
+   ],
+   "dollars": 172313.0
+  }
+ }
+}

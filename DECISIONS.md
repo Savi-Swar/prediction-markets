@@ -412,3 +412,31 @@ means a fixed number we chose.
   games where Q3 sampled 200 and 150 (the proposal gave no counts; the estimate is then about
   116 MB), and no FOMC measurement at all (the proposal said FOMC would be reported and marked
   undetermined; at most two meetings fall in the window against a minimum of five).
+
+### D-MM-1 A fixed maker strategy on recorded order books (prereg MM)
+
+- **Default:** `prereg/mm-maker-strategy.md`: join the best bid on the side priced $0.90 to
+  $0.97, about $100 an order, 10 days to 24 hours before the listed close, behind the whole
+  size shown, one filled order per market, $500 per event, held to settlement; paper fills
+  from the trade tape; markets listed to close 2027-02-11 to 2027-04-07 in a 10% hash sample
+  of events, recorded from 2027-02-01; claims M1 to M3; undetermined under 300 events with a
+  fill or under 60% recorder coverage.
+- **Alternatives:** a six-week window (a result two weeks sooner, intervals about 15% wider);
+  a local recorder (loses to laptop sleep); recorded files as Actions artifacts (expire after
+  90 days).
+- **Why:** the forward-recorded books are the only data here on which a maker's fills can be
+  worked out at all, and a rule frozen before they exist cannot be fitted to them.
+- Approved by Control on 2026-12-30 (16:05Z), in a message to this pipeline's session: the
+  design and its three open choices (recording only markets closing from 2027-02-01, encrypted
+  release assets with the private key outside git, the window). Sizes cleared in the same
+  message: about 0.2 GB a month stored under a 1.5 GB cap in code, about 3 GB a month of
+  runner traffic, a 250 MB scoring pull under a 600 MB cap. Its conditions: the rule, bands,
+  stop bounds and scorer frozen before recording starts, with the verifier reading the scorer
+  before the pin; public wording says "paper fills, queue rules against us"; a loss is
+  reported as a result.
+- The approval is Control's. No message from the owner about this design is in my record.
+- Changed after that approval, my own choices: recording starts 2027-02-01 instead of
+  2027-01-22 (D-REC-1), so the window of closes and the run date each move 10 days later; the
+  other differences are listed in section 10 of the pre-registration.
+- Control, 2026-12-30 (about 18:45Z): keep the window moved 10 days later, so every market
+  gets its full recording lead.

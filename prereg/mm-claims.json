@@ -1,0 +1,71 @@
+{
+  "question": "MM: does one fixed maker strategy make money, in dollars after fees, on recorded Kalshi order books (paper fills)",
+  "prose": "prereg/mm-maker-strategy.md",
+  "drafted_utc": "2026-12-30",
+  "window_close_utc": [
+    "2027-02-11T00:00:00Z",
+    "2027-04-08T00:00:00Z"
+  ],
+  "recording_start_utc": "2027-02-01T00:00:00Z",
+  "recording_end_utc": "2027-04-07T00:00:00Z",
+  "cadence_s": 1800,
+  "sample_fraction": 0.1,
+  "lead_min_s": 86400,
+  "lead_max_s": 864000,
+  "price_range": [
+    0.9,
+    0.97
+  ],
+  "order_dollars": 100,
+  "event_cap_dollars": 500,
+  "latency_s": 5,
+  "stale_after_s": 2700,
+  "seed": 20261230,
+  "bootstrap": {
+    "resamples": 2000,
+    "cluster": "event",
+    "ci": "percentile 95%"
+  },
+  "alpha": 0.05,
+  "pin_tag": "mm-pin",
+  "run_not_before_utc": "2027-04-15T00:00:00Z",
+  "cache_dir": "data/cache_mm",
+  "network_cap_mb": 600,
+  "network_soft_limit_mb": 500,
+  "stop_bound_unserved_event_share": 0.05,
+  "max_unsettled_dollar_share": 0.05,
+  "min_events_with_fill": 300,
+  "min_coverage": 0.6,
+  "holm_family": [
+    "M1",
+    "M2"
+  ],
+  "primary_claim": "M1",
+  "bands": {
+    "M1_min_return_per_dollar": 0.01
+  },
+  "variants": {
+    "queue_x2": "twice the displayed size ahead (M3)",
+    "latency_60s": "live 60 s after the snapshot",
+    "no_trade_through": "a trade below our bid does not fill us"
+  },
+  "claims": [
+    {
+      "id": "M1",
+      "kind": "test+band",
+      "h0": "R <= 0",
+      "band": "R >= 0.01 net dollars per dollar deployed, and the 95% interval's lower end above 0"
+    },
+    {
+      "id": "M2",
+      "kind": "test",
+      "h0": "R minus the return of every maker fill in the same markets <= 0"
+    },
+    {
+      "id": "M3",
+      "kind": "band",
+      "band": "R with twice the queue ahead > 0"
+    }
+  ],
+  "recorder_max_markets_at_most": 4000
+}

@@ -243,6 +243,34 @@ total across both commands and every restart.
 [`prereg/q3f-forward.md`](prereg/q3f-forward.md),
 [`prereg/q3f-claims.json`](prereg/q3f-claims.json).
 
+### MM: one fixed maker strategy on recorded order books (pre-registered 2026-12-30; not yet run)
+
+A paper test of one rule, written before its data exists: rest a buy order of about $100 at
+the best bid of whichever side is priced $0.90 to $0.97, from 10 days to 24 hours before the
+listed close, behind everything already shown at that price, and hold every fill to
+settlement. The order books are the ones the recorder below collects from 2027-02-01 (markets
+listed to close 2027-02-11 to 2027-04-07); fills are worked out afterwards from Kalshi's
+public trade tape, with the queue rules set against the strategy: nobody ahead of us cancels,
+we react only every 30 minutes, and orders and cancels take 5 seconds. No order is placed and
+no account is used.
+
+| Claim | Scored as |
+|---|---|
+| M1 (primary) the rule makes at least 1% per dollar deployed after fees and capital cost | test + band + interval above zero |
+| M2 it beats the average maker fill in the same markets | test |
+| M3 it still makes money with twice the queue ahead | band |
+
+M1 and M2 are one Holm family at 5%, with a 2,000-resample bootstrap over events. Fewer than
+300 events with a fill, or a recorder that covered under 60% of the period, makes all three
+undetermined. The rule's price range and lead time were chosen from an exploratory table on
+Q1's scored data ([`scripts/mm_explore.py`](scripts/mm_explore.py),
+[`results/mm/explore.json`](results/mm/explore.json): 83 cells per window, all looked at), so
+that table is not evidence for it. The run is not before 2027-04-15, from the tag `mm-pin`;
+no recorded file is decrypted before then. A loss is reported as a result.
+[`prereg/mm-maker-strategy.md`](prereg/mm-maker-strategy.md),
+[`prereg/mm-claims.json`](prereg/mm-claims.json),
+[`src/prediction_markets/mm.py`](src/prediction_markets/mm.py).
+
 ## How to run
 
 ```bash
@@ -285,16 +313,16 @@ PM_CACHE=data/cache PM_DATA=data uv run pytest tests/test_independent_check.py
 ## Order-book recorder (starts 2027-02-01; nothing read)
 
 A scheduled job records public Kalshi order books every 30 minutes for a fixed hash sample of
-events, for a market-making question that is not pre-registered yet. It asks only for markets
-closing on or after 2027-02-01, and it asks for nothing at all before that date: until then
-each scheduled run exits at once. The reason is that a market listed to close in February can
-close early in January, which would put it inside the forward windows after its book had been
-requested (on 2026-12-30 every one of 24,000 listed markets closing from February on could
-close early). From 2027-02-01 on no market can close before that date. Each hourly file is
-encrypted on the runner to a public key in this repo and kept outside git; the private key is
-offline, and no file is decrypted before that question's rule, bands and scorer are frozen and
-pinned. Tests of the recorder on 2026-12-30, before this rule, did ask for such books; the
-forward pre-registrations record them in dated addenda.
+events, for the maker strategy MM above. It asks only for markets closing on or after
+2027-02-01, and it asks for nothing at all before that date: until then each scheduled run
+exits at once. The reason is that a market listed to close in February can close early in
+January, which would put it inside the forward windows after its book had been requested (on
+2026-12-30 every one of 24,000 listed markets closing from February on could close early). From
+2027-02-01 on no market can close before that date. Each hourly file is encrypted on the runner
+to a public key in this repo and kept outside git; the private key is offline, and no file is
+decrypted before MM's pinned run (rule, bands and scorer frozen, the scorer read by the
+verifier, tag `mm-pin`). Tests of the recorder on 2026-12-30, before this rule, did ask for
+such books; the forward pre-registrations record them in dated addenda.
 [`src/prediction_markets/recorder.py`](src/prediction_markets/recorder.py),
 [`data_static/recorder.json`](data_static/recorder.json).
 
