@@ -347,3 +347,39 @@ open, and each my own choice:
 - The benchmark's fee is not rounded up.
 - The p-value's definition, the 45-minute staleness count and the 500 MB no-new-event limit
   are written down here for the first time.
+
+## Addendum 2026-12-31 (1): the pin, the recorder's limit and schedule, two readings
+
+**The pin.** The verifier read the scorer, `scripts/mm_run.py`, the claims and this text at
+commit `00c6d3b4689276bafca77be7d5e39f3d43e96c92` and cleared it. It was squash-merged as
+`ed97f4b06f2aee6a1831bd325722f081784db692`, which has the same tree
+(`bce0782678800be5456681ac08ed1fcc8f5bedd9`), and the annotated tag `mm-pin` was made on that
+commit at 07:34:43Z on 2026-12-31 and pushed. The run is once, from a clean checkout of the
+tag, not before 2027-04-15, so it reads this text as pinned and records that version's hash;
+this addendum changes nothing the run does. No `.pmrec` file has been decrypted, and no trade
+or settlement of a market closing on or after 2027-02-01 has been requested by this study.
+
+**The recorder's limit (section 3).** It is raised from 200 to 1,300 markets at a time, not to
+4,000. The test runs of 2026-12-30 put a polled book at about 1 KB downloaded (one listing page
+and 40 books came to 194,509 bytes), so 4,000 markets would be about 6 GB a month of traffic,
+twice what was cleared. The recorder also caps its traffic at 24 MB a job and 650 MB an ISO
+week, counted from its jobs' status files; a job that reaches either cap stops asking, and the
+status files show it. The stored caps (330 MB and 900 files a week) are unchanged. As section 3
+says, the scorer reads the cuts from the files and does not depend on the limit; a lower limit
+means fewer events, and section 8 says what too few means (`DECISIONS.md`, D-REC-2).
+
+**The recorder's schedule (section 3).** A run now starts every hour, and one job records at a
+time. Runs that start while a job records wait, and the newest takes over when it ends, so jobs
+hand over instead of overlapping. At a hand-over a half-hour can still hold two snapshots of a
+market, minutes apart; as section 3 says, each is a snapshot like any other. The scorer does not
+depend on the schedule.
+
+**Two readings of the text as pushed, which change nothing.**
+
+1. *Clocks.* A snapshot's time is the recording runner's clock; a trade's time is Kalshi's.
+   The rule compares them directly (section 4), with no correction for the difference between
+   the two clocks. The 5 seconds an order or cancel takes is the only margin, and it is not a
+   bound on that difference. This belongs in section 9's limits.
+2. *M2's benchmark* (section 6) books the maker's side of every non-block trade in a candidate
+   market over its time range, at every price (trades at a maker price of 0 or 1 dropped), not
+   only trades at the prices the rule quotes (0.90 to 0.97).
